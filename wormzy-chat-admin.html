@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Wormzy Chat Moderation</title>
+<style>
+:root{--bg:#0b1035;--card:#151c52;--line:#2e3b8a;--txt:#e8ecff;--mut:#9aa6d8;--blue:#5aa0ff;--red:#ff5a6e;--green:#3ddc84;--gold:#ffcc33}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#0e1543;border-bottom:2px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header h1{font-size:18px;margin:0;flex:1}
+main{max-width:860px;margin:0 auto;padding:12px 16px 60px}
+button{font:inherit;font-weight:700;border:0;border-radius:8px;padding:7px 12px;cursor:pointer;background:var(--line);color:var(--txt)}
+button:disabled{opacity:.5;cursor:default}
+.b-red{background:var(--red);color:#fff}.b-blue{background:var(--blue);color:#06123a}.b-green{background:var(--green);color:#06231a}.b-gold{background:var(--gold);color:#2a1d00}
+.tabs{display:flex;gap:6px;margin:6px 0 14px;flex-wrap:wrap}
+.tabs button.sel{background:var(--blue);color:#06123a}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.who{font-weight:800;color:#7cd8ff}.mut{color:var(--mut);font-size:13px}
+.msg{margin:6px 0;padding:6px 8px;background:#0e1543;border-radius:8px;word-break:break-word}
+.pill{display:inline-block;font-size:12px;font-weight:800;padding:1px 8px;border-radius:99px;background:var(--line);margin-left:6px}
+.pill.red{background:var(--red);color:#fff}.pill.gold{background:var(--gold);color:#2a1d00}
+.empty{color:var(--mut);text-align:center;padding:30px 0}
+.help{background:#1b2466;border:1px dashed var(--gold);border-radius:12px;padding:12px;margin-bottom:12px}
+code{background:#0e1543;padding:2px 6px;border-radius:6px;word-break:break-all}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#000c;color:#fff;padding:8px 14px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none}
+.line{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px solid #222c6a}
+.line .t{flex:1;min-width:0;word-break:break-word}
+.line button{padding:4px 8px;font-size:13px}
+</style>
+</head>
+<body>
+<header><h1>💬 Wormzy Galaxy chat moderation</h1><span id="me" class="mut"></span><button id="signBtn" class="b-blue">Sign in with Google</button></header>
+<main>
+  <div id="intro" class="card">
+    <b>Sign in with Google</b> using the Wormzy Gaming account (wormzygaming@gmail.com) to review reports and keep chat safe.
+    <div class="mut" style="margin-top:6px">Players who get reported by 3 different pilots in one day are muted for 24 hours automatically. This page is where you look at reports and decide.</div>
+  </div>
+  <div id="notAdmin" class="help" style="display:none"></div>
+  <div id="app" style="display:none">
+    <div class="tabs">
+      <button data-tab="reports" class="sel">🚩 Reports <span id="nRep"></span></button>
+      <button data-tab="chat">🌍 Recent chat</button>
+      <button data-tab="muted">⛔ Muted &amp; banned <span id="nMut"></span></button>
+    </div>
+    <div id="view"></div>
+  </div>
+</main>
+<div id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-app-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-auth-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-firestore-compat.js"></script>
+<script>
+// Wormzy Galaxy chat moderation. Reads and writes the same Firestore as the game (project wild-hunter-58665).
+// Only chat admins can read reports or ban (see firestore.rules in the Wormzy Galaxy repo).
+const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).has('emu');
+firebase.initializeApp(LOCAL ? { apiKey: 'demo-key', projectId: 'demo-wg', authDomain: 'demo-wg.firebaseapp.com' }
+  : { apiKey: 'AIzaSyCf14vaAnnEeEPN_mbB3BUNdAXObrdJaPE', authDomain: 'wild-hunter-58665.firebaseapp.com', projectId: 'wild-hunter-58665' });
+const auth = firebase.auth(), db = firebase.firestore();
+if (LOCAL) { auth.useEmulator('http://127.0.0.1:9099', { disableWarnings: true }); db.useEmulator('127.0.0.1', 8080); }
+const $ = id => document.getElementById(id);
+const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const ago = t => { const m = Math.floor((Date.now() - t) / 60000); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.floor(m / 60) + ' h ago' : Math.floor(m / 1440) + ' days ago'; };
+const left = t => { const m = Math.ceil((t - Date.now()) / 60000); return t > Date.now() + 3e11 ? 'forever' : m < 60 ? m + ' min left' : m < 1440 ? Math.ceil(m / 60) + ' h left' : Math.ceil(m / 1440) + ' days left'; };
+function toast(t) { const e = $('toast'); e.textContent = t; e.style.opacity = 1; clearTimeout(toast.t); toast.t = setTimeout(() => e.style.opacity = 0, 2200); }
+let tab = 'reports', reports = [], msgs = [], bans = [], flags = [], names = {};
+
+$('signBtn').onclick = async () => {
+  if (auth.currentUser) return auth.signOut();
+  try {
+    if (LOCAL) await auth.signInWithCredential(firebase.auth.GoogleAuthProvider.credential(JSON.stringify({ sub: 'kevin', email: 'wormzygaming@gmail.com', email_verified: true })));
+    else await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
+  } catch (e) {
+    if (/unauthorized-domain/.test(e.code)) alertBox('Firebase doesn’t know this website yet. In the Firebase console open <b>Authentication → Settings → Authorized domains</b>, click <b>Add domain</b> and type <code>bigkatt.github.io</code>. Then reload this page.');
+    else if (!/popup-closed|cancelled/.test(e.code || '')) toast('Sign-in failed: ' + (e.code || e.message));
+  }
+};
+function alertBox(html) { const n = $('notAdmin'); n.innerHTML = html; n.style.display = ''; }
+auth.onAuthStateChanged(async u => {
+  $('signBtn').textContent = u ? 'Sign out' : 'Sign in with Google';
+  $('me').textContent = u ? (u.email || u.uid) : '';
+  $('app').style.display = 'none'; $('notAdmin').style.display = 'none'; $('intro').style.display = u ? 'none' : '';
+  if (!u) return;
+  try { await db.collection('chat_reports').limit(1).get(); }
+  catch (e) {
+    alertBox(`<b>This Google account isn’t a chat admin.</b><br>Sign in with <b>wormzygaming@gmail.com</b>, or make this account an admin: in the Firebase console open <b>Firestore Database</b>, click <b>Start collection</b>, name it <code>chat_admins</code>, and for the Document ID paste <code>${esc(u.uid)}</code> (add any field, like <code>name</code> = <code>Kevin</code>). Then reload this page.`);
+    return;
+  }
+  $('app').style.display = ''; await loadAll(); cleanup();
+});
+document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; document.querySelectorAll('[data-tab]').forEach(x => x.classList.toggle('sel', x === b)); render(); });
+
+async function loadAll() {
+  const [r, m, b, f] = await Promise.all([
+    db.collection('chat_reports').orderBy('at', 'desc').limit(300).get(),
+    db.collection('chat_world').orderBy('at', 'desc').limit(150).get(),
+    db.collection('chat_bans').get(),
+    db.collection('chat_flags').where('n', '>=', 3).get()]);
+  reports = r.docs.map(d => ({ id: d.id, ...d.data() }));
+  msgs = m.docs.map(d => ({ id: d.id, ...d.data() }));
+  bans = b.docs.map(d => ({ uid: d.id, ...d.data() })).filter(x => x.until > Date.now());
+  flags = f.docs.map(d => ({ uid: d.id, ...d.data() })).filter(x => x.last + 864e5 > Date.now() && !((x.ok || 0) > x.last));
+  for (const x of msgs) names[x.uid] = x.n; for (const x of reports) names[x.uid] = names[x.uid] || x.n; for (const x of bans) names[x.uid] = names[x.uid] || x.n;
+  render();
+}
+const banOf = uid => bans.find(b => b.uid === uid), flagOf = uid => flags.find(f => f.uid === uid);
+function status(uid) { const b = banOf(uid), f = flagOf(uid); return b ? `<span class="pill red">${b.until > Date.now() + 3e11 || /^Banned/.test(b.why || '') ? 'Banned' : 'Muted'} · ${left(b.until)}</span>` : f ? `<span class="pill gold">Auto-muted · ${left(f.last + 864e5)}</span>` : ''; }
+function actions(uid, mid) {
+  return `<div class="row">${mid ? `<button data-del="${esc(mid)}">🗑️ Delete message</button>` : ''}
+    <button data-ban="${esc(uid)}" data-h="24">Mute 24 h</button><button data-ban="${esc(uid)}" data-h="168">Ban 7 days</button>
+    <button class="b-red" data-ban="${esc(uid)}" data-h="forever">Ban forever</button>
+    ${banOf(uid) || flagOf(uid) ? `<button class="b-green" data-unban="${esc(uid)}">✅ Unmute</button>` : ''}</div>`;
+}
+function render() {
+  const byUser = {}; for (const r of reports) (byUser[r.uid] = byUser[r.uid] || []).push(r);
+  const users = Object.keys(byUser).sort((a, b) => byUser[b].length - byUser[a].length || byUser[b][0].at - byUser[a][0].at);
+  $('nRep').textContent = reports.length ? `(${reports.length})` : ''; $('nMut').textContent = bans.length + flags.length ? `(${bans.length + flags.length})` : '';
+  let h = '';
+  if (tab === 'reports') {
+    h = users.length ? users.map(uid => { const L = byUser[uid], reasons = {}; L.forEach(r => reasons[r.why] = (reasons[r.why] || 0) + 1);
+      const seen = new Set(); const lines = L.filter(r => !seen.has(r.mid) && seen.add(r.mid));
+      return `<div class="card"><span class="who">${esc(names[uid] || L[0].n)}</span><span class="pill">${L.length} report${L.length > 1 ? 's' : ''}</span>${status(uid)}
+        <div class="mut">${Object.entries(reasons).map(([k, v]) => `${esc(k)} ×${v}`).join(' · ')} · last ${ago(L[0].at)}</div>
+        ${lines.map(r => `<div class="msg">“${esc(r.t)}” <span class="mut">${ago(r.at)}</span></div>`).join('')}
+        ${actions(uid)}<div class="row"><button data-dismiss="${esc(uid)}">👍 Looks fine, clear reports</button><button data-wipe="${esc(uid)}">🧹 Delete all their messages</button></div></div>`; }).join('')
+      : '<div class="empty">No reports right now. 🎉</div>';
+  } else if (tab === 'chat') {
+    h = `<div class="card">${msgs.length ? msgs.map(m => `<div class="line"><div class="t"><span class="who">${esc(m.n)}</span>${status(m.uid)} ${esc(m.t)} <span class="mut">${ago(m.at)}</span></div><button data-del="${esc(m.id)}" title="Delete">🗑️</button><button data-ban="${esc(m.uid)}" data-h="24" title="Mute 24 h">🔇</button></div>`).join('') : '<div class="empty">No messages yet.</div>'}</div>
+      <div class="row"><button class="b-blue" id="reload">↻ Refresh</button></div>`;
+  } else {
+    const L = [...bans.map(b => ({ uid: b.uid, s: status(b.uid), why: b.why })), ...flags.filter(f => !banOf(f.uid)).map(f => ({ uid: f.uid, s: status(f.uid), why: `${f.n} players reported them` }))];
+    h = L.length ? L.map(x => `<div class="card"><span class="who">${esc(names[x.uid] || 'Pilot')}</span>${x.s}<div class="mut">${esc(x.why || '')}</div><div class="row"><button class="b-green" data-unban="${esc(x.uid)}">✅ Unmute</button></div></div>`).join('') : '<div class="empty">Nobody is muted or banned.</div>';
+  }
+  $('view').innerHTML = h;
+  $('reload') && ($('reload').onclick = loadAll);
+  document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => run(b, () => db.doc('chat_world/' + b.dataset.del).delete(), 'Message deleted'));
+  document.querySelectorAll('[data-ban]').forEach(b => b.onclick = () => { const h = b.dataset.h, uid = b.dataset.ban, nm = names[uid] || 'this pilot';
+    if (h === 'forever' && !confirm(`Ban ${nm} from chat forever?`)) return;
+    run(b, () => db.doc('chat_bans/' + uid).set({ until: h === 'forever' ? 9e15 : Date.now() + h * 36e5, why: h === 'forever' ? 'Banned forever' : h === '24' ? 'Muted 24 hours' : 'Banned 7 days', n: nm, at: Date.now() }), h === 'forever' ? `${nm} is banned` : `${nm} is muted`); });
+  document.querySelectorAll('[data-unban]').forEach(b => b.onclick = () => run(b, async () => { const uid = b.dataset.unban; await db.doc('chat_bans/' + uid).delete(); await db.doc('chat_flags/' + uid).set({ ok: Date.now() }, { merge: true }).catch(() => {}); }, 'Unmuted'));
+  document.querySelectorAll('[data-dismiss]').forEach(b => b.onclick = () => run(b, async () => { const uid = b.dataset.dismiss; const batch = db.batch(); reports.filter(r => r.uid === uid).forEach(r => batch.delete(db.doc('chat_reports/' + r.id))); await batch.commit();
+    if (flagOf(uid)) await db.doc('chat_flags/' + uid).set({ ok: Date.now() }, { merge: true }); }, 'Reports cleared'));
+  document.querySelectorAll('[data-wipe]').forEach(b => b.onclick = () => { if (!confirm(`Delete every chat message from ${names[b.dataset.wipe] || 'this pilot'}?`)) return;
+    run(b, async () => { const q = await db.collection('chat_world').where('uid', '==', b.dataset.wipe).get(); const batch = db.batch(); q.docs.forEach(d => batch.delete(d.ref)); await batch.commit(); }, 'Messages deleted'); });
+}
+async function run(btn, fn, ok) { btn.disabled = true; try { await fn(); toast(ok); await loadAll(); } catch (e) { toast('Error: ' + (e.code || e.message)); btn.disabled = false; } }
+// housekeeping each visit: chat messages older than 30 days are deleted
+async function cleanup() { try { const q = await db.collection('chat_world').where('at', '<', Date.now() - 30 * 864e5).limit(400).get(); if (!q.size) return; const b = db.batch(); q.docs.forEach(d => b.delete(d.ref)); await b.commit(); } catch (e) { console.warn('cleanup', e); } }
+</script>
+</body>
+</html>
