@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Inter:wght@400;500;600;700&family=Fredoka:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#07061a; --bg2:#0e0c2b; --glass:rgba(22,18,58,.55); --line:rgba(150,140,255,.18);
@@ -107,6 +107,28 @@
   .art.sm{background:radial-gradient(circle at 50% 40%,#5a22b8,#1a0a3d 70%)}
   .art.sm img.big{width:auto;height:84%;margin:4% auto 0;border-radius:24px;object-fit:contain}
 
+
+  /* Nightcap Words (cozy night theme from its brief) */
+  .nc{--nb:#0c0f2e;--gold:#f4b13c;--cream:#fff6e4;--brown:#3a2412;font-family:Nunito,Inter,sans-serif;background:var(--nb);color:var(--cream);border-radius:28px;overflow:hidden;border:1px solid rgba(244,177,60,.28);box-shadow:0 20px 60px rgba(244,177,60,.08)}
+  .nc .banner{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+  .nc .inner{padding:28px 32px 32px;display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:start}
+  .nc h3,.nc h4{font-family:Fredoka,Nunito,sans-serif;font-weight:700;letter-spacing:0}
+  .nc .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .nc{position:relative}
+  .nc .top{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+  .nc .top img{width:60px;height:60px;border-radius:15px}
+  .nc .top h3{font-size:26px;color:var(--gold)}
+  .nc .pillgold{display:inline-block;font-family:Fredoka,sans-serif;font-weight:700;font-size:13px;letter-spacing:.08em;background:var(--gold);color:var(--brown);padding:6px 16px;border-radius:99px}
+  .nc p{margin:0 0 14px;color:rgba(255,246,228,.85)}
+  .nc .small{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,246,228,.6)}
+  .nc ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+  .nc li{background:rgba(255,246,228,.06);border:1px solid rgba(255,246,228,.1);border-radius:14px;padding:10px 14px;font-size:14.5px;color:rgba(255,246,228,.82)}
+  .nc li b{color:var(--cream)}
+  .nc .shots img{width:170px;border-color:rgba(244,177,60,.25)}
+  .nc .shots{padding:0 32px 28px;margin:0}
+  @media (max-width:900px){.nc .inner{grid-template-columns:1fr}}
+  @media (max-width:640px){.nc .inner{padding:22px 20px}.nc .shots{padding:0 20px 22px}.nc .shots img{width:150px}}
+
   /* community + contact */
   .duo{display:grid;grid-template-columns:1fr 1fr;gap:20px}
   .panel{border:1px solid var(--line);border-radius:24px;padding:28px;background:var(--glass)}
@@ -181,7 +203,7 @@
     <div class="wrap">
       <div class="sec-head">
         <h2>Our games</h2>
-        <p>One game launching now, three more on the way.</p>
+        <p>One game launching now, four more on the way.</p>
       </div>
 
       <div class="feature" id="wormzy-galaxy">
@@ -222,6 +244,37 @@
         <div class="feat"><b>🌙 Star Station</b><span>Build a moon base that powers your whole fleet.</span></div>
         <div class="feat"><b>👾 Giant bosses</b><span>Every stage ends in a boss. Beat it to go deeper.</span></div>
       </div>
+    </div>
+  </section>
+
+  <!-- NIGHTCAP WORDS (second release, coming soon) -->
+  <section id="nightcap-words" style="padding-top:8px">
+    <div class="wrap">
+      <article class="nc">
+        <img class="banner" src="img/nc-hero-1600.webp" srcset="img/nc-hero-1600.webp 1600w, img/nc-hero-2800.webp 2800w" sizes="(max-width:1120px) 100vw, 1080px" alt="Nightcap Words, coming soon. Four cozy word puzzles to end your day." width="1600" height="900" loading="lazy">
+        <div class="inner">
+          <div>
+            <h3 class="vh">Nightcap Words</h3>
+            <p>Nightcap Words is your nightly wind-down. Every evening, a new set of four word puzzles is waiting: climb a word <b>Ladder</b> one letter at a time, fill a themed <b>Mini Grid</b> crossword, crack the hidden <b>Keyword</b> from a clue, and sort sixteen words into four secret <b>Rings</b>.</p>
+            <p>Pick Easy, Normal or Expert, score up to 100 on each puzzle, and see how you stack up on the nightly leaderboards. It's cozy, quick, and made for the end of the day.</p>
+            <div class="small">Coming soon to iPhone &amp; Android</div>
+          </div>
+          <ul>
+            <li><b>🌙 Four new puzzles every night:</b> Ladder, Mini Grid, Keyword and Rings</li>
+            <li><b>🏆 Scores and competition:</b> up to 100 per puzzle, daily leaderboards for Easy, Normal and Expert, and a weekly tournament</li>
+            <li><b>🔥 Streaks:</b> nightly streaks with streak freezes, coins, rank emblems and titles</li>
+            <li><b>🧩 Bonus puzzles:</b> a Weekend Word Hunt every Saturday and a bigger Sunday Crossword</li>
+            <li><b>❄️ Holiday seasons:</b> Snowy Nights, Spooky Week and Sweetheart Week</li>
+            <li><b>🕯️ Easy on the eyes:</b> the screen dims after 9 PM, with adjustable text size and high contrast</li>
+          </ul>
+        </div>
+        <div class="shots" aria-label="Nightcap Words screenshots">
+          <img src="img/nc-shot-home.webp" alt="Home screen with tonight's four puzzles" loading="lazy" width="420" height="909">
+          <img src="img/nc-shot-keyword.webp" alt="Keyword puzzle" loading="lazy" width="420" height="909">
+          <img src="img/nc-shot-rings.webp" alt="Rings puzzle" loading="lazy" width="420" height="909">
+          <img src="img/nc-shot-mini-grid.webp" alt="Mini Grid crossword" loading="lazy" width="420" height="909">
+        </div>
+      </article>
     </div>
   </section>
 
