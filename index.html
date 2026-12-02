@@ -2,25 +2,296 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wormzy Gaming</title>
+<meta name="description" content="Wormzy Gaming is a small indie game studio. Our first game, Wormzy Galaxy: Idle Space RPG, launches on iPhone and iPad in December 2026.">
+<meta name="theme-color" content="#07061a">
+<meta property="og:title" content="Wormzy Gaming">
+<meta property="og:description" content="Indie mobile games. Wormzy Galaxy: Idle Space RPG is coming to iPhone and iPad.">
+<meta property="og:image" content="https://bigkatt.github.io/img/share.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  body{margin:0;background:#fbf6ea;color:#2b2114;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
-  main{max-width:640px;margin:0 auto;padding:48px 20px}
-  h1{font-size:30px;margin:0 0 6px}
-  a{color:#2f6b2a}
+  :root{
+    --bg:#07061a; --bg2:#0e0c2b; --glass:rgba(22,18,58,.55); --line:rgba(150,140,255,.18);
+    --text:#eceaff; --muted:#a9a5d6; --green:#7cf25a; --purple:#9b6bff; --pink:#ff5fd2; --gold:#ffcf4a;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+  img{max-width:100%;height:auto;display:block}
+  [id]{scroll-margin-top:76px}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{font-family:Orbitron,Inter,sans-serif;letter-spacing:.02em;line-height:1.15;margin:0}
+
+  /* stars */
+  .stars,.stars::before,.stars::after{position:fixed;inset:0;pointer-events:none;z-index:0;content:"";
+    background-image:radial-gradient(1px 1px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 120px 80px,#cfc8ff,transparent),
+    radial-gradient(1.5px 1.5px at 200px 160px,#fff,transparent),radial-gradient(1px 1px at 300px 40px,#b9f7a6,transparent),
+    radial-gradient(1px 1px at 380px 210px,#fff,transparent),radial-gradient(1.5px 1.5px at 60px 250px,#ffd6f5,transparent);
+    background-size:420px 280px;opacity:.55}
+  .stars::before{background-size:300px 340px;opacity:.4;animation:drift 120s linear infinite}
+  .stars::after{background-size:520px 460px;opacity:.3;animation:drift 200s linear infinite reverse}
+  @keyframes drift{from{background-position:0 0}to{background-position:0 -1400px}}
+  @media (prefers-reduced-motion:reduce){.stars::before,.stars::after{animation:none}}
+  main,header,footer{position:relative;z-index:1}
+
+  /* nav */
+  header{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(7,6,26,.7);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Orbitron,sans-serif;font-weight:800;font-size:17px}
+  .brand img{width:34px;height:34px;border-radius:9px}
+  .brand span b{color:var(--green)}
+  .links{display:flex;gap:22px;font-size:14px;font-weight:600}
+  .links a{text-decoration:none;color:var(--muted)}
+  .links a:hover{color:var(--text)}
+
+  /* hero */
+  .hero{position:relative;padding:72px 0 64px;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;background:url(img/hero-bg.webp) center/cover no-repeat;opacity:.38;mask-image:linear-gradient(#000 55%,transparent);-webkit-mask-image:linear-gradient(#000 55%,transparent)}
+  .hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+  .eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green);background:rgba(124,242,90,.1);border:1px solid rgba(124,242,90,.35);padding:5px 12px;border-radius:99px;margin-bottom:18px}
+  .hero h1{font-size:clamp(38px,6vw,64px);font-weight:800}
+  .hero h1 .g{background:linear-gradient(90deg,var(--green),#3fe0c5 45%,var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lead{font-size:clamp(17px,2vw,19px);color:var(--muted);max-width:520px;margin:18px 0 28px}
+  .btns{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border-radius:14px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid var(--line);background:var(--glass);transition:transform .15s,border-color .15s}
+  .btn:hover{transform:translateY(-2px);border-color:rgba(150,140,255,.5)}
+  .btn.primary{background:linear-gradient(135deg,#5ad13a,#2fb59b);border:0;color:#04140a}
+  .btn.discord{background:#5865f2;border:0;color:#fff}
+  .btn svg{width:20px;height:20px;flex:none}
+  .btn small{display:block;font-size:11px;font-weight:600;opacity:.8;line-height:1.1}
+  .btn .t{line-height:1.15}
+  .poster{justify-self:center;width:min(310px,80%);border-radius:24px;box-shadow:0 0 0 1px var(--line),0 30px 80px rgba(124,242,90,.18),0 10px 40px rgba(155,107,255,.35);transform:rotate(2deg);animation:float 6s ease-in-out infinite}
+  @keyframes float{50%{transform:rotate(2deg) translateY(-10px)}}
+  @media (prefers-reduced-motion:reduce){.poster{animation:none}}
+
+  section{padding:64px 0}
+  .sec-head{text-align:center;margin-bottom:36px}
+  .sec-head h2{font-size:clamp(26px,4vw,36px)}
+  .sec-head p{color:var(--muted);margin:10px auto 0;max-width:560px}
+
+  /* featured */
+  .feature{background:linear-gradient(160deg,rgba(124,242,90,.08),rgba(155,107,255,.10) 60%,rgba(255,95,210,.06));border:1px solid var(--line);border-radius:28px;padding:32px;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+  .feature .icon{width:132px;height:132px;border-radius:30px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  .feature h3{font-size:clamp(22px,3vw,30px)}
+  .feature .sub{color:var(--green);font-weight:700;margin:6px 0 12px}
+  .feature p{color:var(--muted);margin:0 0 18px}
+  .platforms{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+  .pill{font-size:13px;font-weight:600;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:rgba(0,0,0,.25)}
+  .pill.live{border-color:rgba(124,242,90,.5);color:var(--green)}
+  .pill i{font-style:normal;color:var(--muted);font-weight:500}
+  .shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 2px 8px;margin:0 -2px;scrollbar-width:thin}
+  .shots img{flex:none;width:190px;height:auto;border-radius:18px;scroll-snap-align:start;border:1px solid var(--line)}
+  .feats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:24px}
+  .feat{background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:16px}
+  .feat b{display:block;font-size:15px;margin-bottom:4px}
+  .feat span{color:var(--muted);font-size:14px}
+
+  /* coming soon */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{background:var(--glass);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+  .card:hover{transform:translateY(-4px);border-color:rgba(150,140,255,.45)}
+  .card .art{position:relative;aspect-ratio:16/10;overflow:hidden;background:#110e30}
+  .card .art img{width:100%;height:100%;object-fit:cover}
+  .card .art .ic{position:absolute;left:16px;bottom:-26px;width:64px;height:64px;border-radius:16px;border:2px solid var(--bg2);box-shadow:0 6px 18px rgba(0,0,0,.5);object-fit:cover}
+  .card .body{padding:20px 18px 22px}
+  .card h3{font-size:18px}
+  .card p{color:var(--muted);font-size:14px;margin:8px 0 14px}
+  .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:rgba(255,207,74,.12);color:var(--gold);border:1px solid rgba(255,207,74,.35)}
+  .art.sm{background:radial-gradient(circle at 50% 40%,#5a22b8,#1a0a3d 70%)}
+  .art.sm img.big{width:auto;height:84%;margin:4% auto 0;border-radius:24px;object-fit:contain}
+
+  /* community + contact */
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .panel{border:1px solid var(--line);border-radius:24px;padding:28px;background:var(--glass)}
+  .panel h3{font-size:20px;margin-bottom:8px}
+  .panel p{color:var(--muted);margin:0 0 18px}
+  .panel.dc{background:linear-gradient(150deg,rgba(88,101,242,.28),rgba(22,18,58,.55))}
+  .mail{font-weight:700;color:var(--green);word-break:break-all}
+
+  footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:14px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:8px 18px}
+  footer a{color:var(--muted)}
+  footer a:hover{color:var(--text)}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;text-align:center}
+    .hero p.lead{margin-left:auto;margin-right:auto}
+    .btns{justify-content:center}
+    .poster{width:min(210px,56%);order:-1}
+    .hero{padding:40px 0 48px}
+    .feats{grid-template-columns:1fr 1fr}
+    .grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:640px){
+    .links a.hide-s{display:none}
+    .links{gap:16px}
+    .feature{grid-template-columns:1fr;padding:22px;text-align:center}
+    .feature .icon{width:104px;height:104px;margin:0 auto;border-radius:24px}
+    .platforms,.feature .btns{justify-content:center}
+    .shots img{width:160px}
+    .grid,.duo{grid-template-columns:1fr}
+    section{padding:48px 0}
+  }
 </style>
 </head>
 <body>
-<main>
-  <h1>Wormzy Gaming</h1>
-  <p>Maker of <strong>Wild Hunter: Idle Hunt</strong>.</p>
-  <ul>
-    <li><a href="links.html">All Wormzy Gaming links (test the game, Discord)</a></li>
-    <li><a href="privacy-policy.html">Wild Hunter privacy policy</a></li>
-    <li><a href="delete-data.html">Delete your Wild Hunter data</a></li>
-  </ul>
-  <p>Contact: <a href="mailto:wormzygaming@gmail.com">wormzygaming@gmail.com</a></p>
+<div class="stars" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><img src="img/wg-icon.webp" alt=""><span>Wormzy <b>Gaming</b></span></a>
+    <nav class="links">
+      <a href="#games">Games</a>
+      <a href="#community" class="hide-s">Community</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Indie mobile games</span>
+        <h1>Wormzy <span class="g">Gaming</span></h1>
+        <p class="lead">We make colorful idle adventures you can play anywhere. Our first game, <strong>Wormzy Galaxy</strong>, blasts onto iPhone and iPad this December.</p>
+        <div class="btns">
+          <a class="btn primary" href="#wormzy-galaxy">Meet Wormzy Galaxy</a>
+          <a class="btn discord" href="https://discord.gg/DkufypnQDc" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.1 0l.5.4c-.6.4-1.3.7-2 1L17.9 21a19.7 19.7 0 0 0 6-3c.5-5.1-.8-9.6-3.6-13.6ZM8 15.3c-1.2 0-2.1-1.1-2.1-2.4S6.8 10.5 8 10.5s2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm8 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></svg>
+            Join our Discord
+          </a>
+        </div>
+      </div>
+      <img class="poster" src="img/wg-poster.webp" alt="Wormzy Galaxy: Idle Space RPG title art" width="640" height="960">
+    </div>
+  </div>
+
+  <!-- FEATURED GAME -->
+  <section id="games">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Our games</h2>
+        <p>One game launching now, three more on the way.</p>
+      </div>
+
+      <div class="feature" id="wormzy-galaxy">
+        <img class="icon" src="img/wg-icon.webp" alt="Wormzy Galaxy app icon" width="400" height="400">
+        <div>
+          <h3>Wormzy Galaxy: Idle Space RPG</h3>
+          <div class="sub">Craft gear, build, blast aliens</div>
+          <p>Your ship fights on its own, even while you're away. Craft gear in the Foundry, build your Star Station, summon skills and drones, and blast your way across the galaxy, one boss at a time.</p>
+          <div class="platforms">
+            <span class="pill live">iPhone &amp; iPad <i>· December 2026</i></span>
+            <span class="pill">Android <i>· early 2027</i></span>
+          </div>
+          <div class="btns">
+            <!-- APP STORE LINK: when the game is live, replace href="#" below with the App Store link and change the text to "Download on the App Store" -->
+            <a class="btn" href="#" onclick="return false" aria-disabled="true">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9a4.8 4.8 0 0 0-3.8-2c-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9a5 5 0 0 0-4.2 2.6c-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5a11 11 0 0 0 1.4-2.9 4.5 4.5 0 0 1-2.6-4.1ZM13.9 5a4.4 4.4 0 0 0 1-3.2 4.6 4.6 0 0 0-3 1.5 4.3 4.3 0 0 0-1 3.1A3.8 3.8 0 0 0 13.9 5Z"/></svg>
+              <span class="t"><small>Coming soon on the</small>App Store</span>
+            </a>
+            <a class="btn" href="#" onclick="return false" aria-disabled="true">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 1.8c-.3.3-.5.8-.5 1.4v17.6c0 .6.2 1.1.5 1.4l9.9-10.2L3.6 1.8Zm11.3 11.6 2.9 2.9-11.1 6.4c-.5.3-1 .4-1.4.3l9.6-9.6Zm0-2.8L5.3 1c.4-.1.9 0 1.4.3l11.1 6.4-2.9 2.9Zm4.3-2 3 1.7c.9.5.9 2.8 0 3.3l-3 1.7-3.1-3.3 3.1-3.4Z"/></svg>
+              <span class="t"><small>Coming 2027 on</small>Google Play</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="shots" aria-label="Wormzy Galaxy screenshots">
+        <img src="img/wg-shot-battle.webp" alt="Battle screen" loading="lazy" width="420" height="912">
+        <img src="img/wg-shot-boss.webp" alt="Boss fight" loading="lazy" width="420" height="912">
+        <img src="img/wg-shot-station.webp" alt="Star Station" loading="lazy" width="420" height="912">
+        <img src="img/wg-shot-summon.webp" alt="Summon skills and drones" loading="lazy" width="420" height="912">
+        <img src="img/wg-shot-hangar.webp" alt="Hangar" loading="lazy" width="420" height="912">
+      </div>
+
+      <div class="feats">
+        <div class="feat"><b>🚀 Idle battles</b><span>Your ship keeps fighting and earning while you're away.</span></div>
+        <div class="feat"><b>⚒️ The Foundry</b><span>Craft gear across 12 tiers, from Scrap to Cosmic.</span></div>
+        <div class="feat"><b>🌙 Star Station</b><span>Build a moon base that powers your whole fleet.</span></div>
+        <div class="feat"><b>👾 Giant bosses</b><span>Every stage ends in a boss. Beat it to go deeper.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMING SOON -->
+  <section id="coming-soon" style="padding-top:8px">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Coming soon</h2>
+        <p>A peek at what we're building next.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="art"><img src="img/wh-banner.webp" alt="Wild Hunter art" loading="lazy"></div>
+          <div class="body">
+            <h3>Wild Hunter: Idle Hunt</h3>
+            <p>Your archer hunts while you rest. Craft legendary gear, raise animal companions and take down giant beasts across wild lands.</p>
+            <span class="tag">Coming soon</span>
+          </div>
+        </article>
+        <article class="card">
+          <div class="art sm"><img class="big" src="img/sm-icon.webp" alt="Stickmancer art" loading="lazy"></div>
+          <div class="body">
+            <h3>Stickmancer</h3>
+            <p>A stick-figure mage holds the line with lightning and fire as waves of enemies march in. Hold your ground and grow your power.</p>
+            <span class="tag">Coming soon</span>
+          </div>
+        </article>
+        <article class="card">
+          <div class="art"><img src="img/dd-board.webp" alt="Dino Dice art" loading="lazy" style="object-position:center 35%"></div>
+          <div class="body">
+            <h3>Dino Dice</h3>
+            <p>Roll the dice, race around a prehistoric board, hatch dinosaurs and build your jungle village.</p>
+            <span class="tag">In the works</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMUNITY + CONTACT -->
+  <section id="community" style="padding-top:8px">
+    <div class="wrap duo">
+      <div class="panel dc">
+        <h3>Join the community</h3>
+        <p>Chat with other players, share tips and builds, report bugs and get the latest news first on our Discord server.</p>
+        <a class="btn discord" href="https://discord.gg/DkufypnQDc" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.1 0l.5.4c-.6.4-1.3.7-2 1L17.9 21a19.7 19.7 0 0 0 6-3c.5-5.1-.8-9.6-3.6-13.6ZM8 15.3c-1.2 0-2.1-1.1-2.1-2.4S6.8 10.5 8 10.5s2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm8 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></svg>
+          Join Wormzy Gaming on Discord
+        </a>
+      </div>
+      <div class="panel" id="contact">
+        <h3>Contact us</h3>
+        <p>Questions, support, press or business? Send us an email and we'll get back to you.</p>
+        <a class="btn" href="mailto:wormzygaming@gmail.com">✉️ <span class="mail">wormzygaming@gmail.com</span></a>
+      </div>
+    </div>
+  </section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <div>© <span id="yr">2026</span> Wormzy Gaming. All rights reserved.</div>
+    <nav>
+      <a href="wormzy-galaxy-privacy.html">Wormzy Galaxy privacy policy</a>
+      <a href="privacy-policy.html">Wild Hunter privacy policy</a>
+      <a href="delete-data.html">Delete your data</a>
+      <a href="mailto:wormzygaming@gmail.com">Contact</a>
+    </nav>
+  </div>
+</footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear()</script>
 </body>
 </html>
