@@ -170,7 +170,7 @@ function actions(uid, mid) {
     <button class="b-red" data-ban="${esc(uid)}" data-h="forever">Ban forever</button>
     ${banOf(uid) || flagOf(uid) ? `<button class="b-green" data-unban="${esc(uid)}">✅ Unmute</button>` : ''}</div>`;
 }
-$('devName').value = (() => { try { return localStorage.getItem('wgDevName') || 'Kevin'; } catch (e) { return 'Kevin'; } })();
+$('devName').value = (() => { try { const v = localStorage.getItem('wgDevName'); return v && v !== 'Kevin' ? v : 'Kevie'; } catch (e) { return 'Kevie'; } })();
 $('devText').oninput = () => $('devLeft').textContent = (300 - $('devText').value.length) + ' letters left';
 $('devSend').onclick = () => { const t = $('devText').value.trim().replace(/\s+/g, ' '), n = $('devName').value.trim().slice(0, 20) || 'Kevin';
   if (!t) return toast('Type a message first');
