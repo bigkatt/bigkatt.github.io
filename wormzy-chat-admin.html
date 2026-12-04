@@ -31,6 +31,9 @@ code{background:#0e1543;padding:2px 6px;border-radius:6px;word-break:break-all}
 .line .t{flex:1;min-width:0;word-break:break-word}
 .line button{padding:4px 8px;font-size:13px}
 .post{border-color:var(--gold)}.post textarea,.post input{width:100%;font:inherit;color:var(--txt);background:#0e1543;border:1px solid var(--line);border-radius:8px;padding:8px;margin-top:6px}.post textarea{min-height:70px;resize:vertical}
+.codef{border-color:var(--green)}.codef label{display:block;margin-top:8px;font-weight:700}.codef input,.codef select{font:inherit;color:var(--txt);background:#0e1543;border:1px solid var(--line);border-radius:8px;padding:7px;width:100%}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:4px}.rgrid label{margin:0;font-weight:600;font-size:13px;color:var(--mut)}
+.cname{font:800 20px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;color:var(--gold)}.pill.green{background:var(--green);color:#06231a}
 .dev{display:inline-block;font-size:11px;font-weight:900;color:#2a1d00;background:linear-gradient(#ffe14d,#f0a400);border-radius:6px;padding:0 6px;margin-right:6px}
 </style>
 </head>
@@ -52,6 +55,7 @@ code{background:#0e1543;padding:2px 6px;border-radius:6px;word-break:break-all}
       <button data-tab="reports" class="sel">🚩 Reports <span id="nRep"></span></button>
       <button data-tab="chat">🌍 Recent chat</button>
       <button data-tab="muted">⛔ Muted &amp; banned <span id="nMut"></span></button>
+      <button data-tab="codes">🎁 Redeem codes</button>
     </div>
     <div id="view"></div>
   </div>
@@ -73,6 +77,51 @@ const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&a
 const ago = t => { const m = Math.floor((Date.now() - t) / 60000); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.floor(m / 60) + ' h ago' : Math.floor(m / 1440) + ' days ago'; };
 const left = t => { const m = Math.ceil((t - Date.now()) / 60000); return t > Date.now() + 3e11 ? 'forever' : m < 60 ? m + ' min left' : m < 1440 ? Math.ceil(m / 60) + ' h left' : Math.ceil(m / 1440) + ' days left'; };
 function toast(t) { const e = $('toast'); e.textContent = t; e.style.opacity = 1; clearTimeout(toast.t); toast.t = setTimeout(() => e.style.opacity = 0, 2200); }
+let codes = [], codesLoaded = false;
+// Redeem codes (game reads codes/{CODE}; players type them in Settings > Redeem code). Reward kinds = CODE_REW in the game.
+const REW = [['gems', '💎 Gems'], ['gold', '🪙 Credits'], ['pcore', '⚡ Plasma Cores'], ['alloy', '🔩 Star Alloy'], ['mtix', '🔮 Psi Shards'], ['dtix', '🔩 Nano Parts'], ['frag', '✨ Star Fragments'], ['data', '💾 Research Data']];
+const REWN = Object.fromEntries(REW);
+const rewTxt = r => Object.entries(r || {}).map(([k, n]) => `${(REWN[k] || k).split(' ')[0]} ${Number(n).toLocaleString()} ${(REWN[k] || k).split(' ').slice(1).join(' ')}`).join(', ') || 'nothing';
+const cleanCode = t => String(t || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 20);
+async function loadCodes() { const q = await db.collection('codes').get(); codes = q.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.at || 0) - (a.at || 0)); codesLoaded = true; }
+function codeState(c) { return c.off ? ['Turned off', ''] : c.until && c.until < Date.now() ? ['Expired', 'red'] : c.max && (c.used || 0) >= c.max ? ['All used', 'gold'] : ['Active', 'green']; }
+function codesView() {
+  const d30 = new Date(Date.now() + 30 * 864e5), ymd = d30.getFullYear() + '-' + String(d30.getMonth() + 1).padStart(2, '0') + '-' + String(d30.getDate()).padStart(2, '0');
+  return `<div class="card codef"><b>➕ Make a new code</b>
+    <div class="mut">Players type it in the game: <b>Settings › Redeem code</b>. Works right away, no app update. Capital letters and numbers only (4 to 20).</div>
+    <label>Code</label><input id="cCode" maxlength="20" placeholder="LAUNCHDAY" autocapitalize="characters" spellcheck="false">
+    <label>Reward (fill in what you want to give)</label><div class="rgrid">${REW.map(([k, n]) => `<label>${n}<input type="number" min="0" data-rw="${k}" placeholder="0"></label>`).join('')}</div>
+    <label>Message players see (optional)</label><input id="cMsg" maxlength="200" placeholder="Thanks for playing! Happy holidays from Kevin">
+    <div class="rgrid"><label>How many players can use it<input type="number" min="0" id="cMax" placeholder="0 = no limit"></label>
+    <label>Last day it works<input type="date" id="cUntil" value="${ymd}"></label></div>
+    <div class="row"><button class="b-green" id="cMake">Create code</button></div></div>
+  ${!codesLoaded ? '<div class="empty">Loading codes…</div>' : codes.length ? codes.map(c => { const [st, col] = codeState(c);
+    return `<div class="card"><span class="cname">${esc(c.id)}</span><span class="pill ${col}">${st}</span>
+      <div>${esc(rewTxt(c.rew))}</div>${c.msg ? `<div class="mut">“${esc(c.msg)}”</div>` : ''}
+      <div class="mut">Used ${c.used || 0}${c.max ? ' of ' + c.max : ' (no limit)'} · ${c.until ? 'works until ' + new Date(c.until - 1).toLocaleDateString() : 'never expires'}</div>
+      <div class="row"><button data-coff="${esc(c.id)}">${c.off ? '▶️ Turn on' : '⏸️ Turn off'}</button><button class="b-red" data-cdel="${esc(c.id)}">🗑️ Delete</button></div></div>`; }).join('')
+    : '<div class="empty">No codes yet. Make your first one above!</div>'}`;
+}
+function codesBind() {
+  if (!codesLoaded) { loadCodes().then(() => tab === 'codes' && render()).catch(e => toast('Error: ' + (e.code || e.message))); }
+  if (!$('cMake')) return;
+  $('cCode').oninput = () => { const v = cleanCode($('cCode').value); if (v !== $('cCode').value) $('cCode').value = v; };
+  $('cMake').onclick = () => { const id = cleanCode($('cCode').value), rew = {};
+    document.querySelectorAll('[data-rw]').forEach(i => { const n = Math.floor(+i.value || 0); if (n > 0) rew[i.dataset.rw] = n; });
+    if (id.length < 4) return toast('The code needs at least 4 letters or numbers');
+    if (/^W[A-Z0-9]{6}$/.test(id)) return toast('Codes like W + 6 letters are saved for friend invites. Pick another.');
+    if (!Object.keys(rew).length) return toast('Add a reward first');
+    const u = $('cUntil').value, until = u ? new Date(u + 'T23:59:59').getTime() + 1000 : 0;
+    if (until && until < Date.now()) return toast('That date is already over');
+    const max = Math.max(0, Math.floor(+$('cMax').value || 0)), msg = $('cMsg').value.trim().slice(0, 200);
+    run($('cMake'), async () => { const ref = db.doc('codes/' + id);
+      if ((await ref.get()).exists) throw new Error(id + ' already exists. Pick another name.');
+      await ref.set({ rew, max, used: 0, until, msg, at: Date.now() }); codesLoaded = false; }, `✅ Code ${id} is live!`); };
+  document.querySelectorAll('[data-coff]').forEach(b => b.onclick = () => { const c = codes.find(x => x.id === b.dataset.coff);
+    run(b, async () => { await db.doc('codes/' + c.id).update({ off: !c.off }); codesLoaded = false; }, c.off ? 'Code turned on' : 'Code turned off'); });
+  document.querySelectorAll('[data-cdel]').forEach(b => b.onclick = () => { if (!confirm(`Delete code ${b.dataset.cdel}? Players won't be able to use it anymore.`)) return;
+    run(b, async () => { await db.doc('codes/' + b.dataset.cdel).delete(); codesLoaded = false; }, 'Code deleted'); });
+}
 let tab = 'reports', reports = [], msgs = [], bans = [], flags = [], names = {};
 
 $('signBtn').onclick = async () => {
@@ -147,11 +196,14 @@ function render() {
   } else if (tab === 'chat') {
     h = `<div class="card">${msgs.length ? msgs.map(m => `<div class="line"><div class="t">${m.dev ? '<span class="dev">DEV</span>' : ''}<span class="who">${esc(m.n)}</span>${status(m.uid)} ${esc(m.t)} <span class="mut">${ago(m.at)}</span></div><button data-del="${esc(m.id)}" title="Delete">🗑️</button><button data-ban="${esc(m.uid)}" data-h="24" title="Mute 24 h">🔇</button></div>`).join('') : '<div class="empty">No messages yet.</div>'}</div>
       <div class="row"><button class="b-blue" id="reload">↻ Refresh</button></div>`;
+  } else if (tab === 'codes') {
+    h = codesView();
   } else {
     const L = [...bans.map(b => ({ uid: b.uid, s: status(b.uid), why: b.why })), ...flags.filter(f => !banOf(f.uid)).map(f => ({ uid: f.uid, s: status(f.uid), why: `${f.n} players reported them` }))];
     h = L.length ? L.map(x => `<div class="card"><span class="who">${esc(names[x.uid] || 'Pilot')}</span>${x.s}<div class="mut">${esc(x.why || '')}</div><div class="row"><button class="b-green" data-unban="${esc(x.uid)}">✅ Unmute</button></div></div>`).join('') : '<div class="empty">Nobody is muted or banned.</div>';
   }
   $('view').innerHTML = h;
+  if (tab === 'codes') codesBind();
   $('reload') && ($('reload').onclick = loadAll);
   document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => run(b, () => db.doc('chat_world/' + b.dataset.del).delete(), 'Message deleted'));
   document.querySelectorAll('[data-ban]').forEach(b => b.onclick = () => { const h = b.dataset.h, uid = b.dataset.ban, nm = names[uid] || 'this pilot';
