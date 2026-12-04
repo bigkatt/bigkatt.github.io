@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wormzy Gaming</title>
-<meta name="description" content="Wormzy Gaming is a small indie game studio. Our first game, Wormzy Galaxy: Idle Space RPG, launches on iPhone and iPad in December 2026.">
+<meta name="description" content="Wormzy Gaming is a small indie game studio. Our first game, Wormzy Galaxy: Idle Space RPG, launches on iPhone and iPad on December 17, 2026.">
 <meta name="theme-color" content="#07061a">
 <meta property="og:title" content="Wormzy Gaming">
 <meta property="og:description" content="Indie mobile games. Wormzy Galaxy: Idle Space RPG is coming to iPhone and iPad.">
@@ -86,6 +86,7 @@
   .pill{font-size:13px;font-weight:600;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:rgba(0,0,0,.25)}
   .pill.live{border-color:rgba(124,242,90,.5);color:var(--green)}
   .pill i{font-style:normal;color:var(--muted);font-weight:500}
+  .pill.count{border-color:rgba(255,207,74,.45);color:var(--gold)}
   .shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 2px 8px;margin:0 -2px;scrollbar-width:thin}
   .shots img{flex:none;width:190px;height:auto;border-radius:18px;scroll-snap-align:start;border:1px solid var(--line)}
   .feats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:24px}
@@ -183,9 +184,9 @@
   <div class="hero">
     <div class="wrap">
       <div>
-        <span class="eyebrow">Indie mobile games</span>
+        <span class="eyebrow">🚀 Wormzy Galaxy launches Dec 17</span>
         <h1>Wormzy <span class="g">Gaming</span></h1>
-        <p class="lead">We make colorful idle adventures you can play anywhere. Our first game, <strong>Wormzy Galaxy</strong>, blasts onto iPhone and iPad this December.</p>
+        <p class="lead">We make colorful idle adventures you can play anywhere. Our first game, <strong>Wormzy Galaxy</strong>, blasts onto iPhone and iPad on <strong>Thursday, December 17</strong>.</p>
         <div class="btns">
           <a class="btn primary" href="#wormzy-galaxy">Meet Wormzy Galaxy</a>
           <a class="btn discord" href="https://discord.gg/DkufypnQDc" target="_blank" rel="noopener">
@@ -210,17 +211,18 @@
         <img class="icon" src="img/wg-icon.webp" alt="Wormzy Galaxy app icon" width="400" height="400">
         <div>
           <h3>Wormzy Galaxy: Idle Space RPG</h3>
-          <div class="sub">Craft gear, build, blast aliens</div>
+          <div class="sub">Craft Gear &amp; Blast Aliens</div>
           <p>Your ship fights on its own, even while you're away. Craft gear in the Foundry, build your Star Station, summon skills and drones, and blast your way across the galaxy, one boss at a time.</p>
           <div class="platforms">
-            <span class="pill live">iPhone &amp; iPad <i>· December 2026</i></span>
+            <span class="pill live">iPhone &amp; iPad <i>· December 17, 2026</i></span>
+            <span class="pill count" id="wg-count" hidden></span>
             <span class="pill">Android <i>· early 2027</i></span>
           </div>
           <div class="btns">
-            <!-- APP STORE LINK: when the game is live, replace href="#" below with the App Store link and change the text to "Download on the App Store" -->
-            <a class="btn" href="#" onclick="return false" aria-disabled="true">
+            <!-- App Store button: set APP_STORE_URL in the script at the bottom of this page -->
+            <a class="btn" id="wg-appstore" href="#" onclick="return false" aria-disabled="true">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9a4.8 4.8 0 0 0-3.8-2c-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9a5 5 0 0 0-4.2 2.6c-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5a11 11 0 0 0 1.4-2.9 4.5 4.5 0 0 1-2.6-4.1ZM13.9 5a4.4 4.4 0 0 0 1-3.2 4.6 4.6 0 0 0-3 1.5 4.3 4.3 0 0 0-1 3.1A3.8 3.8 0 0 0 13.9 5Z"/></svg>
-              <span class="t"><small>Coming soon on the</small>App Store</span>
+              <span class="t" id="wg-appstore-t"><small>Coming Dec 17 to the</small>App Store</span>
             </a>
             <a class="btn" href="#" onclick="return false" aria-disabled="true">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 1.8c-.3.3-.5.8-.5 1.4v17.6c0 .6.2 1.1.5 1.4l9.9-10.2L3.6 1.8Zm11.3 11.6 2.9 2.9-11.1 6.4c-.5.3-1 .4-1.4.3l9.6-9.6Zm0-2.8L5.3 1c.4-.1.9 0 1.4.3l11.1 6.4-2.9 2.9Zm4.3-2 3 1.7c.9.5.9 2.8 0 3.3l-3 1.7-3.1-3.3 3.1-3.4Z"/></svg>
@@ -339,12 +341,34 @@
     <div>© <span id="yr">2026</span> Wormzy Gaming. All rights reserved.</div>
     <nav>
       <a href="wormzy-galaxy-privacy.html">Wormzy Galaxy privacy policy</a>
+      <a href="nightcap-words-privacy.html">Nightcap Words privacy policy</a>
       <a href="privacy-policy.html">Wild Hunter privacy policy</a>
       <a href="delete-data.html">Delete your data</a>
       <a href="mailto:wormzygaming@gmail.com">Contact</a>
     </nav>
   </div>
 </footer>
-<script>document.getElementById('yr').textContent=new Date().getFullYear()</script>
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+// ===== Wormzy Galaxy App Store link =====
+// Paste the App Store link between the quotes when Apple gives it to us.
+// Before Dec 17 the button says "Pre-order on the App Store"; from Dec 17 it says "Download on the App Store".
+var APP_STORE_URL = "";
+var LAUNCH = new Date("2026-12-17T00:00:00");
+
+(function(){
+  var now=new Date(), live=now>=LAUNCH;
+  var days=Math.ceil((LAUNCH-now)/864e5);
+  var c=document.getElementById('wg-count');
+  if(!live){c.textContent=days===1?'Launches tomorrow!':days+' days to go';c.hidden=false}
+  else{c.textContent='Out now!';c.hidden=false}
+  if(APP_STORE_URL){
+    var a=document.getElementById('wg-appstore');
+    a.href=APP_STORE_URL;a.target='_blank';a.rel='noopener';a.onclick=null;a.removeAttribute('aria-disabled');a.classList.add('primary');
+    document.getElementById('wg-appstore-t').innerHTML=live?'<small>Download on the</small>App Store':'<small>Pre-order on the</small>App Store';
+  }
+})();
+</script>
 </body>
 </html>
