@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nightcap Words — Privacy Policy</title>
+<style>
+  :root{--ink:#e9ecff;--muted:#a7b0d8;--bg:#0c0f2e;--card:#171c4d;--line:#2f3778;--accent:#ffcf6b;--gold:#ffd34d}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(ellipse at 50% -10%,#2a2470 0%,transparent 55%),var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  main{max-width:760px;margin:0 auto;padding:32px 20px 60px}
+  h1{font-size:28px;line-height:1.2;margin:0 0 4px}
+  .sub{color:var(--muted);margin:0 0 18px}
+  h2{font-size:19px;margin:30px 0 8px;color:var(--accent)}
+  p,li{max-width:68ch}
+  ul{padding-left:22px}
+  li{margin:4px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:18px 0}
+  a{color:var(--accent)}
+  code{background:rgba(255,255,255,.08);padding:1px 5px;border-radius:5px}
+  .share{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 8px}
+  .share input{flex:1;min-width:220px;background:#0b1035;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:14px}
+  .share button{background:linear-gradient(#ffd34d,#f0a400);color:#2b1a00;border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:800;cursor:pointer}
+  .share button:active{transform:translateY(1px)}
+  footer{margin-top:40px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Privacy Policy</h1>
+  <p class="sub">Nightcap Words (iPhone and iPad app <code>com.bigkatt.nightcapwords</code>) · Last updated: December 4, 2026</p>
+
+  <div class="share">
+    <input id="link" readonly value="https://wormzygaming.com/nightcap-words-privacy.html" aria-label="Link to this page">
+    <button id="copy" type="button">Copy link</button>
+  </div>
+
+  <div class="card">
+    <strong>In short:</strong> Nightcap Words keeps your puzzles, scores and settings on your own device. There are no accounts, and we don't collect your name, email, contacts, photos or location. Plus is sold through Apple. Free players can choose to watch an optional ad from Google AdMob for a bonus. We don't sell your personal information.
+  </div>
+
+  <h2>Who we are</h2>
+  <p>Nightcap Words is made by an independent developer, Wormzy Gaming ("we", "us"). If you have any question about this policy, email us at <a href="mailto:wormzygaming@gmail.com">wormzygaming@gmail.com</a>.</p>
+
+  <h2>Information the app keeps on your device</h2>
+  <p>Your puzzles, scores, streak, coins, badges, settings and leaderboard name are saved in the app's storage on your phone or tablet. They are not sent to us. Uninstalling the app deletes them.</p>
+
+  <h2>Purchases (Nightcap Words Plus)</h2>
+  <p>Plus subscriptions are sold and handled by Apple. Apple takes the payment and tells the app whether your subscription is active. We never see your card, payment details or Apple ID. You can manage or cancel Plus in your device's Settings → your name → Subscriptions.</p>
+
+  <h2>Optional ads (Google AdMob)</h2>
+  <p>Free players can choose to watch a rewarded ad (for example for an extra hint or coins). Plus members and players in their free trial are not shown ads. Ads are provided by Google AdMob. To show ads, measure them and prevent fraud, AdMob may collect:</p>
+  <ul>
+    <li>your device's advertising identifier (on iPhone, only if you allow tracking when asked) and other device identifiers</li>
+    <li>approximate location, based on your IP address</li>
+    <li>information about how you interact with ads, plus crash and performance data</li>
+  </ul>
+  <p>Google uses this data as described in <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. On iPhone you can change your tracking choice in Settings → Privacy &amp; Security → Tracking. Players in the European Economic Area and the UK are asked for consent before personalized ads are shown, and can change it in the app's Settings.</p>
+
+  <h2>What we don't do</h2>
+  <ul>
+    <li>We don't have accounts and don't collect your name, email, contacts, photos or precise location.</li>
+    <li>We don't sell your personal information.</li>
+  </ul>
+
+  <h2>Children</h2>
+  <p>Nightcap Words is for a general audience. We don't knowingly collect personal information from anyone, including children under 13. If you believe a child has given us personal information, contact us and we will help remove it.</p>
+
+  <h2 id="delete">Delete your data</h2>
+  <p>Everything the app saves is on your device, so uninstalling the app deletes it. Depending on where you live (for example the EU, UK or California) you may have extra rights to access or delete data; email us and we'll help.</p>
+
+  <h2>Changes to this policy</h2>
+  <p>If the app adds features that use data (for example online leaderboards), we will update this page and change the date at the top before those features go live.</p>
+
+  <h2>Contact</h2>
+  <p>Email: <a href="mailto:wormzygaming@gmail.com">wormzygaming@gmail.com</a></p>
+  <footer>© 2026 Wormzy Gaming · Nightcap Words</footer>
+</main>
+<script>
+  document.getElementById('copy').addEventListener('click', async () => {
+    const b = document.getElementById('copy'), i = document.getElementById('link');
+    try { await navigator.clipboard.writeText(i.value); } catch (e) { i.select(); document.execCommand('copy'); }
+    b.textContent = 'Copied!'; setTimeout(() => { b.textContent = 'Copy link'; }, 1600);
+  });
+</script>
+</body>
+</html>
