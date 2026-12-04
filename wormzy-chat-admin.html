@@ -30,6 +30,8 @@ code{background:#0e1543;padding:2px 6px;border-radius:6px;word-break:break-all}
 .line{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px solid #222c6a}
 .line .t{flex:1;min-width:0;word-break:break-word}
 .line button{padding:4px 8px;font-size:13px}
+.post{border-color:var(--gold)}.post textarea,.post input{width:100%;font:inherit;color:var(--txt);background:#0e1543;border:1px solid var(--line);border-radius:8px;padding:8px;margin-top:6px}.post textarea{min-height:70px;resize:vertical}
+.dev{display:inline-block;font-size:11px;font-weight:900;color:#2a1d00;background:linear-gradient(#ffe14d,#f0a400);border-radius:6px;padding:0 6px;margin-right:6px}
 </style>
 </head>
 <body>
@@ -41,6 +43,11 @@ code{background:#0e1543;padding:2px 6px;border-radius:6px;word-break:break-all}
   </div>
   <div id="notAdmin" class="help" style="display:none"></div>
   <div id="app" style="display:none">
+    <div class="card post"><b>📣 Post in World chat as the developer</b>
+      <div class="mut">Every player sees it with a gold <span class="dev">DEV</span> badge. Only this account can post with the badge.</div>
+      <input id="devName" maxlength="20" placeholder="Your name in chat">
+      <textarea id="devText" maxlength="300" placeholder="Hi pilots! Thanks for playing Wormzy Galaxy…"></textarea>
+      <div class="row"><button class="b-gold" id="devSend">Send to World chat</button><span id="devLeft" class="mut"></span></div></div>
     <div class="tabs">
       <button data-tab="reports" class="sel">🚩 Reports <span id="nRep"></span></button>
       <button data-tab="chat">🌍 Recent chat</button>
@@ -114,6 +121,16 @@ function actions(uid, mid) {
     <button class="b-red" data-ban="${esc(uid)}" data-h="forever">Ban forever</button>
     ${banOf(uid) || flagOf(uid) ? `<button class="b-green" data-unban="${esc(uid)}">✅ Unmute</button>` : ''}</div>`;
 }
+$('devName').value = (() => { try { return localStorage.getItem('wgDevName') || 'Kevin'; } catch (e) { return 'Kevin'; } })();
+$('devText').oninput = () => $('devLeft').textContent = (300 - $('devText').value.length) + ' letters left';
+$('devSend').onclick = () => { const t = $('devText').value.trim().replace(/\s+/g, ' '), n = $('devName').value.trim().slice(0, 20) || 'Kevin';
+  if (!t) return toast('Type a message first');
+  try { localStorage.setItem('wgDevName', n); } catch (e) {}
+  run($('devSend'), async () => { const uid = auth.currentUser.uid, at = Date.now(), b = db.batch();
+    b.set(db.doc('chat_users/' + uid), { n, last: at }, { merge: true });
+    b.set(db.doc('chat_world/' + at.toString(36) + uid.slice(0, 8) + 'dev'), { uid, n, tt: 'Developer', t, at, dev: true });
+    await b.commit(); $('devText').value = ''; $('devLeft').textContent = ''; }, 'Posted! Players see it now.');
+};
 function render() {
   const byUser = {}; for (const r of reports) (byUser[r.uid] = byUser[r.uid] || []).push(r);
   const users = Object.keys(byUser).sort((a, b) => byUser[b].length - byUser[a].length || byUser[b][0].at - byUser[a][0].at);
@@ -128,7 +145,7 @@ function render() {
         ${actions(uid)}<div class="row"><button data-dismiss="${esc(uid)}">👍 Looks fine, clear reports</button><button data-wipe="${esc(uid)}">🧹 Delete all their messages</button></div></div>`; }).join('')
       : '<div class="empty">No reports right now. 🎉</div>';
   } else if (tab === 'chat') {
-    h = `<div class="card">${msgs.length ? msgs.map(m => `<div class="line"><div class="t"><span class="who">${esc(m.n)}</span>${status(m.uid)} ${esc(m.t)} <span class="mut">${ago(m.at)}</span></div><button data-del="${esc(m.id)}" title="Delete">🗑️</button><button data-ban="${esc(m.uid)}" data-h="24" title="Mute 24 h">🔇</button></div>`).join('') : '<div class="empty">No messages yet.</div>'}</div>
+    h = `<div class="card">${msgs.length ? msgs.map(m => `<div class="line"><div class="t">${m.dev ? '<span class="dev">DEV</span>' : ''}<span class="who">${esc(m.n)}</span>${status(m.uid)} ${esc(m.t)} <span class="mut">${ago(m.at)}</span></div><button data-del="${esc(m.id)}" title="Delete">🗑️</button><button data-ban="${esc(m.uid)}" data-h="24" title="Mute 24 h">🔇</button></div>`).join('') : '<div class="empty">No messages yet.</div>'}</div>
       <div class="row"><button class="b-blue" id="reload">↻ Refresh</button></div>`;
   } else {
     const L = [...bans.map(b => ({ uid: b.uid, s: status(b.uid), why: b.why })), ...flags.filter(f => !banOf(f.uid)).map(f => ({ uid: f.uid, s: status(f.uid), why: `${f.n} players reported them` }))];
