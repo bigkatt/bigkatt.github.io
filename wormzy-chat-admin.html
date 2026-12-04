@@ -56,6 +56,7 @@ code{background:#0e1543;padding:2px 6px;border-radius:6px;word-break:break-all}
       <button data-tab="chat">🌍 Recent chat</button>
       <button data-tab="muted">⛔ Muted &amp; banned <span id="nMut"></span></button>
       <button data-tab="codes">🎁 Redeem codes</button>
+      <button data-tab="arena">⚔️ Arena</button>
     </div>
     <div id="view"></div>
   </div>
@@ -122,6 +123,48 @@ function codesBind() {
   document.querySelectorAll('[data-cdel]').forEach(b => b.onclick = () => { if (!confirm(`Delete code ${b.dataset.cdel}? Players won't be able to use it anymore.`)) return;
     run(b, async () => { await db.doc('codes/' + b.dataset.cdel).delete(); codesLoaded = false; }, 'Code deleted'); });
 }
+// ===== Online Arena (game 1.0.1+): config/arena switch + arena_pilots/{player ID} =====
+let ar = null; const arWeek = () => Math.floor((Date.now() / 864e5 + 3) / 7);
+async function loadArena() {
+  const [c, top, hid, n] = await Promise.all([db.doc('config/arena').get(),
+    db.collection('arena_pilots').where('wk', '==', arWeek()).orderBy('pts', 'desc').limit(30).get().catch(e => ({ err: e })),
+    db.collection('arena_pilots').where('hid', '==', true).get(),
+    (async () => { try { const s = await db.collection('arena_pilots').count().get(); return s.data().count; } catch (e) { return 0; } })()]);
+  ar = { cfg: c.exists ? c.data() : {}, top: top.err ? null : top.docs.map(d => ({ id: d.id, ...d.data() })), topErr: top.err, hid: hid.docs.map(d => ({ id: d.id, ...d.data() })), n, found: ar && ar.found };
+}
+const fmtN = n => Number(n || 0).toLocaleString();
+const pilotCard = p => `<div class="card"><span class="who">${esc(p.n)}</span>${p.hid ? '<span class="pill gold">Hidden</span>' : ''}
+  <div class="mut">⚔️ ${fmtN(p.pts)} pts · W ${fmtN(p.w)} L ${fmtN(p.l)} · ⚡ Power ${fmtN(p.pw)} · best stage ${fmtN(p.sb)} · updated ${ago(p.at)}</div>
+  <div class="mut">Player ID: <code>${esc(p.id)}</code></div>
+  <div class="row"><button data-ahid="${esc(p.id)}" data-v="${p.hid ? 0 : 1}">${p.hid ? '👁️ Show in rankings' : '🙈 Hide from rankings'}</button><button data-apts="${esc(p.id)}">↺ Reset Arena points</button></div></div>`;
+function arenaView() {
+  if (!ar) return '<div class="empty">Loading Arena…</div>';
+  const on = ar.cfg.on === true, up = ar.cfg.up !== false;
+  return `<div class="card"><b>⚔️ Online Arena</b>
+    <div class="mut">When it's ON, Arena rivals and Rankings use real pilots' saved ships (game version 1.0.1 and newer). Turn it OFF any time and the Arena goes back to how it was. No app update needed.</div>
+    <div class="row"><span class="pill ${on ? 'green' : ''}">${on ? 'ON' : 'OFF'}</span><button class="${on ? 'b-red' : 'b-green'}" id="arOn">${on ? '⏸️ Turn online Arena OFF' : '▶️ Turn online Arena ON'}</button></div>
+    <div class="mut" style="margin-top:6px">Saving ship builds: <b>${up ? 'ON' : 'OFF'}</b>${ar.n ? ` · ${fmtN(ar.n)} pilots saved so far` : ''}</div>
+    <div class="row"><button id="arUp">${up ? 'Stop saving builds' : 'Start saving builds'}</button></div></div>
+  <div class="card codef"><b>🔎 Find a pilot</b><div class="mut">Type their Player ID (Settings, under the version number) or their exact pilot name.</div>
+    <input id="arQ" maxlength="40" placeholder="Player ID or name"><div class="row"><button class="b-blue" id="arFind">Find</button></div></div>
+  ${ar.found ? (ar.found.length ? ar.found.map(pilotCard).join('') : '<div class="empty">No pilot found.</div>') : ''}
+  <h3>🙈 Hidden pilots (${ar.hid.length})</h3>${ar.hid.length ? ar.hid.map(pilotCard).join('') : '<div class="empty">Nobody is hidden.</div>'}
+  <h3>🏆 This week's Arena top 30</h3>${ar.top ? (ar.top.length ? ar.top.map(pilotCard).join('') : '<div class="empty">No Arena fights this week yet.</div>')
+    : `<div class="help">The top list needs a one-time Firestore index. ${esc(ar.topErr && ar.topErr.message || '')}</div>`}`;
+}
+function arenaBind() {
+  if (!ar) { loadArena().then(() => tab === 'arena' && render()).catch(e => toast('Error: ' + (e.code || e.message))); return; }
+  $('arOn').onclick = () => { const on = ar.cfg.on === true; if (!confirm(on ? 'Turn the online Arena OFF for every player?' : 'Turn the online Arena ON for every player?')) return;
+    arRun($('arOn'), () => db.doc('config/arena').set({ on: !on, at: Date.now() }, { merge: true }), on ? 'Online Arena is OFF' : 'Online Arena is ON'); };
+  $('arUp').onclick = () => arRun($('arUp'), () => db.doc('config/arena').set({ up: ar.cfg.up === false, at: Date.now() }, { merge: true }), 'Saved');
+  $('arFind').onclick = () => { const q = $('arQ').value.trim(); if (!q) return;
+    arRun($('arFind'), async () => { const byId = await db.doc('arena_pilots/' + q.replace(/\//g, '')).get(); const byName = await db.collection('arena_pilots').where('n', '==', q).limit(20).get();
+      const L = [...(byId.exists ? [{ id: byId.id, ...byId.data() }] : []), ...byName.docs.map(d => ({ id: d.id, ...d.data() }))];
+      ar.found = L.filter((x, i) => L.findIndex(y => y.id === x.id) === i); }, ''); };
+  document.querySelectorAll('[data-ahid]').forEach(b => b.onclick = () => arRun(b, () => db.doc('arena_pilots/' + b.dataset.ahid).update({ hid: b.dataset.v === '1' }), b.dataset.v === '1' ? 'Hidden from rankings' : 'Shown in rankings'));
+  document.querySelectorAll('[data-apts]').forEach(b => b.onclick = () => { if (!confirm('Reset this pilot’s Arena points to 0?')) return; arRun(b, () => db.doc('arena_pilots/' + b.dataset.apts).update({ pts: 0 }), 'Points reset'); });
+}
+async function arRun(btn, fn, ok) { btn.disabled = true; try { await fn(); if (ok) toast(ok); const f = ar && ar.found; await loadArena(); if (f && ar) ar.found = await Promise.all(f.map(async x => { const d = await db.doc('arena_pilots/' + x.id).get(); return { id: d.id, ...d.data() }; })); render(); } catch (e) { toast('Error: ' + (e.code || e.message)); btn.disabled = false; } }
 let tab = 'reports', reports = [], msgs = [], bans = [], flags = [], names = {};
 
 $('signBtn').onclick = async () => {
@@ -198,12 +241,15 @@ function render() {
       <div class="row"><button class="b-blue" id="reload">↻ Refresh</button></div>`;
   } else if (tab === 'codes') {
     h = codesView();
+  } else if (tab === 'arena') {
+    h = arenaView();
   } else {
     const L = [...bans.map(b => ({ uid: b.uid, s: status(b.uid), why: b.why })), ...flags.filter(f => !banOf(f.uid)).map(f => ({ uid: f.uid, s: status(f.uid), why: `${f.n} players reported them` }))];
     h = L.length ? L.map(x => `<div class="card"><span class="who">${esc(names[x.uid] || 'Pilot')}</span>${x.s}<div class="mut">${esc(x.why || '')}</div><div class="row"><button class="b-green" data-unban="${esc(x.uid)}">✅ Unmute</button></div></div>`).join('') : '<div class="empty">Nobody is muted or banned.</div>';
   }
   $('view').innerHTML = h;
   if (tab === 'codes') codesBind();
+  if (tab === 'arena') arenaBind();
   $('reload') && ($('reload').onclick = loadAll);
   document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => run(b, () => db.doc('chat_world/' + b.dataset.del).delete(), 'Message deleted'));
   document.querySelectorAll('[data-ban]').forEach(b => b.onclick = () => { const h = b.dataset.h, uid = b.dataset.ban, nm = names[uid] || 'this pilot';
