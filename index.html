@@ -125,6 +125,22 @@
   .nc ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
   .nc li{background:rgba(255,246,228,.06);border:1px solid rgba(255,246,228,.1);border-radius:14px;padding:10px 14px;font-size:14.5px;color:rgba(255,246,228,.82)}
   .nc li b{color:var(--cream)}
+  .nc .snow{color:var(--cream);font-weight:700}
+  .nc .ncbtns{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
+  .nc .ncbtn{display:inline-flex;align-items:center;gap:8px;font-family:Fredoka,Nunito,sans-serif;font-weight:700;font-size:15px;padding:12px 20px;border-radius:99px;text-decoration:none}
+  .nc .ncbtn svg{width:18px;height:18px}
+  .nc .ncbtn.gold{background:var(--gold);color:var(--brown)}
+  .nc .ncbtn.ghost{border:1.5px solid rgba(244,177,60,.6);color:var(--gold)}
+  .nc .ncbtn.ghost:hover{background:rgba(244,177,60,.1)}
+  .nc .tfnote{font-size:13px;color:rgba(255,246,228,.55);margin-bottom:18px}
+  .nc .plus{background:rgba(244,177,60,.08);border:1px solid rgba(244,177,60,.3);border-radius:18px;padding:16px 18px;margin-bottom:14px}
+  .nc .plus h4{color:var(--gold);font-size:18px;margin-bottom:6px}
+  .nc .plus p{margin-bottom:8px}
+  .nc ul.pl{gap:4px;margin-bottom:10px}
+  .nc ul.pl li{background:none;border:0;padding:0 0 0 16px;position:relative;font-size:14px}
+  .nc ul.pl li::before{content:"✦";position:absolute;left:0;color:var(--gold);font-size:10px;top:4px}
+  .nc .fine{font-size:12px;color:rgba(255,246,228,.5)}
+  .nc .fine a{color:rgba(255,246,228,.75)}
   .nc .shots img{width:170px;border-color:rgba(244,177,60,.25)}
   .nc .shots{padding:0 32px 28px;margin:0}
   @media (max-width:900px){.nc .inner{grid-template-columns:1fr}}
@@ -249,7 +265,7 @@
     </div>
   </section>
 
-  <!-- NIGHTCAP WORDS (second release, coming soon) -->
+  <!-- NIGHTCAP WORDS (second release, coming soon to the App Store) -->
   <section id="nightcap-words" style="padding-top:8px">
     <div class="wrap">
       <article class="nc">
@@ -257,24 +273,54 @@
         <div class="inner">
           <div>
             <h3 class="vh">Nightcap Words</h3>
-            <p>Nightcap Words is your nightly wind-down. Every evening, a new set of four word puzzles is waiting: climb a word <b>Ladder</b> one letter at a time, fill a themed <b>Mini Grid</b> crossword, crack the hidden <b>Keyword</b> from a clue, and sort sixteen words into four secret <b>Rings</b>.</p>
-            <p>Pick Easy, Normal or Expert, score up to 100 on each puzzle, and see how you stack up on the nightly leaderboards. It's cozy, quick, and made for the end of the day.</p>
-            <div class="small">Coming soon to iPhone &amp; Android</div>
+            <p>Nightcap Words is your nightly wind-down. Every evening a new set of four word puzzles is waiting: climb a word <b>Ladder</b> one letter at a time, fill a themed <b>Mini Grid</b> crossword, crack the hidden <b>Keyword</b> from a clue, and sort sixteen words into four secret <b>Rings</b>.</p>
+            <p>Pick Easy, Normal or Expert, score up to 100 on each puzzle, earn coins and achievements, and see how you stack up on the nightly leaderboards. It's cozy, quick, and made for the end of the day.</p>
+            <p class="snow">❄️ Snowy Nights holiday puzzles are on now through January 6.</p>
+            <div class="ncbtns">
+              <!-- NIGHTCAP APP STORE: when Apple approves, set NC_LIVE = true in the script at the bottom (button then links to the App Store and says "Download") -->
+              <a class="ncbtn gold" id="nc-appstore" href="#" onclick="return false" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9a4.8 4.8 0 0 0-3.8-2c-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9a5 5 0 0 0-4.2 2.6c-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5a11 11 0 0 0 1.4-2.9 4.5 4.5 0 0 1-2.6-4.1ZM13.9 5a4.4 4.4 0 0 0 1-3.2 4.6 4.6 0 0 0-3 1.5 4.3 4.3 0 0 0-1 3.1A3.8 3.8 0 0 0 13.9 5Z"/></svg><span id="nc-appstore-t">Coming soon to the App Store</span></a>
+              <a class="ncbtn ghost" href="https://testflight.apple.com/join/7uQYAkFF" target="_blank" rel="noopener">✈️ Play the beta on TestFlight</a>
+            </div>
+            <div class="tfnote">iPhone and iPad. The beta needs Apple's free TestFlight app.</div>
+            <div class="plus">
+              <h4>🌙 Nightcap Plus</h4>
+              <p>Try Plus <b>free for 3 days</b>, then <b>$2.99/month</b> or <b>$19.99/year</b> (save 44%).</p>
+              <ul class="pl">
+                <li>Plus games: Firefly Letters, Moon Sudoku and Endless practice</li>
+                <li>No ads and the full puzzle archive</li>
+                <li>Unlimited hints, reveals and peeks</li>
+                <li>A free streak freeze every month and every tile style</li>
+              </ul>
+              <div class="fine">Auto-renewing subscription. Cancel anytime in your Apple ID settings at least 24 hours before renewal. Prices in US dollars; may vary by country.</div>
+            </div>
+            <div class="fine">Free to play on iPhone and iPad. <a href="nightcap-words-privacy.html">Privacy policy</a></div>
           </div>
           <ul>
             <li><b>🌙 Four new puzzles every night:</b> Ladder, Mini Grid, Keyword and Rings</li>
-            <li><b>🏆 Scores and competition:</b> up to 100 per puzzle, daily leaderboards for Easy, Normal and Expert, and a weekly tournament</li>
-            <li><b>🔥 Streaks:</b> nightly streaks with streak freezes, coins, rank emblems and titles</li>
+            <li><b>🏆 Scores and competition:</b> up to 100 per puzzle, nightly leaderboards for Easy, Normal and Expert, a weekly tournament with Bronze, Silver, Gold and Moon trophies, and a Friends board</li>
             <li><b>🧩 Bonus puzzles:</b> a Weekend Word Hunt every Saturday and a bigger Sunday Crossword</li>
-            <li><b>❄️ Holiday seasons:</b> Snowy Nights, Spooky Week and Sweetheart Week</li>
-            <li><b>🕯️ Easy on the eyes:</b> the screen dims after 9 PM, with adjustable text size and high contrast</li>
+            <li><b>🔥 Streaks and rewards:</b> streak freezes, streak rewards, growing rank emblems and titles like Night Owl and Ladder Legend</li>
+            <li><b>🏅 Achievements:</b> Bronze to Gold goals that pay coins and unlock special looks</li>
+            <li><b>🪙 Coin shop:</b> profile frames, animated name effects, tile styles and puzzle packs</li>
+            <li><b>💌 Mailbox:</b> letters from the Nightcap team with news and holiday gifts</li>
+            <li><b>🤝 Invite friends:</b> when a friend joins with your code and plays 3 nights, you both get 150 coins</li>
+            <li><b>❄️ Holiday seasons:</b> Snowy Nights now, then Spooky Week, Sweetheart Week and more</li>
+            <li><b>📅 Puzzle archive:</b> play past nights from a calendar</li>
+            <li><b>🕯️ Made for bedtime:</b> the screen dims after 9 PM, a bedtime reminder, soft music, larger text and high contrast</li>
+            <li><b>☁️ Optional cloud save:</b> Sign in with Apple to keep progress across devices (no account needed)</li>
           </ul>
         </div>
         <div class="shots" aria-label="Nightcap Words screenshots">
-          <img src="img/nc-shot-home.webp" alt="Home screen with tonight's four puzzles" loading="lazy" width="420" height="909">
-          <img src="img/nc-shot-keyword.webp" alt="Keyword puzzle" loading="lazy" width="420" height="909">
-          <img src="img/nc-shot-rings.webp" alt="Rings puzzle" loading="lazy" width="420" height="909">
-          <img src="img/nc-shot-mini-grid.webp" alt="Mini Grid crossword" loading="lazy" width="420" height="909">
+          <img src="img/nc-01-home.webp" alt="Home screen in the Snowy Nights look" loading="lazy" width="420" height="910">
+          <img src="img/nc-02-keyword.webp" alt="Keyword puzzle" loading="lazy" width="420" height="910">
+          <img src="img/nc-03-ladder.webp" alt="Ladder puzzle" loading="lazy" width="420" height="910">
+          <img src="img/nc-04-mini-grid.webp" alt="Mini Grid crossword" loading="lazy" width="420" height="910">
+          <img src="img/nc-05-rings.webp" alt="Rings puzzle" loading="lazy" width="420" height="910">
+          <img src="img/nc-10-achievements.webp" alt="Achievements" loading="lazy" width="420" height="910">
+          <img src="img/nc-06-shop-frames.webp" alt="Coin shop profile frames" loading="lazy" width="420" height="910">
+          <img src="img/nc-08-mailbox.webp" alt="Mailbox" loading="lazy" width="420" height="910">
+          <img src="img/nc-11-firefly-letters.webp" alt="Plus game Firefly Letters" loading="lazy" width="420" height="910">
+          <img src="img/nc-12-moon-sudoku.webp" alt="Plus game Moon Sudoku" loading="lazy" width="420" height="910">
         </div>
       </article>
     </div>
@@ -361,6 +407,12 @@ var LAUNCH = new Date("2026-12-17T00:00:00");
     document.getElementById('wg-appstore-t').innerHTML=live?'<small>Download on the</small>App Store':'<small>Pre-order on the</small>App Store';
   }
 })();
+
+// ===== Nightcap Words App Store link =====
+// Set NC_LIVE = true once Apple approves Nightcap Words.
+var NC_LIVE = false;
+var NC_URL = "https://apps.apple.com/app/id6842769274";
+if(NC_LIVE){var b=document.getElementById('nc-appstore');b.href=NC_URL;b.target='_blank';b.rel='noopener';b.onclick=null;b.removeAttribute('aria-disabled');document.getElementById('nc-appstore-t').textContent='Download on the App Store';}
 </script>
 </body>
 </html>
