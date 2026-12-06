@@ -21,7 +21,7 @@ from google.auth.transport.requests import AuthorizedSession
 from google.oauth2 import service_account
 
 PROJECT = "wild-hunter-58665"
-MODEL = os.environ.get("CHAT_GUARD_MODEL") or "claude-opus-5-5"
+MODEL = os.environ.get("CHAT_GUARD_MODEL") or "claude-haiku-5-5"
 CONTEXT_MS = 15 * 60 * 1000   # earlier messages shown to Claude for context only
 FIRST_RUN_MS = 60 * 60 * 1000  # on the very first run, look back one hour
 BATCH = 120                    # messages per Claude call
