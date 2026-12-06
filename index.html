@@ -147,6 +147,27 @@
   @media (max-width:900px){.nc .inner{grid-template-columns:1fr}}
   @media (max-width:640px){.nc .inner{padding:22px 20px}.nc .shots{padding:0 20px 22px}.nc .shots img{width:150px}}
 
+  /* Taproot Valley (storybook look from its brief) */
+  .tv{--cream:#fff8e8;--wine:#5a1424;--leaf:#5ec43a;--orange:#ffa53a;font-family:Nunito,Inter,sans-serif;color:var(--wine);background:linear-gradient(180deg,#8fd3ff 0%,#c8ecff 38%,#a8e07a 70%,#6cc04a 100%);border-radius:28px;padding:28px;border:3px solid var(--wine);box-shadow:0 0 0 4px #fff inset}
+  .tv h3,.tv h4,.tv .tvbadge,.tv .tvtag{font-family:Fredoka,Nunito,sans-serif}
+  .tvtop{display:grid;grid-template-columns:260px 1fr;gap:28px;align-items:center;background:var(--cream);border:3px solid var(--wine);box-shadow:0 0 0 4px #fff inset;border-radius:24px;padding:24px}
+  .tvart{width:100%;border-radius:22px;border:3px solid var(--wine)}
+  .tvbadge{display:inline-block;background:var(--orange);color:var(--wine);font-weight:700;font-size:13px;letter-spacing:.08em;padding:6px 16px;border-radius:99px;border:2px solid var(--wine)}
+  .tv h3{font-size:clamp(30px,4.5vw,44px);margin:10px 0 0;color:var(--wine)}
+  .tvtag{font-weight:600;font-size:20px;color:#3e8a22;margin-bottom:10px}
+  .tv p{margin:0 0 12px;color:#4a2a1c}
+  .tvlead{font-weight:700;font-size:17px}
+  .tvplat{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--wine);opacity:.75}
+  .tvshot{margin:20px 0;border-radius:22px;overflow:hidden;border:3px solid var(--wine);background:var(--cream)}
+  .tvshot img{width:100%}
+  .tvshot figcaption{padding:10px 16px;font-weight:700;color:var(--wine);font-size:14px}
+  .tvstory{background:var(--cream);border:3px solid var(--wine);border-radius:20px;padding:18px 22px;margin-bottom:20px}
+  .tvstory h4{font-size:20px;margin:0 0 6px}
+  .tvfeats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .tvfeats li{background:var(--cream);border:3px solid var(--wine);border-radius:18px;padding:12px 16px;font-size:14.5px;color:#4a2a1c}
+  .tvfeats b{display:block;font-family:Fredoka,Nunito,sans-serif;font-size:16px;color:var(--wine);margin-bottom:2px}
+  @media (max-width:760px){.tv{padding:16px}.tvtop{grid-template-columns:1fr;text-align:center;padding:18px}.tvart{max-width:220px;margin:0 auto}.tvfeats{grid-template-columns:1fr}}
+
   /* community + contact */
   .duo{display:grid;grid-template-columns:1fr 1fr;gap:20px}
   .panel{border:1px solid var(--line);border-radius:24px;padding:28px;background:var(--glass)}
@@ -222,7 +243,7 @@
     <div class="wrap">
       <div class="sec-head">
         <h2>Our games</h2>
-        <p>Nightcap Words is out now, Wormzy Galaxy lands December 17, and more are on the way.</p>
+        <p>Nightcap Words is out now, Wormzy Galaxy lands December 17, and Taproot Valley is on the way.</p>
       </div>
 
       <div class="feature" id="wormzy-galaxy">
@@ -327,31 +348,44 @@
     </div>
   </section>
 
-  <!-- COMING SOON -->
+  <!-- COMING SOON: TAPROOT VALLEY (in development, no release date; no prices or store links yet) -->
   <section id="coming-soon" style="padding-top:8px">
     <div class="wrap">
       <div class="sec-head">
         <h2>Coming soon</h2>
         <p>A peek at what we're building next.</p>
       </div>
-      <div class="grid">
-        <article class="card">
-          <div class="art"><img src="img/cc-farm.webp" alt="Crop Circles: Space Farm, a crash camp on an alien world" loading="lazy"></div>
-          <div class="body">
-            <h3>Crop Circles: Space Farm</h3>
-            <p>Crash-land on a strange alien world, patch up your Star Hopper and grow a cozy space farm with Sprocket, your robot buddy. Plant alien crops, build workshops, send helper bots to work and fly off on trips to find new resources.</p>
-            <span class="tag">Coming soon</span>
+      <article class="tv" id="taproot-valley">
+        <div class="tvtop">
+          <img class="tvart" src="img/tv-art.webp" alt="Taproot Valley art: a sunny vineyard farm with a red barn and a bunch of purple grapes" width="520" height="520" loading="lazy">
+          <div>
+            <span class="tvbadge">COMING SOON</span>
+            <h3>Taproot Valley</h3>
+            <div class="tvtag">Back to Your Roots</div>
+            <p class="tvlead">Inherit Grandpa's forgotten vineyard and grow it into the pride of the valley in this cozy farming and winemaking game.</p>
+            <p>Plant grapes, press them, and make wines from Chardonnay to Ice Wine. Fill orders for the townsfolk, send the Wine Express steaming off through the mountain tunnel, and restore Grandpa's old farm piece by piece. Build it your way, with no resets and no starting over. Your farm just keeps growing.</p>
+            <div class="tvplat">In development for iPhone, iPad and Android</div>
           </div>
-        </article>
-        <article class="card">
-          <div class="art"><img src="img/wh-banner.webp" alt="Wild Hunter art" loading="lazy"></div>
-          <div class="body">
-            <h3>Wild Hunter: Idle Hunt</h3>
-            <p>Your archer hunts while you rest. Craft legendary gear, raise animal companions and take down giant beasts across wild lands.</p>
-            <span class="tag">Coming soon</span>
-          </div>
-        </article>
-      </div>
+        </div>
+        <figure class="tvshot">
+          <img src="img/tv-farm.webp" alt="Taproot Valley farm with Old Joe welcoming the player" width="1200" height="608" loading="lazy">
+          <figcaption>Old Joe worked these vines with Grandpa for forty years. Now he's here to show you around.</figcaption>
+        </figure>
+        <div class="tvstory">
+          <h4>✉️ A letter from Grandpa</h4>
+          <p>You inherit your late Grandpa's run-down farm in the valley. The old place needs some love, but the soil is still good. With Old Joe's help you bring it back to life one vineyard at a time, finding Grandpa's journals, his old workshop, the boarded-up tasting room and the Valley Growers' Guild he once belonged to.</p>
+        </div>
+        <ul class="tvfeats">
+          <li><b>🍇 Hands-on farming</b>Drag grapes across your vineyards to plant, swipe the shears to harvest.</li>
+          <li><b>🍷 Eight wineries</b>Chardonnay, Rosé, Pinot Noir, Merlot, Sparkling Brut, Cabernet Reserve, Tawny Port and Ice Wine, aged in the cellar.</li>
+          <li><b>🍯 More than wine</b>Juices, hard cider, jams, honey, cheese, grape ale, glass bottles and gift baskets.</li>
+          <li><b>🏡 Build it your way</b>Buy and place every vineyard, winery and machine anywhere you like.</li>
+          <li><b>🚂 The Wine Express</b>Fill town orders, load the steam train and serve visitors at the tasting room.</li>
+          <li><b>📖 Grandpa's Workshop</b>Study his old journals to unlock faster harvests and bigger yields.</li>
+          <li><b>🧭 Explore the wilds</b>Send rangers out and bring back materials and family heirlooms.</li>
+          <li><b>🤝 Guilds and festivals</b>Join the Valley Growers' Guild, help other growers and celebrate Harvest Festivals.</li>
+        </ul>
+      </article>
     </div>
   </section>
 
