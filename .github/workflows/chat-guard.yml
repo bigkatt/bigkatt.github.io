@@ -1,0 +1,35 @@
+# Wormzy Galaxy chat guard: every 10 minutes Claude reads new World chat messages and flags
+# the nasty ones as reports on the moderation page. It never mutes, bans or deletes anything.
+# Needs two secrets (Settings -> Secrets and variables -> Actions): ANTHROPIC_API_KEY, FIREBASE_GUARD_KEY.
+# This repo is public, so these runs cost no GitHub minutes. Logs show counts only.
+name: Chat guard
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: chat-guard
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/chat-guard
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q anthropic google-auth requests
+      - run: python3 .github/chat-guard/chat_guard.py
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          FIREBASE_GUARD_KEY: ${{ secrets.FIREBASE_GUARD_KEY }}
+          CHAT_GUARD_MODEL: ${{ vars.CHAT_GUARD_MODEL }}

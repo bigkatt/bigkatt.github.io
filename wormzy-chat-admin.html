@@ -233,7 +233,7 @@ function render() {
       const seen = new Set(); const lines = L.filter(r => !seen.has(r.mid) && seen.add(r.mid));
       return `<div class="card"><span class="who">${esc(names[uid] || L[0].n)}</span><span class="pill">${L.length} report${L.length > 1 ? 's' : ''}</span>${status(uid)}
         <div class="mut">${Object.entries(reasons).map(([k, v]) => `${esc(k)} ×${v}`).join(' · ')} · last ${ago(L[0].at)}</div>
-        ${lines.map(r => `<div class="msg">“${esc(r.t)}” <span class="mut">${ago(r.at)}</span></div>`).join('')}
+        ${lines.map(r => `<div class="msg">“${esc(r.t)}” <span class="mut">${ago(r.at)}</span>${r.by === 'claude' ? ` <span class="pill${r.sev >= 3 ? ' red' : r.sev == 2 ? ' gold' : ''}" title="Flagged by Claude, not by a player">🤖 ${esc(r.note || 'Claude flagged this')}</span>` : ''}</div>`).join('')}
         ${actions(uid)}<div class="row"><button data-dismiss="${esc(uid)}">👍 Looks fine, clear reports</button><button data-wipe="${esc(uid)}">🧹 Delete all their messages</button></div></div>`; }).join('')
       : '<div class="empty">No reports right now. 🎉</div>';
   } else if (tab === 'chat') {
