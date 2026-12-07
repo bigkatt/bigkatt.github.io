@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Wormzy Gaming player stats</title>
+<style>
+:root{--bg:#0b1226;--card:#14203d;--line:#2a3d6b;--txt:#eef3ff;--mut:#a9b7d9;--gold:#ffcc4d;--green:#4cd97b;--red:#ff6b6b;--blue:#6fb8ff;--purple:#a77bff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#101a33;border-bottom:2px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header h1{font-size:18px;margin:0;flex:1}
+main{max-width:980px;margin:0 auto;padding:14px 16px 60px}
+button{font:inherit;font-weight:700;border:0;border-radius:9px;padding:7px 13px;cursor:pointer;background:var(--line);color:var(--txt)}
+button.sel,.b-gold{background:var(--gold);color:#2a1d00}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.card h2{font-size:16px;margin:0 0 4px}.mut{color:var(--mut);font-size:13px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.tile b{display:block;font-size:26px;line-height:1.1}.tile span{color:var(--mut);font-size:12px;font-weight:600}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:6px 6px;border-bottom:1px solid #24355e}th{color:var(--mut);font-weight:700;font-size:12px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--purple),var(--blue))}
+.bad{color:var(--red);font-weight:800}.ok{color:var(--green);font-weight:800}
+svg text{fill:var(--mut);font-size:11px}
+.help{background:#18284a;border:1px dashed var(--gold);border-radius:12px;padding:12px;margin-bottom:12px}
+code{background:#0a1124;padding:2px 6px;border-radius:6px;word-break:break-all}
+#load{padding:30px;text-align:center;color:var(--mut)}
+select{font:inherit;font-weight:700;border-radius:9px;padding:7px 10px;background:#0a1124;color:var(--txt);border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header><h1>📊 Player stats</h1>
+  <select id="game" aria-label="Game"></select>
+  <span id="me" class="mut"></span><button id="signBtn" class="b-gold">Sign in with Google</button></header>
+<main>
+  <div id="intro" class="card"><b>Private page for Wormzy Gaming.</b> Pick a game, then sign in with Google (wormzygaming@gmail.com) to see how players are doing: where they die or get stuck, where they stop playing, how many come back, how long they play and what they buy.
+    <div class="mut" style="margin-top:6px">Only admin accounts can read this data. Nothing here shows player names or emails: just counts.</div></div>
+  <div id="notAdmin" class="help" style="display:none"></div>
+  <div id="app" style="display:none">
+    <div class="row" style="margin-bottom:12px"><span class="mut">Show the last</span>
+      <button data-days="1">Today</button><button data-days="7">7 days</button><button data-days="30" class="sel">30 days</button><button data-days="90">90 days</button>
+      <span id="span" class="mut"></span><button id="reload" style="margin-left:auto">↻ Refresh</button></div>
+    <div id="load">Loading…</div>
+    <div id="out" style="display:none">
+      <div class="tiles" id="tiles"></div>
+      <div class="card"><h2>📅 Players per day</h2><div class="mut">Bars: players who opened the game that day. Gold: new players.</div><div id="daily"></div></div>
+      <div class="card"><h2 id="fTitle">🪜 How far players get</h2><div class="mut" id="fNote"></div><div id="funnel"></div></div>
+      <div class="card" id="quitCard"><h2>🚪 Where players close the game</h2><div class="mut">The stage a player was on each time they left the app. Lots of exits on one stage can mean it feels stuck there.</div><div id="quit"></div></div>
+      <div class="card"><h2 id="hTitle">🧱 Hardest</h2><div class="mut" id="hNote"></div><div id="hard"></div></div>
+      <div class="card"><h2>🔁 Coming back</h2><div class="mut">Of the players who started on a day, how many played again the next day (day 1) and a week later (day 7).</div><div id="ret"></div></div>
+      <div class="card"><h2>🛒 Purchases, ads and more</h2><div id="buys"></div></div>
+      <div class="card" id="unlCard"><h2>🔓 Features unlocked</h2><div class="mut">How many players unlocked each feature in this time.</div><div id="unl"></div></div>
+      <div class="card"><h2 id="aTitle">📈 All</h2><div id="levels"></div></div>
+    </div>
+  </div>
+</main>
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import { getFirestore, collection, query, where, getDocs, doc, getDoc } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+// Every game Kevin makes can be added here: its Firebase project, where its daily stats docs live, and what it calls a level.
+// Each doc = one player on one day: { d: 'yyyymmdd', best, paid, sess, sec?, lv: { s12: { s, w, f, d? } }, ev: { name: count } }
+const GAMES = {
+  wg: { name: '🪐 Wormzy Galaxy', unit: 'Stage', coll: 'game_stats', g: 'wg', uid: id => id.slice(12),
+    fb: { apiKey: 'AIzaSyCf14vaAnnEeEPN_mbB3BUNdAXObrdJaPE', authDomain: 'wild-hunter-58665.firebaseapp.com', projectId: 'wild-hunter-58665' },
+    admin: u => u.email === 'wormzygaming@gmail.com', adminHelp: 'Sign in with <b>wormzygaming@gmail.com</b> (the same account as the chat moderation page).',
+    since: 'Stats start with the 1.0.1 update (build 19 and later).' },
+  elixiria: { name: '🧪 Elixiria', unit: 'Level', coll: 'stats', uid: id => id.slice(9),
+    fb: { apiKey: 'AIzaSyDFxk33EpVU8CdE33yGgonyGsy3U3RnA1o', authDomain: 'elixiria-5d235.firebaseapp.com', projectId: 'elixiria-5d235',
+      storageBucket: 'elixiria-5d235.firebasestorage.app', messagingSenderId: '769075934407', appId: '1:769075934407:web:b80c6cf16aa745cdc67ae2' },
+    admin: async (u, db) => { try { return (await getDoc(doc(db, 'admins', u.uid))).exists(); } catch (e) { return false; } },
+    adminHelp: u => `In the Firebase console (project Elixiria → Firestore → Data), add a document in the <code>admins</code> collection with this ID:<div style="margin:8px 0"><code>${u.uid}</code></div>Then reload this page.` },
+};
+const $ = id => document.getElementById(id);
+const fmt = n => Math.round(n).toLocaleString('en-US');
+const pct = (a, b) => b ? Math.round(a * 100 / b) + '%' : '–';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const mins = s => s >= 3600 ? (s / 3600).toFixed(1) + ' h' : Math.round(s / 60) + ' min';
+let DAYS = 30, G = null, offAuth = null;
+const apps = {};
+function gameApp(k) { if (!apps[k]) { const a = initializeApp(GAMES[k].fb, k); apps[k] = { auth: getAuth(a), db: getFirestore(a) }; } return apps[k]; }
+$('game').innerHTML = Object.entries(GAMES).map(([k, g]) => `<option value="${k}">${g.name}</option>`).join('');
+const start = new URLSearchParams(location.search).get('game') || localStorage.getItem('statsGame') || 'wg';
+$('game').value = GAMES[start] ? start : 'wg';
+$('game').onchange = () => pick($('game').value);
+$('signBtn').onclick = () => { const { auth } = gameApp(G); auth.currentUser ? signOut(auth) : signInWithPopup(auth, new GoogleAuthProvider()).catch(e => alert('Sign-in failed: ' + e.message)); };
+document.querySelectorAll('[data-days]').forEach(b => b.onclick = () => { DAYS = +b.dataset.days; document.querySelectorAll('[data-days]').forEach(x => x.classList.toggle('sel', x === b)); load(); });
+$('reload').onclick = () => load();
+function pick(k) {
+  G = k; localStorage.setItem('statsGame', k); history.replaceState(null, '', '?game=' + k);
+  document.title = GAMES[k].name.replace(/^\S+ /, '') + ' player stats';
+  if (offAuth) offAuth();
+  const { auth, db } = gameApp(k);
+  offAuth = onAuthStateChanged(auth, async u => {
+    if (G !== k) return; const g = GAMES[k];
+    $('signBtn').textContent = u ? 'Sign out' : 'Sign in with Google'; $('me').textContent = u ? u.email : '';
+    $('app').style.display = 'none'; $('notAdmin').style.display = 'none'; $('intro').style.display = u ? 'none' : '';
+    if (!u) return;
+    if (!(await g.admin(u, db))) { $('notAdmin').style.display = ''; $('notAdmin').innerHTML = `<b>This account can't see ${esc(g.name)} stats.</b><div style="margin-top:6px">${typeof g.adminHelp === 'function' ? g.adminHelp(u) : g.adminHelp}</div>`; return; }
+    $('app').style.display = ''; load();
+  });
+}
+const ymd = d => d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+const dayOf = s => new Date(+s.slice(0, 4), +s.slice(4, 6) - 1, +s.slice(6, 8));
+const addDays = (s, n) => { const d = dayOf(s); d.setDate(d.getDate() + n); return ymd(d); };
+async function load() {
+  const k = G, g = GAMES[k], { db } = gameApp(k);
+  $('load').style.display = ''; $('load').textContent = 'Loading…'; $('out').style.display = 'none';
+  const from = new Date(); from.setDate(from.getDate() - DAYS + 1); const fromS = ymd(from);
+  $('span').textContent = DAYS === 1 ? '' : `· ${fromS.slice(4, 6)}/${fromS.slice(6)} to today`;
+  let snap; try { snap = await getDocs(query(collection(db, g.coll), where('d', '>=', fromS))); }
+  catch (e) { $('load').textContent = 'Could not read the stats: ' + e.message; return; }
+  if (G !== k) return;
+  const rows = snap.docs.map(x => ({ id: x.id, uid: g.uid(x.id), ...x.data() })).filter(r => !g.g || r.g === g.g);
+  if (!rows.length) { $('load').innerHTML = `No player stats in this time yet.${g.since ? '<div class="mut" style="margin-top:6px">' + g.since + '</div>' : ''}`; return; }
+  render(rows, fromS, g); $('load').style.display = 'none'; $('out').style.display = '';
+}
+function render(rows, fromS, g) {
+  const U = g.unit, u1 = U.toLowerCase();
+  const days = []; for (let s = fromS, i = 0; i < DAYS; i++, s = addDays(s, 1)) days.push(s);
+  const byDay = {}, first = {}, best = {}, paid = new Set(), seen = {};
+  rows.forEach(r => { (byDay[r.d] = byDay[r.d] || []).push(r);
+    const f = r.first && r.first <= r.d ? r.first : r.d; first[r.uid] = !first[r.uid] || f < first[r.uid] ? f : first[r.uid];
+    best[r.uid] = Math.max(best[r.uid] || 0, r.best || 0); if (r.paid) paid.add(r.uid); (seen[r.uid] = seen[r.uid] || new Set()).add(r.d); });
+  const players = Object.keys(best).length, sessions = rows.reduce((a, r) => a + (r.sess || 1), 0), playSec = rows.reduce((a, r) => a + (r.sec || 0), 0);
+  const hasSec = rows.some(r => r.sec);
+  const L = {}, ev = {};
+  rows.forEach(r => { Object.entries(r.lv || {}).forEach(([k, o]) => { const n = +k.slice(1); const t = L[n] = L[n] || { s: 0, w: 0, f: 0, d: 0 }; t.s += o.s || 0; t.w += o.w || 0; t.f += o.f || 0; t.d += o.d || 0; });
+    Object.entries(r.ev || {}).forEach(([k, v]) => { ev[k] = (ev[k] || 0) + v; }); });
+  const hasDeaths = Object.values(L).some(t => t.d);
+  const wins = Object.values(L).reduce((a, t) => a + t.w, 0), starts = Object.values(L).reduce((a, t) => a + t.s, 0);
+  const today = ymd(new Date()), newIn = Object.values(first).filter(d => d >= fromS).length, newToday = Object.values(first).filter(d => d === today).length;
+  const tile = (v, l) => `<div class="tile"><b>${v}</b><span>${l}</span></div>`;
+  $('tiles').innerHTML = tile(fmt(players), 'players in this time') + tile(fmt((byDay[today] || []).length), 'played today') + tile(fmt(newToday), 'new today')
+    + (DAYS > 1 ? tile(fmt(newIn), 'new in this time') : '')
+    + (hasSec ? tile(rows.length ? mins(playSec / rows.length) : '–', 'play time per player per day') : '')
+    + tile(fmt(sessions), 'game opens') + tile(pct(wins, starts), g.unit === 'Stage' ? 'boss fights won' : 'levels won (of started)')
+    + (hasDeaths ? tile(fmt(Object.values(L).reduce((a, t) => a + t.d, 0)), 'ship deaths') : '')
+    + tile(fmt(paid.size), 'players who paid') + (ev.ad ? tile(fmt(ev.ad), 'ads watched') : '')
+    + tile(players ? Math.round(Object.values(best).reduce((a, b) => a + b, 0) / players) : '–', 'average highest ' + u1);
+  // daily bars
+  const W = 920, H = 150, n = days.length, bw = W / n, mx = Math.max(1, ...days.map(d => (byDay[d] || []).length));
+  $('daily').innerHTML = `<svg viewBox="0 0 ${W} ${H + 22}" width="100%">${days.map((d, i) => { const all = (byDay[d] || []).length, nw = Object.values(first).filter(x => x === d).length, h = all / mx * H, hn = nw / mx * H;
+      return `<rect x="${i * bw + 2}" y="${H - h}" width="${bw - 4}" height="${h}" rx="3" fill="#6f8cff"><title>${d.slice(4, 6)}/${d.slice(6)}: ${all} players, ${nw} new</title></rect><rect x="${i * bw + 2}" y="${H - hn}" width="${bw - 4}" height="${hn}" rx="3" fill="#ffcc4d"/>`
+        + (n <= 31 || i % Math.ceil(n / 15) === 0 ? `<text x="${i * bw + bw / 2}" y="${H + 15}" text-anchor="middle">${+d.slice(6)}</text>` : ''); }).join('')}</svg>`;
+  // funnel
+  $('fTitle').textContent = '🪜 How far players get'; $('fNote').textContent = `Share of players who cleared each ${u1}. A sudden drop means many players stopped there.`;
+  const maxL = Math.min(300, Math.max(10, ...Object.values(best)));
+  const reach = []; for (let l = 1; l <= maxL; l++) reach.push(Object.values(best).filter(b => b >= l).length);
+  const fx = l => 40 + (l - 1) / (maxL - 1) * (W - 50), fy = v => 10 + (1 - v / Math.max(1, players)) * H;
+  let drops = []; for (let l = 2; l <= maxL; l++) { const d = reach[l - 2] - reach[l - 1]; if (d > 0) drops.push([l, d]); }
+  drops.sort((a, b) => b[1] - a[1]); drops = drops.slice(0, 5);
+  const ab = U[0];
+  $('funnel').innerHTML = `<svg viewBox="0 0 ${W} ${H + 34}" width="100%"><polyline fill="none" stroke="#6fb8ff" stroke-width="3" points="${reach.map((v, i) => fx(i + 1) + ',' + fy(v)).join(' ')}"/>
+      ${[0, 25, 50, 75, 100].map(p => `<text x="2" y="${fy(players * p / 100) + 4}">${p}%</text>`).join('')}
+      ${[1, Math.round(maxL / 4), Math.round(maxL / 2), Math.round(maxL * 3 / 4), maxL].map(l => `<text x="${fx(l)}" y="${H + 28}" text-anchor="middle">${ab}${l}</text>`).join('')}
+      ${drops.map(([l]) => `<circle cx="${fx(l)}" cy="${fy(reach[l - 1])}" r="5" fill="#ff6b6b"><title>${U} ${l}</title></circle>`).join('')}</svg>`
+    + (drops.length ? `<div class="mut">Biggest drops (red dots): ${drops.map(([l, d]) => `${u1} ${l} (${d} player${d > 1 ? 's' : ''} stopped before it)`).join(' · ')}</div>` : '');
+  // where players close the game (Wormzy: quit_s<stage>)
+  const quits = Object.entries(ev).filter(([k]) => /^quit_s\d+$/.test(k)).map(([k, v]) => [+k.slice(6), v]).sort((a, b) => b[1] - a[1]);
+  $('quitCard').style.display = quits.length ? '' : 'none';
+  if (quits.length) { const qt = quits.reduce((a, q) => a + q[1], 0), qm = quits[0][1];
+    $('quit').innerHTML = `<table><tr><th>${U}</th><th class="n">Times left here</th><th class="n">Share</th><th style="width:35%"></th></tr>${quits.slice(0, 12).map(([s, v]) => `<tr><td><b>${U} ${s}</b></td><td class="n">${fmt(v)}</td><td class="n">${pct(v, qt)}</td><td><div class="bar" style="width:${Math.round(v / qm * 100)}%"></div></td></tr>`).join('')}</table>`; }
+  // hardest
+  const lv = Object.entries(L).map(([n, t]) => ({ n: +n, ...t, wr: t.s ? t.w / t.s : 0 })).sort((a, b) => a.n - b.n);
+  const hard = lv.filter(x => x.s >= 5).sort((a, b) => a.wr - b.wr).slice(0, 12);
+  $('hTitle').textContent = '🧱 Hardest ' + u1 + 's';
+  $('hNote').textContent = g.unit === 'Stage' ? 'Stages where the boss wins most often (at least 5 boss fights). Deaths count every time the ship went down on that stage, boss or not.' : 'Levels with the lowest win rate (at least 5 tries). Fix these first: add moves (Remote Config moves_bonus) or make them easier in the next build.';
+  const tries = g.unit === 'Stage' ? 'Boss fights' : 'Tries';
+  $('hard').innerHTML = hard.length ? `<table><tr><th>${U}</th><th class="n">${tries}</th><th class="n">Wins</th><th class="n">Fails</th>${hasDeaths ? '<th class="n">Deaths</th>' : ''}<th class="n">Win rate</th><th style="width:25%"></th></tr>${hard.map(x => `<tr><td><b>${U} ${x.n}</b></td><td class="n">${fmt(x.s)}</td><td class="n">${fmt(x.w)}</td><td class="n">${fmt(x.f)}</td>${hasDeaths ? `<td class="n">${fmt(x.d)}</td>` : ''}<td class="n ${x.wr < 0.4 ? 'bad' : x.wr > 0.75 ? 'ok' : ''}">${Math.round(x.wr * 100)}%</td><td><div class="bar" style="width:${Math.round(x.wr * 100)}%"></div></td></tr>`).join('')}</table>` : '<div class="mut">Not enough plays yet.</div>';
+  // retention by start day
+  const cohorts = days.filter(d => d < today).map(d => { const us = Object.keys(first).filter(u => first[u] === d); const d1 = us.filter(u => seen[u].has(addDays(d, 1))).length, d7 = us.filter(u => seen[u].has(addDays(d, 7))).length;
+    return { d, n: us.length, d1, d7, d7ok: addDays(d, 7) <= today }; }).filter(c => c.n).slice(-14);
+  const tn = cohorts.reduce((a, c) => a + c.n, 0), t1 = cohorts.reduce((a, c) => a + c.d1, 0), c7 = cohorts.filter(c => c.d7ok), t7n = c7.reduce((a, c) => a + c.n, 0), t7 = c7.reduce((a, c) => a + c.d7, 0);
+  $('ret').innerHTML = cohorts.length ? `<div class="row" style="margin:6px 0 8px"><div class="tile" style="flex:1"><b>${pct(t1, tn)}</b><span>came back the next day</span></div><div class="tile" style="flex:1"><b>${pct(t7, t7n)}</b><span>came back a week later</span></div></div>
+    <table><tr><th>Started on</th><th class="n">New players</th><th class="n">Day 1</th><th class="n">Day 7</th></tr>${cohorts.map(c => `<tr><td>${c.d.slice(4, 6)}/${c.d.slice(6)}</td><td class="n">${c.n}</td><td class="n">${pct(c.d1, c.n)}</td><td class="n">${c.d7ok ? pct(c.d7, c.n) : '…'}</td></tr>`).join('')}</table>` : '<div class="mut">Not enough days yet (this needs a full day of players).</div>';
+  // purchases and other events
+  const buys = Object.entries(ev).filter(([k]) => k.startsWith('buy_')).sort((a, b) => b[1] - a[1]);
+  const tried = k => ev['try_' + k] || 0;
+  const LABEL = { ad: '📺 Ads watched', open: 'Players who opened the game (once per day)', offer_help: 'Help offers shown', dc_start: 'Daily Challenges started', dc_win: 'Daily Challenges won',
+    die_arena: 'Lost an Arena fight', die_worldboss: 'Died to the World Boss', die_raid: 'Died in a raid', die_aboss: 'Died to an Armada boss', die_star: 'Lost a star fight' };
+  const other = Object.keys(LABEL).filter(k => ev[k]);
+  $('buys').innerHTML = `<table><tr><th>What</th><th class="n">Bought</th>${g.unit === 'Stage' ? '<th class="n">Tapped Buy</th>' : ''}</tr>${buys.map(([k, v]) => `<tr><td>🛒 ${esc(k.slice(4))}</td><td class="n">${fmt(v)}</td>${g.unit === 'Stage' ? `<td class="n">${fmt(tried(k.slice(4)))}</td>` : ''}</tr>`).join('') || '<tr><td class="mut">No purchases yet</td><td></td></tr>'}
+    ${other.map(k => `<tr><td>${LABEL[k]}</td><td class="n">${fmt(ev[k])}</td>${g.unit === 'Stage' ? '<td></td>' : ''}</tr>`).join('')}</table>`;
+  const unl = Object.entries(ev).filter(([k]) => k.startsWith('unlock_')).sort((a, b) => b[1] - a[1]);
+  $('unlCard').style.display = unl.length ? '' : 'none';
+  $('unl').innerHTML = `<table><tr><th>Feature</th><th class="n">Players</th></tr>${unl.map(([k, v]) => `<tr><td>${esc(k.slice(7))}</td><td class="n">${fmt(v)}</td></tr>`).join('')}</table>`;
+  // all levels
+  $('aTitle').textContent = '📈 All ' + u1 + 's';
+  $('levels').innerHTML = lv.length ? `<table><tr><th>${U}</th><th class="n">${tries}</th><th class="n">Wins</th><th class="n">Fails</th>${hasDeaths ? '<th class="n">Deaths</th>' : ''}<th class="n">Win rate</th></tr>${lv.slice(0, 400).map(x => `<tr><td>${x.n}</td><td class="n">${fmt(x.s)}</td><td class="n">${fmt(x.w)}</td><td class="n">${fmt(x.f)}</td>${hasDeaths ? `<td class="n">${fmt(x.d)}</td>` : ''}<td class="n ${x.s >= 5 && x.wr < 0.4 ? 'bad' : ''}">${x.s ? Math.round(x.wr * 100) + '%' : '–'}</td></tr>`).join('')}</table>` : '<div class="mut">No plays yet.</div>';
+}
+pick($('game').value);
+window.__render = render; // used by the preview check only
+</script>
+</body>
+</html>
