@@ -185,6 +185,17 @@
   .exshots{padding:22px 0 0;margin:0}
   .exshots img{width:170px;border-color:rgba(255,200,61,.5)}
   @media (max-width:760px){.ex{padding:18px}.extop{grid-template-columns:1fr;text-align:center}.exart{max-width:220px;margin:0 auto}.exfeats{grid-template-columns:1fr}.exshots img{width:150px}}
+  .ph{--bark:#3a2412;--amber:#f2a93b;--cream:#fff4dc;margin-top:24px;font-family:Nunito,Inter,sans-serif;color:var(--cream);background:radial-gradient(circle at 20% 0%,#5f8f2e 0%,#2f5a1c 45%,#1b3210 100%);border-radius:28px;padding:28px;border:3px solid var(--amber);box-shadow:0 0 40px rgba(242,169,59,.3)}
+  .ph h3,.ph .phbadge,.ph .phtag,.ph b{font-family:Fredoka,Nunito,sans-serif}
+  .phtop{display:grid;grid-template-columns:260px 1fr;gap:28px;align-items:center}
+  .phart{width:100%;border-radius:24px;border:3px solid var(--amber);box-shadow:0 8px 30px rgba(0,0,0,.45)}
+  .phbadge{display:inline-block;background:var(--amber);color:var(--bark);font-weight:700;font-size:13px;letter-spacing:.08em;padding:6px 16px;border-radius:99px}
+  .ph h3{font-size:clamp(28px,4.2vw,42px);margin:10px 0 0;color:#fff;text-shadow:0 3px 0 #2a1a0a}
+  .phtag{font-weight:600;font-size:19px;color:var(--amber);margin-bottom:10px}
+  .ph p{margin:0 0 12px;color:rgba(255,244,220,.88)}
+  .phplat{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);opacity:.9}
+  .phlinks{margin-top:12px;font-size:14px}.phlinks a{color:var(--amber);margin-right:14px}
+  @media (max-width:760px){.ph{padding:18px}.phtop{grid-template-columns:1fr;text-align:center}.phart{max-width:220px;margin:0 auto}}
 
   /* community + contact */
   .duo{display:grid;grid-template-columns:1fr 1fr;gap:20px}
@@ -373,6 +384,19 @@
         <h2>Coming soon</h2>
         <p>A peek at what we're building next.</p>
       </div>
+      <article class="ph" id="primal-hatch">
+        <div class="phtop">
+          <img class="phart" src="img/ph-icon.webp" alt="Primal Hatch app icon" width="520" height="520" loading="lazy">
+          <div>
+            <span class="phbadge">COMING SOON</span>
+            <h3>Primal Hatch</h3>
+            <div class="phtag">Idle Caveman RPG: hatch eggs, hunt dinosaurs</div>
+            <p>Lead your caveman through jungles, tar pits and frozen tundra. Hatch eggs for new gear, raise baby dinosaur pets, battle in the Stone Arena and team up with your tribe.</p>
+            <div class="phplat">Coming to iPhone and iPad</div>
+            <div class="phlinks"><a href="primal-hatch-support.html">Support</a><a href="primal-hatch-privacy.html">Privacy policy</a><a href="primal-hatch-delete-data.html">Delete your data</a></div>
+          </div>
+        </div>
+      </article>
       <article class="tv" id="taproot-valley">
         <div class="tvtop">
           <img class="tvart" src="img/tv-art.webp" alt="Taproot Valley art: a sunny vineyard farm with a red barn and a bunch of purple grapes" width="520" height="520" loading="lazy">
@@ -460,6 +484,8 @@
     <nav>
       <a href="wormzy-galaxy-privacy.html">Wormzy Galaxy privacy policy</a>
       <a href="nightcap-words-privacy.html">Nightcap Words privacy policy</a>
+      <a href="primal-hatch-support.html">Primal Hatch support</a>
+      <a href="primal-hatch-privacy.html">Primal Hatch privacy policy</a>
       <a href="privacy-policy.html">Wild Hunter privacy policy</a>
       <a href="delete-data.html">Delete your data</a>
       <a href="mailto:wormzygaming@gmail.com">Contact</a>
