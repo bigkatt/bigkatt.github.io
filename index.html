@@ -45,7 +45,7 @@
   header{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(7,6,26,.7);border-bottom:1px solid var(--line)}
   .nav{display:flex;align-items:center;justify-content:space-between;height:62px}
   .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Orbitron,sans-serif;font-weight:800;font-size:17px}
-  .brand img{width:34px;height:34px;border-radius:9px}
+  .brand img{width:42px;height:42px;border-radius:11px}
   .brand span b{color:var(--green)}
   .links{display:flex;gap:22px;font-size:14px;font-weight:600}
   .links a{text-decoration:none;color:var(--muted)}
@@ -230,6 +230,8 @@
 
   footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:14px}
   footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+  footer .flogo{display:flex;align-items:center;gap:14px}
+  footer .flogo img{width:84px;height:auto}
   footer nav{display:flex;flex-wrap:wrap;gap:8px 18px}
   footer a{color:var(--muted)}
   footer a:hover{color:var(--text)}
@@ -260,7 +262,7 @@
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#top"><img src="img/wg-icon.webp" alt=""><span>Wormzy <b>Gaming</b></span></a>
+    <a class="brand" href="#top"><img src="img/studio-icon.webp" alt="" width="192" height="192"><span>Wormzy <b>Gaming</b></span></a>
     <nav class="links">
       <a href="#games">Games</a>
       <a href="#community" class="hide-s">Community</a>
@@ -539,7 +541,7 @@
 
 <footer>
   <div class="wrap">
-    <div>© <span id="yr">2026</span> Wormzy Gaming. All rights reserved.</div>
+    <div class="flogo"><img src="img/studio-logo.webp" alt="Wormzy Gaming logo" width="520" height="549" loading="lazy"><div>© <span id="yr">2026</span> Wormzy Gaming. All rights reserved.</div></div>
     <nav>
       <a href="wormzy-galaxy-privacy.html">Wormzy Galaxy privacy policy</a>
       <a href="nightcap-words-privacy.html">Nightcap Words privacy policy</a>
