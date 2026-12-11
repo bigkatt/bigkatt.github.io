@@ -63,6 +63,7 @@
   .btn{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border-radius:14px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid var(--line);background:var(--glass);transition:transform .15s,border-color .15s}
   .btn:hover{transform:translateY(-2px);border-color:rgba(150,140,255,.5)}
   .btn.primary{background:linear-gradient(135deg,#5ad13a,#2fb59b);border:0;color:#04140a}
+  .btn.ex-hero{background:#7b2fd6;border:0;color:#fff}
   .btn.nc-hero{background:#f4b13c;border:0;color:#3a2412}
   .btn.discord{background:#5865f2;border:0;color:#fff}
   .btn svg{width:20px;height:20px;flex:none}
@@ -184,7 +185,7 @@
   .exfeats b{display:block;font-size:16px;color:var(--gold);margin-bottom:2px}
   .exshots{padding:22px 0 0;margin:0}
   .exshots img{width:170px;border-color:rgba(255,200,61,.5)}
-  @media (max-width:760px){.ex{padding:18px}.extop{grid-template-columns:1fr;text-align:center}.exart{max-width:220px;margin:0 auto}.exfeats{grid-template-columns:1fr}.exshots img{width:150px}}
+  @media (max-width:760px){.exbtns{justify-content:center}.ex{padding:18px}.extop{grid-template-columns:1fr;text-align:center}.exart{max-width:220px;margin:0 auto}.exfeats{grid-template-columns:1fr}.exshots img{width:150px}}
   .tb{--thorn:#d6339a;--gold:#f5b942;--cream:#f4f0dc;margin-top:24px;font-family:Nunito,Inter,sans-serif;color:var(--cream);background:radial-gradient(circle at 80% 0%,#3a1440 0%,#14301f 45%,#06120c 100%);border-radius:28px;padding:28px;border:3px solid var(--gold);box-shadow:0 0 40px rgba(214,51,154,.3)}
   .tb h3,.tb .tbbadge,.tb .tbtag,.tb b{font-family:Fredoka,Nunito,sans-serif}
   .tbtop{display:grid;grid-template-columns:260px 1fr;gap:28px;align-items:center}
@@ -202,6 +203,11 @@
   .tbshots{padding:22px 0 0;margin:0}
   .tbshots img{width:170px;border-color:rgba(245,185,66,.5)}
   @media (max-width:760px){.tb{padding:18px}.tbtop{grid-template-columns:1fr;text-align:center}.tbart{max-width:220px;margin:0 auto}.tblogo{margin:10px auto 4px}.tbfeats{grid-template-columns:1fr}.tbshots img{width:150px}}
+  .exbtns{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 4px}
+  .exbtn{display:inline-flex;align-items:center;gap:8px;font-family:Fredoka,Nunito,sans-serif;font-weight:700;font-size:15px;padding:12px 20px;border-radius:99px;text-decoration:none;background:var(--gold);color:var(--plum)}
+  .exbtn:hover{filter:brightness(1.08)}
+  .exbtn svg{width:18px;height:18px}
+  #elixiria-out .ex{margin-top:0}
   .ph{--bark:#3a2412;--amber:#f2a93b;--cream:#fff4dc;margin-top:24px;font-family:Nunito,Inter,sans-serif;color:var(--cream);background:radial-gradient(circle at 20% 0%,#5f8f2e 0%,#2f5a1c 45%,#1b3210 100%);border-radius:28px;padding:28px;border:3px solid var(--amber);box-shadow:0 0 40px rgba(242,169,59,.3)}
   .ph h3,.ph .phbadge,.ph .phtag,.ph b{font-family:Fredoka,Nunito,sans-serif}
   .phtop{display:grid;grid-template-columns:260px 1fr;gap:28px;align-items:center}
@@ -270,10 +276,11 @@
       <div>
         <span class="eyebrow">🚀 Wormzy Galaxy launches Dec 17</span>
         <h1>Wormzy <span class="g">Gaming</span></h1>
-        <p class="lead">We make colorful idle adventures you can play anywhere. Our first game, <strong>Wormzy Galaxy</strong>, blasts onto iPhone and iPad on <strong>Thursday, December 17</strong>, and our cozy bedtime word game, <strong>Nightcap Words</strong>, is out now.</p>
+        <p class="lead">We make colorful idle adventures you can play anywhere. Our first game, <strong>Wormzy Galaxy</strong>, blasts onto iPhone and iPad on <strong>Thursday, December 17</strong>, our cozy bedtime word game, <strong>Nightcap Words</strong>, is out now, and our potion puzzle adventure, <strong>Elixiria: Potion Kingdom</strong>, just landed on the App Store.</p>
         <div class="btns">
           <a class="btn primary" href="#wormzy-galaxy">Meet Wormzy Galaxy</a>
           <a class="btn nc-hero" href="#nightcap-words">🌙 Nightcap Words: out now</a>
+          <a class="btn ex-hero" href="#elixiria">🧪 Elixiria: out now</a>
           <a class="btn discord" href="https://discord.gg/DkufypnQDc" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.1 0l.5.4c-.6.4-1.3.7-2 1L17.9 21a19.7 19.7 0 0 0 6-3c.5-5.1-.8-9.6-3.6-13.6ZM8 15.3c-1.2 0-2.1-1.1-2.1-2.4S6.8 10.5 8 10.5s2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm8 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></svg>
             Join our Discord
@@ -289,7 +296,7 @@
     <div class="wrap">
       <div class="sec-head">
         <h2>Our games</h2>
-        <p>Nightcap Words is out now, Wormzy Galaxy lands December 17, and Primal Hatch, Taproot Valley, Elixiria and Thornbound are on the way.</p>
+        <p>Nightcap Words and Elixiria are out now, Wormzy Galaxy lands December 17, and Primal Hatch, Taproot Valley and Thornbound are on the way.</p>
       </div>
 
       <div class="feature" id="wormzy-galaxy">
@@ -394,6 +401,40 @@
     </div>
   </section>
 
+  <!-- ELIXIRIA: OUT NOW (App Store id6843768801, released Dec 11 2026) -->
+  <section id="elixiria-out" style="padding-top:8px">
+    <div class="wrap">
+      <article class="ex" id="elixiria">
+        <div class="extop">
+          <img class="exart" src="img/ex-art.webp" alt="Elixiria art: a rainbow potion bottle with a castle inside" width="520" height="520" loading="lazy">
+          <div>
+            <span class="exbadge">OUT NOW</span>
+            <h3>Elixiria: Potion Kingdom</h3>
+            <div class="extag">Brew, sort and restore a magical kingdom</div>
+            <p class="exlead">A sparkling potion puzzle adventure: solve brewing puzzles to earn stars, then use them to bring a faded magical kingdom back to life.</p>
+            <p>Sort bubbling potions into matching bottles, mix colors in the Color Lab, race the clock in Brew Rush and more. Every level you beat earns stars to rebuild eight enchanted areas, from cozy Bubbleton Square and Moonberry Hollow to the far-off Starfall Palace.</p>
+            <div class="explat">Out now on the App Store for iPhone and iPad</div>
+            <div class="exbtns"><a class="exbtn" id="ex-appstore" href="https://apps.apple.com/app/id6843768801" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9a4.8 4.8 0 0 0-3.8-2c-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9a5 5 0 0 0-4.2 2.6c-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5a11 11 0 0 0 1.4-2.9 4.5 4.5 0 0 1-2.6-4.1ZM13.9 5a4.4 4.4 0 0 0 1-3.2 4.6 4.6 0 0 0-3 1.5 4.3 4.3 0 0 0-1 3.1A3.8 3.8 0 0 0 13.9 5Z"/></svg><span>Download on the App Store</span></a></div>
+          </div>
+        </div>
+        <ul class="exfeats">
+          <li><b>🧪 Potion puzzles</b>Potion Sort, Color Lab, Ingredient Match, Brew Rush, Recipe Memory and Fill to the Line, mixed along one level path.</li>
+          <li><b>🏰 Restore the kingdom</b>Light lamp posts, plant gardens and fix the potion fountain across eight magical areas.</li>
+          <li><b>🧙 Join a coven</b>Team up with other players, climb the ranks and pick your own wizard portrait.</li>
+          <li><b>🎁 Events and gifts</b>Star races, streaks, daily gifts and special events to keep the magic going.</li>
+        </ul>
+        <div class="shots exshots" aria-label="Elixiria screenshots">
+          <img src="img/ex-home.webp" alt="Bubbleton Square" loading="lazy" width="390" height="844">
+          <img src="img/ex-play.webp" alt="Potion Sort level" loading="lazy" width="390" height="844">
+          <img src="img/ex-tasks.webp" alt="Area tasks" loading="lazy" width="390" height="844">
+          <img src="img/ex-built.webp" alt="Area restored" loading="lazy" width="390" height="844">
+          <img src="img/ex-areas.webp" alt="The kingdom map" loading="lazy" width="390" height="844">
+          <img src="img/ex-a6.webp" alt="Whisperwood Marsh" loading="lazy" width="390" height="844">
+        </div>
+      </article>
+    </div>
+  </section>
+
   <!-- COMING SOON: TAPROOT VALLEY (in development, no release date; no prices or store links yet) -->
   <section id="coming-soon" style="padding-top:8px">
     <div class="wrap">
@@ -444,33 +485,6 @@
           <li><b>🧭 Explore the wilds</b>Send rangers out and bring back materials and family heirlooms.</li>
           <li><b>🤝 Guilds and festivals</b>Join the Valley Growers' Guild, help other growers and celebrate Harvest Festivals.</li>
         </ul>
-      </article>
-      <article class="ex" id="elixiria">
-        <div class="extop">
-          <img class="exart" src="img/ex-art.webp" alt="Elixiria art: a rainbow potion bottle with a castle inside" width="520" height="520" loading="lazy">
-          <div>
-            <span class="exbadge">COMING SOON</span>
-            <h3>Elixiria: Potion Kingdom</h3>
-            <div class="extag">Brew, sort and restore a magical kingdom</div>
-            <p class="exlead">A sparkling potion puzzle adventure: solve brewing puzzles to earn stars, then use them to bring a faded magical kingdom back to life.</p>
-            <p>Sort bubbling potions into matching bottles, mix colors in the Color Lab, race the clock in Brew Rush and more. Every level you beat earns stars to rebuild eight enchanted areas, from cozy Bubbleton Square and Moonberry Hollow to the far-off Starfall Palace.</p>
-            <div class="explat">In development for iPhone and iPad</div>
-          </div>
-        </div>
-        <ul class="exfeats">
-          <li><b>🧪 Potion puzzles</b>Potion Sort, Color Lab, Ingredient Match, Brew Rush, Recipe Memory and Fill to the Line, mixed along one level path.</li>
-          <li><b>🏰 Restore the kingdom</b>Light lamp posts, plant gardens and fix the potion fountain across eight magical areas.</li>
-          <li><b>🧙 Join a coven</b>Team up with other players, climb the ranks and pick your own wizard portrait.</li>
-          <li><b>🎁 Events and gifts</b>Star races, streaks, daily gifts and special events to keep the magic going.</li>
-        </ul>
-        <div class="shots exshots" aria-label="Elixiria screenshots">
-          <img src="img/ex-home.webp" alt="Bubbleton Square" loading="lazy" width="390" height="844">
-          <img src="img/ex-play.webp" alt="Potion Sort level" loading="lazy" width="390" height="844">
-          <img src="img/ex-tasks.webp" alt="Area tasks" loading="lazy" width="390" height="844">
-          <img src="img/ex-built.webp" alt="Area restored" loading="lazy" width="390" height="844">
-          <img src="img/ex-areas.webp" alt="The kingdom map" loading="lazy" width="390" height="844">
-          <img src="img/ex-a6.webp" alt="Whisperwood Marsh" loading="lazy" width="390" height="844">
-        </div>
       </article>
       <article class="tb" id="thornbound">
         <div class="tbtop">
