@@ -185,6 +185,23 @@
   .exshots{padding:22px 0 0;margin:0}
   .exshots img{width:170px;border-color:rgba(255,200,61,.5)}
   @media (max-width:760px){.ex{padding:18px}.extop{grid-template-columns:1fr;text-align:center}.exart{max-width:220px;margin:0 auto}.exfeats{grid-template-columns:1fr}.exshots img{width:150px}}
+  .tb{--thorn:#d6339a;--gold:#f5b942;--cream:#f4f0dc;margin-top:24px;font-family:Nunito,Inter,sans-serif;color:var(--cream);background:radial-gradient(circle at 80% 0%,#3a1440 0%,#14301f 45%,#06120c 100%);border-radius:28px;padding:28px;border:3px solid var(--gold);box-shadow:0 0 40px rgba(214,51,154,.3)}
+  .tb h3,.tb .tbbadge,.tb .tbtag,.tb b{font-family:Fredoka,Nunito,sans-serif}
+  .tbtop{display:grid;grid-template-columns:260px 1fr;gap:28px;align-items:center}
+  .tbart{width:100%;border-radius:24px;border:3px solid var(--gold);box-shadow:0 8px 30px rgba(0,0,0,.5)}
+  .tbbadge{display:inline-block;background:var(--thorn);color:#fff;font-weight:700;font-size:13px;letter-spacing:.08em;padding:6px 16px;border-radius:99px}
+  .tblogo{display:block;width:min(100%,380px);margin:10px 0 4px}
+  .tb h3{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .tbtag{font-weight:600;font-size:19px;color:var(--gold);margin-bottom:10px}
+  .tb p{margin:0 0 12px;color:rgba(244,240,220,.86)}
+  .tblead{font-weight:700;font-size:17px;color:#fff !important}
+  .tbplat{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);opacity:.85}
+  .tbfeats{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .tbfeats li{background:rgba(255,255,255,.06);border:1.5px solid rgba(214,51,154,.5);border-radius:18px;padding:12px 16px;font-size:14.5px;color:rgba(244,240,220,.85)}
+  .tbfeats b{display:block;font-size:16px;color:var(--gold);margin-bottom:2px}
+  .tbshots{padding:22px 0 0;margin:0}
+  .tbshots img{width:170px;border-color:rgba(245,185,66,.5)}
+  @media (max-width:760px){.tb{padding:18px}.tbtop{grid-template-columns:1fr;text-align:center}.tbart{max-width:220px;margin:0 auto}.tblogo{margin:10px auto 4px}.tbfeats{grid-template-columns:1fr}.tbshots img{width:150px}}
   .ph{--bark:#3a2412;--amber:#f2a93b;--cream:#fff4dc;margin-top:24px;font-family:Nunito,Inter,sans-serif;color:var(--cream);background:radial-gradient(circle at 20% 0%,#5f8f2e 0%,#2f5a1c 45%,#1b3210 100%);border-radius:28px;padding:28px;border:3px solid var(--amber);box-shadow:0 0 40px rgba(242,169,59,.3)}
   .ph h3,.ph .phbadge,.ph .phtag,.ph b{font-family:Fredoka,Nunito,sans-serif}
   .phtop{display:grid;grid-template-columns:260px 1fr;gap:28px;align-items:center}
@@ -272,7 +289,7 @@
     <div class="wrap">
       <div class="sec-head">
         <h2>Our games</h2>
-        <p>Nightcap Words is out now, Wormzy Galaxy lands December 17, and Taproot Valley and Elixiria are on the way.</p>
+        <p>Nightcap Words is out now, Wormzy Galaxy lands December 17, and Primal Hatch, Taproot Valley, Elixiria and Thornbound are on the way.</p>
       </div>
 
       <div class="feature" id="wormzy-galaxy">
@@ -453,6 +470,34 @@
           <img src="img/ex-built.webp" alt="Area restored" loading="lazy" width="390" height="844">
           <img src="img/ex-areas.webp" alt="The kingdom map" loading="lazy" width="390" height="844">
           <img src="img/ex-a6.webp" alt="Whisperwood Marsh" loading="lazy" width="390" height="844">
+        </div>
+      </article>
+      <article class="tb" id="thornbound">
+        <div class="tbtop">
+          <img class="tbart" src="img/tb-icon.webp" alt="Thornbound app icon: a green potion bottle wrapped in thorny purple vines" width="520" height="520" loading="lazy">
+          <div>
+            <span class="tbbadge">COMING SOON</span>
+            <img class="tblogo" src="img/tb-logo.webp" alt="" width="900" height="273" loading="lazy">
+            <h3>Thornbound: Vine Puzzle</h3>
+            <div class="tbtag">Rip out the cursed vines and heal the World Tree</div>
+            <p class="tblead">A vine-escape puzzle game: tap a tangled vine and it slithers off the board the way its bud points, but only if the path is clear.</p>
+            <p>A curse has choked the World Tree with thorns. With Sprig the little seedling by your side, climb from the Roots through the Hollow Trunk, Ember Branches and Frost Canopy all the way to the Storm Crown. Every board you clear frees a hidden potion, and the tree heals as you go.</p>
+            <div class="tbplat">In development for iPhone, iPad and Android</div>
+          </div>
+        </div>
+        <ul class="tbfeats">
+          <li><b>🌿 Tap and untangle</b>Boards shaped like flasks, hearts, skulls and cauldrons. Every one can always be solved.</li>
+          <li><b>🌳 Heal the World Tree</b>Five zones and 300 puzzles per tree, then on to new trees in new worlds.</li>
+          <li><b>👹 Thorny bosses</b>Bosses sit in the middle of the board and grow new vines until you wear them down.</li>
+          <li><b>🧪 Potions and power-ups</b>Collect potions for your Potion Book. Lucky Clover, Ember Brew and more help when you're stuck.</li>
+          <li><b>📅 Daily Garden</b>A fresh puzzle every day, plus login streak rewards.</li>
+          <li><b>🏆 Boss Rush and trophies</b>Weekly Boss Rush, trophies, vine skins, bud styles and soil themes to collect.</li>
+        </ul>
+        <div class="shots tbshots" aria-label="Thornbound screenshots">
+          <img src="img/tb-title.webp" alt="Thornbound title screen with the cursed World Tree" loading="lazy" width="390" height="844">
+          <img src="img/tb-board.webp" alt="A vine puzzle board shaped like a potion flask" loading="lazy" width="390" height="844">
+          <img src="img/tb-map.webp" alt="The World Tree level map" loading="lazy" width="390" height="844">
+          <img src="img/tb-daily.webp" alt="Daily reward with Sprig" loading="lazy" width="390" height="844">
         </div>
       </article>
     </div>
