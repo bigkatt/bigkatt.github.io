@@ -1,6 +1,7 @@
 # Wormzy Galaxy chat guard: every 10 minutes Claude reads new World chat messages and flags
 # the nasty ones as reports on the moderation page. It never mutes, bans or deletes anything.
-# Needs two secrets (Settings -> Secrets and variables -> Actions): ANTHROPIC_API_KEY, FIREBASE_GUARD_KEY.
+# Then chat_alert.py emails Kevin (one email per 30 min at most) when player reports or serious flags need a look.
+# Secrets (Settings -> Secrets and variables -> Actions): ANTHROPIC_API_KEY, FIREBASE_GUARD_KEY, GMAIL_APP_PASSWORD.
 # This repo is public, so these runs cost no GitHub minutes. Logs show counts only.
 name: Chat guard
 
@@ -33,3 +34,10 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           FIREBASE_GUARD_KEY: ${{ secrets.FIREBASE_GUARD_KEY }}
           CHAT_GUARD_MODEL: ${{ vars.CHAT_GUARD_MODEL }}
+      - name: Email Kevin if chat needs a moderator
+        if: always()
+        run: python3 .github/chat-guard/chat_alert.py
+        env:
+          FIREBASE_GUARD_KEY: ${{ secrets.FIREBASE_GUARD_KEY }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          ALERT_EMAIL: ${{ vars.ALERT_EMAIL }}
