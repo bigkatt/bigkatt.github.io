@@ -109,9 +109,10 @@ def set_doc(s, path, data):
     r.raise_for_status()
 
 
-def messages_after(s, after_ms, limit):
+def messages_after(s, after_ms, limit, coll="chat_world"):
     body = {"structuredQuery": {
-        "from": [{"collectionId": "chat_world"}],
+        # Armada team chat lives in armadas/{a}/armada_msgs: one collection-group query reads every crew's chat
+        "from": [{"collectionId": coll, "allDescendants": coll != "chat_world"}],
         "where": {"fieldFilter": {"field": {"fieldPath": "at"}, "op": "GREATER_THAN",
                                   "value": {"integerValue": str(int(after_ms))}}},
         "orderBy": [{"field": {"fieldPath": "at"}, "direction": "ASCENDING"}],
@@ -124,6 +125,8 @@ def messages_after(s, after_ms, limit):
         if not d: continue
         f = {a: unval(b) for a, b in d.get("fields", {}).items()}
         f["id"] = d["name"].rsplit("/", 1)[1]
+        if coll != "chat_world":
+            f["a"] = d["name"].rsplit("/", 3)[1]  # .../armadas/{a}/armada_msgs/{id}
         f["at"] = int(float(f.get("at", 0)))
         out.append(f)
     return out
@@ -168,6 +171,35 @@ def check(client, new, context, totals):
     return [(by_id[f["id"]], f) for f in flags if f["id"] in by_id]
 
 
+def guard_armadas(s, client, now):
+    """Same check for Armada team chats (online Armadas). Separate cursor: ai_guard/armada."""
+    state = get_doc(s, "ai_guard/armada") or {}
+    last = int(state.get("last") or now - FIRST_RUN_MS)
+    try:
+        msgs = messages_after(s, last - CONTEXT_MS, MAX_PER_RUN + 200, "armada_msgs")
+    except Exception as e:  # the collection-group index isn't built yet, or no Armadas yet
+        print(f"Armada chat: skipped ({type(e).__name__})")
+        return
+    new = [m for m in msgs if m["at"] > last][:MAX_PER_RUN]
+    print(f"Armada chat new messages: {len(new)}")
+    totals, flagged = [0, 0, 0], 0
+    for i in range(0, len(new), BATCH):
+        chunk = new[i:i + BATCH]
+        for a in sorted({m["a"] for m in chunk}):
+            mine = [m for m in chunk if m["a"] == a]
+            context = [m for m in msgs if m["a"] == a and m["at"] <= mine[0]["at"] and m not in mine]
+            for m, f in check(client, mine, context, totals):
+                set_doc(s, f"chat_reports/claude_{m['id']}", {
+                    "by": "claude", "uid": m.get("uid", ""), "n": m.get("n", "")[:20], "t": m.get("t", "")[:100],
+                    "mid": m["id"], "why": f"Claude: {f.get('why', 'other')}"[:20], "at": now,
+                    "sev": int(f.get("severity", 1)), "note": str(f.get("note", ""))[:120], "a": m["a"][:40]})
+                flagged += 1
+        set_doc(s, "ai_guard/armada", {"last": chunk[-1]["at"], "ran": now, "model": MODEL})
+    if not new:
+        set_doc(s, "ai_guard/armada", {"last": last, "ran": now, "model": MODEL})
+    print(f"Armada chat flagged: {flagged}. Claude calls: {totals[2]}")
+
+
 def main():
     for k in ("ANTHROPIC_API_KEY", "FIREBASE_GUARD_KEY"):
         if not os.environ.get(k):
@@ -179,6 +211,10 @@ def main():
     state = get_doc(s, "ai_guard/state") or {}
     last = int(state.get("last") or now - FIRST_RUN_MS)
 
+    try:
+        guard_armadas(s, client, now)
+    except Exception as e:  # never let Armada chat stop the World chat check
+        print(f"Armada chat check failed ({type(e).__name__})")
     msgs = messages_after(s, last - CONTEXT_MS, MAX_PER_RUN + 200)
     context = [m for m in msgs if m["at"] <= last]
     new = [m for m in msgs if m["at"] > last and not m.get("dev")][:MAX_PER_RUN]
