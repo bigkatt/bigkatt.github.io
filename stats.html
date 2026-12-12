@@ -42,7 +42,7 @@ select{font:inherit;font-weight:700;border-radius:9px;padding:7px 10px;backgroun
   <div id="app" style="display:none">
     <div class="row" style="margin-bottom:12px"><span class="mut">Show the last</span>
       <button data-days="1">Today</button><button data-days="7">7 days</button><button data-days="30" class="sel">30 days</button><button data-days="90">90 days</button>
-      <span id="span" class="mut"></span><button id="reload" style="margin-left:auto">↻ Refresh</button></div>
+      <span id="span" class="mut"></span><button id="copy" style="margin-left:auto" title="Copies a short summary you can paste to Claude">📋 Copy for Claude</button><button id="reload">↻ Refresh</button></div>
     <div id="load">Loading…</div>
     <div id="out" style="display:none">
       <div class="tiles" id="tiles"></div>
@@ -89,6 +89,25 @@ $('game').onchange = () => pick($('game').value);
 $('signBtn').onclick = () => { const { auth } = gameApp(G); auth.currentUser ? signOut(auth) : signInWithPopup(auth, new GoogleAuthProvider()).catch(e => alert('Sign-in failed: ' + e.message)); };
 document.querySelectorAll('[data-days]').forEach(b => b.onclick = () => { DAYS = +b.dataset.days; document.querySelectorAll('[data-days]').forEach(x => x.classList.toggle('sel', x === b)); load(); });
 $('reload').onclick = () => load();
+let LAST = null;
+// a short text summary (counts only, no player IDs) to paste into a chat with Claude
+$('copy').onclick = async () => {
+  if (!LAST) return alert('Load some stats first.');
+  const { rows, fromS, g } = LAST, P = {}, days = {}, L = {}, ev = {};
+  rows.forEach(r => { const p = P[r.uid] = P[r.uid] || { first: r.first || r.d, best: 0, days: [] }; p.best = Math.max(p.best, r.best || 0); p.days.push(r.d); if (r.first && r.first < p.first) p.first = r.first;
+    const d = days[r.d] = days[r.d] || { players: 0, sec: 0, sess: 0 }; d.players++; d.sec += r.sec || 0; d.sess += r.sess || 0;
+    Object.entries(r.lv || {}).forEach(([k, o]) => { const t = L[k] = L[k] || {}; for (const x in o) t[x] = (t[x] || 0) + o[x]; });
+    Object.entries(r.ev || {}).forEach(([k, v]) => { ev[k] = (ev[k] || 0) + v; }); });
+  const pl = Object.values(P), best = {}; pl.forEach(p => { best[p.best] = (best[p.best] || 0) + 1; });
+  const newBy = {}; pl.forEach(p => { newBy[p.first] = (newBy[p.first] || 0) + 1; });
+  const back = {}; pl.forEach(p => { const n = new Set(p.days).size; back[n] = (back[n] || 0) + 1; });
+  const out = { game: g.name, from: fromS, made: new Date().toISOString(), players: pl.length, paid: rows.filter(r => r.paid).map(r => r.uid).filter((v, i, a) => a.indexOf(v) === i).length,
+    versions: rows.reduce((a, r) => (a[r.v] = (a[r.v] || 0) + 1, a), {}), perDay: days, newPlayersByStartDay: newBy, playersByDaysPlayed: back,
+    playersByHighestCleared: best, stages: L, events: ev };
+  const txt = 'Stats summary (' + g.name + ')\n' + JSON.stringify(out);
+  try { await navigator.clipboard.writeText(txt); alert('Copied! Now paste it into your chat with Claude.'); }
+  catch (e) { const t = document.createElement('textarea'); t.value = txt; t.style.cssText = 'width:100%;height:160px'; $('out').prepend(t); t.select(); alert('Select all the text in the box at the top and copy it.'); }
+};
 function pick(k) {
   G = k; localStorage.setItem('statsGame', k); history.replaceState(null, '', '?game=' + k);
   document.title = GAMES[k].name.replace(/^\S+ /, '') + ' player stats';
@@ -116,7 +135,7 @@ async function load() {
   if (G !== k) return;
   const rows = snap.docs.map(x => ({ id: x.id, uid: g.uid(x.id), ...x.data() })).filter(r => !g.g || r.g === g.g);
   if (!rows.length) { $('load').innerHTML = `No player stats in this time yet.${g.since ? '<div class="mut" style="margin-top:6px">' + g.since + '</div>' : ''}`; return; }
-  render(rows, fromS, g); $('load').style.display = 'none'; $('out').style.display = '';
+  LAST = { rows, fromS, g }; render(rows, fromS, g); $('load').style.display = 'none'; $('out').style.display = '';
 }
 function render(rows, fromS, g) {
   const U = g.unit, u1 = U.toLowerCase();
