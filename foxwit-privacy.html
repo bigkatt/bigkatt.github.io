@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foxwit: Daily Trivia — Privacy Policy</title>
+<style>
+  :root{--ink:#e9ecff;--muted:#a7b0d8;--bg:#0c0f2e;--card:#171c4d;--line:#2f3778;--accent:#ffb35c}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(ellipse at 50% -10%,#1f4fd8 0%,transparent 55%),var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  main{max-width:760px;margin:0 auto;padding:32px 20px 60px}
+  h1{font-size:28px;line-height:1.2;margin:0 0 4px}
+  .sub{color:var(--muted);margin:0 0 18px}
+  h2{font-size:19px;margin:30px 0 8px;color:var(--accent)}
+  p,li{max-width:68ch}
+  ul{padding-left:22px}
+  li{margin:4px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:18px 0}
+  a{color:var(--accent)}
+  code{background:rgba(255,255,255,.08);padding:1px 5px;border-radius:5px}
+  .share{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 8px}
+  .share input{flex:1;min-width:220px;background:#0b1035;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:14px}
+  .share button{background:linear-gradient(#ffb35c,#ff8a1f);color:#2b1300;border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:800;cursor:pointer}
+  .share button:active{transform:translateY(1px)}
+  footer{margin-top:40px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Privacy Policy</h1>
+  <p class="sub">Foxwit: Daily Trivia (iPhone, iPad and Android app <code>com.bigkatt.foxwit</code>) · Last updated: December 11, 2026</p>
+
+  <div class="share">
+    <input id="link" readonly value="https://wormzygaming.com/foxwit-privacy.html" aria-label="Link to this page">
+    <button id="copy" type="button">Copy link</button>
+  </div>
+
+  <div class="card">
+    <strong>In short:</strong> Foxwit keeps your progress, scores and settings on your own device. You don't need an account, and we don't collect your email, contacts, photos or location. If we turn on online features such as live leaderboards, we'll store only an anonymous player ID and your game data, as described below. We don't show forced ads, and we don't sell your personal information.
+  </div>
+
+  <h2>What the app saves on your device</h2>
+  <ul>
+    <li>The leaderboard name you pick, your scores, streak, league, level and trophies.</li>
+    <li>Your coins, gems, cards, power-ups and style items (avatars, frames, name colors).</li>
+    <li>Your settings, such as sound, vibration, reminders and text size.</li>
+  </ul>
+
+  <h2>Online features</h2>
+  <p>In this version, other players in leagues and quick duels are computer players, and nothing about you is sent to our servers. When we turn on online features, the game will use Google Firebase to store:</p>
+  <ul>
+    <li>An anonymous player ID. You won't need an email address or a password.</li>
+    <li>Your leaderboard name and the style items you equipped.</li>
+    <li>Your Daily 10 scores and which questions you got right, so we can show how other players did.</li>
+    <li>Your weekly league points, and a backup of your progress so you can get it back on a new phone.</li>
+  </ul>
+  <p>Other players will be able to see your leaderboard name, your style and your league points. Please don't use your real full name.</p>
+
+  <h2>Notifications</h2>
+  <p>If you turn on daily reminders, your phone schedules them itself. We don't send them from a server.</p>
+
+  <h2>Purchases</h2>
+  <p>Any purchases are handled by Apple or Google. We never see your payment details.</p>
+
+  <h2>Friend duels and sharing</h2>
+  <p>When you share a result or a duel code, you choose where it goes. The code only holds your game score and leaderboard name.</p>
+
+  <h2>What we don't do</h2>
+  <ul>
+    <li>We don't require an account, and we don't collect your email, contacts, photos or location.</li>
+    <li>We don't show forced ads, and we don't sell your personal information.</li>
+  </ul>
+
+  <h2>Children</h2>
+  <p>Foxwit is for a general audience. We don't knowingly collect personal information from anyone, including children under 13. If you believe a child has given us personal information, contact us and we will help remove it.</p>
+
+  <h2 id="delete">Delete your data</h2>
+  <p>Open Settings in the game and choose <strong>Reset progress and delete my data</strong>. This deletes your progress on the device and, once online features are on, your data on our server. Uninstalling the app also deletes everything it saved on your device.</p>
+
+  <h2>Changes to this policy</h2>
+  <p>If we change how the app uses data, we will update this page and change the date at the top before the change goes live.</p>
+
+  <h2>Contact</h2>
+  <p>Email: <a href="mailto:wormzygaming@gmail.com">wormzygaming@gmail.com</a></p>
+  <footer>© 2026 Wormzy Gaming · Foxwit: Daily Trivia</footer>
+</main>
+<script>
+  document.getElementById('copy').addEventListener('click', async () => {
+    const b = document.getElementById('copy'), i = document.getElementById('link');
+    try { await navigator.clipboard.writeText(i.value); } catch (e) { i.select(); document.execCommand('copy'); }
+    b.textContent = 'Copied!'; setTimeout(() => { b.textContent = 'Copy link'; }, 1600);
+  });
+</script>
+</body>
+</html>
