@@ -68,6 +68,9 @@ const GAMES = {
     fb: { apiKey: 'AIzaSyCf14vaAnnEeEPN_mbB3BUNdAXObrdJaPE', authDomain: 'wild-hunter-58665.firebaseapp.com', projectId: 'wild-hunter-58665' },
     admin: u => u.email === 'wormzygaming@gmail.com', adminHelp: 'Sign in with <b>wormzygaming@gmail.com</b> (the same account as the chat moderation page).',
     since: 'Stats start with the 1.0.1 update (build 19 and later).' },
+  nightcap: { name: '🌙 Nightcap Words', unit: 'Puzzle', coll: 'game_stats', g: 'nw', uid: id => id.slice(12),
+    fb: { apiKey: 'AIzaSyCDAnOsx6I-hZgnh5las6lhz1mAxHICOpY', authDomain: 'nightcap-words.firebaseapp.com', projectId: 'nightcap-words' },
+    soon: 'Nightcap Words doesn\u2019t send player stats yet. They will show here after a Nightcap Words update that adds them.' },
   elixiria: { name: '🧪 Elixiria', unit: 'Level', coll: 'stats', uid: id => id.slice(9),
     fb: { apiKey: 'AIzaSyDFxk33EpVU8CdE33yGgonyGsy3U3RnA1o', authDomain: 'elixiria-5d235.firebaseapp.com', projectId: 'elixiria-5d235',
       storageBucket: 'elixiria-5d235.firebasestorage.app', messagingSenderId: '769075934407', appId: '1:769075934407:web:b80c6cf16aa745cdc67ae2' },
@@ -111,7 +114,10 @@ $('copy').onclick = async () => {
 function pick(k) {
   G = k; localStorage.setItem('statsGame', k); history.replaceState(null, '', '?game=' + k);
   document.title = GAMES[k].name.replace(/^\S+ /, '') + ' player stats';
-  if (offAuth) offAuth();
+  if (offAuth) { offAuth(); offAuth = null; }
+  if (GAMES[k].soon) { $('app').style.display = 'none'; $('intro').style.display = 'none'; $('signBtn').style.display = 'none'; $('me').textContent = '';
+    $('notAdmin').style.display = ''; $('notAdmin').innerHTML = `<b>${esc(GAMES[k].name)}: no stats yet.</b><div style="margin-top:6px">${GAMES[k].soon}</div>`; return; }
+  $('signBtn').style.display = '';
   const { auth, db } = gameApp(k);
   offAuth = onAuthStateChanged(auth, async u => {
     if (G !== k) return; const g = GAMES[k];
@@ -212,7 +218,7 @@ function render(rows, fromS, g) {
   $('levels').innerHTML = lv.length ? `<table><tr><th>${U}</th><th class="n">${tries}</th><th class="n">Wins</th><th class="n">Fails</th>${hasDeaths ? '<th class="n">Deaths</th>' : ''}<th class="n">Win rate</th></tr>${lv.slice(0, 400).map(x => `<tr><td>${x.n}</td><td class="n">${fmt(x.s)}</td><td class="n">${fmt(x.w)}</td><td class="n">${fmt(x.f)}</td>${hasDeaths ? `<td class="n">${fmt(x.d)}</td>` : ''}<td class="n ${x.s >= 5 && x.wr < 0.4 ? 'bad' : ''}">${x.s ? Math.round(x.wr * 100) + '%' : '–'}</td></tr>`).join('')}</table>` : '<div class="mut">No plays yet.</div>';
 }
 pick($('game').value);
-window.__render = render; // used by the preview check only
+window.__render = render; window.__pick = pick; // used by the preview check only
 </script>
 </body>
 </html>
