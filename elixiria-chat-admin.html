@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Elixiria Coven chat moderation</title>
+<!-- Elixiria Coven chat moderation (from bigkatt/Potion-Empire docs/elixiria-mod.html).
+     Admins sign in with Google (wormzygaming@gmail.com, admins/{uid} in the Elixiria Firebase).
+     Extra moderators can sign in with an email + password made in Firebase > Authentication > Users,
+     and their User UID needs a document in Firestore "mods" (see docs/FIREBASE.md in the game repo). -->
+<style>
+*{box-sizing:border-box}body{font:15px/1.45 -apple-system,system-ui,sans-serif;margin:0;background:#f4f0fa;color:#2a1846}
+header{background:linear-gradient(#6a3fc0,#2a1846);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font-size:19px;margin:0;flex:1}header small{opacity:.8}
+main{max-width:900px;margin:0 auto;padding:16px}
+.card{background:#fff;border-radius:12px;padding:14px 16px;margin:0 0 12px;box-shadow:0 1px 3px #0002}
+h2{font-size:17px;margin:0 0 10px}h3{font-size:15px;margin:0 0 6px}
+input,select{font:inherit;padding:8px 10px;border:1px solid #c9b8e6;border-radius:8px;width:100%}
+button{font:inherit;font-weight:700;border:0;border-radius:8px;padding:7px 12px;cursor:pointer;background:#6a3fc0;color:#fff}
+button.g{background:#e7e0f3;color:#2a1846}button.r{background:#d2394b}button.y{background:#f0a531;color:#2a1846}
+button:disabled{opacity:.5;cursor:default}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}nav button{background:#e7e0f3;color:#2a1846}nav button.on{background:#6a3fc0;color:#fff}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>.f{flex:1;min-width:160px}
+.item{border-top:1px solid #eee;padding:9px 0;display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}.item:first-of-type{border-top:0}
+.item .f{flex:1;min-width:200px}.muted{color:#7a6b91;font-size:13px}.tag{display:inline-block;font-size:12px;border-radius:6px;padding:1px 6px;background:#eee;margin-left:4px}
+.hid{opacity:.55}.hid .txt{text-decoration:line-through}.txt{word-break:break-word}
+.err{color:#d2394b;font-weight:600}#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#2a1846;color:#fff;padding:10px 16px;border-radius:10px;display:none;z-index:9}
+.games{display:flex;gap:6px}.games a{color:#fff;text-decoration:none;font-weight:700;font-size:13px;padding:5px 10px;border-radius:99px;background:#ffffff22}.games a.on{background:#f0a531;color:#2a1846}
+.or{text-align:center;margin:12px 0 8px;color:#7a6b91;font-size:13px}.gbtn{width:100%;background:#fff;color:#2a1846;border:1px solid #c9b8e6}
+.login{max-width:360px;margin:40px auto}.login input{margin-bottom:8px}code{background:#eee;padding:1px 5px;border-radius:5px;word-break:break-all}
+</style></head>
+<body>
+<header><h1>🧪 Elixiria Coven chat moderation</h1><span class="games"><a href="wormzy-chat-admin.html">🚀 Wormzy Galaxy</a><a class="on" href="elixiria-chat-admin.html">🧪 Elixiria</a></span><small id="who"></small><button class="g" id="out" hidden>Sign out</button></header>
+<main id="app"><div class="card login">Loading…</div></main>
+<div id="toast"></div>
+<script type="module">
+/* Firebase web app settings for the Elixiria project (same web app as stats.html). */
+const FIREBASE = {
+  apiKey: 'AIzaSyDFxk33EpVU8CdE33yGgonyGsy3U3RnA1o',
+  authDomain: 'elixiria-5d235.firebaseapp.com',
+  projectId: 'elixiria-5d235',
+  storageBucket: 'elixiria-5d235.firebasestorage.app',
+  messagingSenderId: '769075934407',
+  appId: '1:769075934407:web:b80c6cf16aa745cdc67ae2',
+};
+const V = 'https://www.gstatic.com/firebasejs/10.12.2/';
+const { initializeApp } = await import(V + 'firebase-app.js');
+const A = await import(V + 'firebase-auth.js');
+const F = await import(V + 'firebase-firestore.js');
+const app = initializeApp(FIREBASE), auth = A.getAuth(app), db = F.getFirestore(app);
+if(new URLSearchParams(location.search).has('emu')){ A.connectAuthEmulator(auth, 'http://127.0.0.1:9099', {disableWarnings:true}); F.connectFirestoreEmulator(db, '127.0.0.1', 8080); }
+
+const $ = id => document.getElementById(id), app$ = $('app');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const when = t => { const n = t && t.toMillis ? t.toMillis() : +t; return n ? new Date(n).toLocaleString() : ''; };
+function toast(m){ const t = $('toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(()=>t.style.display='none', 2500); }
+const d = (...p) => F.doc(db, ...p), c = (...p) => F.collection(db, ...p);
+let ME = null, ADMIN = false, VIEW = 'reports', COVEN = null, CACHE = {covens:[]};
+
+/* ---------- sign in ---------- */
+function loginView(msg){
+  $('who').textContent = ''; $('out').hidden = true;
+  app$.innerHTML = `<div class="card login"><h2>Sign in</h2>
+    <button id="gsign" class="gbtn">Sign in with Google</button>
+    <p class="muted">Kevin: use the Wormzy Gaming Google account (wormzygaming@gmail.com).</p>
+    <div class="or">or, for moderators with an email login</div>
+    <input id="em" type="email" placeholder="Email" autocomplete="username"><input id="pw" type="password" placeholder="Password" autocomplete="current-password">
+    <button id="go" style="width:100%">Sign in</button><p class="muted"><a href="#" id="forgot">Forgot password?</a></p><p class="err" id="lerr">${esc(msg||'')}</p></div>`;
+  const go = async ()=>{ $('lerr').textContent = ''; try { await A.signInWithEmailAndPassword(auth, $('em').value.trim(), $('pw').value); } catch(e){ $('lerr').textContent = e.code === 'auth/invalid-credential' ? 'Wrong email or password.' : (e.code || e.message); } };
+  $('gsign').onclick = async ()=>{ $('lerr').textContent = ''; try { await A.signInWithPopup(auth, new A.GoogleAuthProvider()); } catch(e){ if(e.code !== 'auth/popup-closed-by-user') $('lerr').textContent = e.code || e.message; } };
+  $('go').onclick = go; $('pw').onkeydown = e=>{ if(e.key === 'Enter') go(); };
+  $('forgot').onclick = async e=>{ e.preventDefault(); const em = $('em').value.trim(); if(!em){ $('lerr').textContent = 'Type your email first.'; return; }
+    try { await A.sendPasswordResetEmail(auth, em); toast('Password reset email sent'); } catch(err){ $('lerr').textContent = err.code || err.message; } };
+}
+$('out').onclick = ()=>A.signOut(auth);
+A.onAuthStateChanged(auth, async u=>{
+  ME = u; if(!u || u.isAnonymous){ loginView(); return; }
+  const [ad, md] = await Promise.all([F.getDoc(d('admins', u.uid)).catch(()=>null), F.getDoc(d('mods', u.uid)).catch(()=>null)]);
+  ADMIN = !!(ad && ad.exists());
+  $('out').hidden = false; $('who').textContent = u.email + (ADMIN ? ' · admin' : '');
+  if(!ADMIN && !(md && md.exists())){
+    app$.innerHTML = `<div class="card login"><h2>Not a moderator yet</h2><p>You're signed in, but this account isn't a moderator.</p>
+      <p>Send this User UID to the game owner so they can add you:</p><p><code>${esc(u.uid)}</code></p></div>`; return; }
+  show('reports');
+});
+
+/* ---------- layout ---------- */
+function show(v, arg){
+  VIEW = v; if(v === 'coven') COVEN = arg;
+  const tabs = [['reports','🚩 Reports'],['covens','🧙 Covens'],['bans','⛔ Bans'],['player','🔎 Find player']].concat(ADMIN ? [['mods','🛡️ Moderators']] : []);
+  app$.innerHTML = `<nav>${tabs.map(([k,t])=>`<button data-v="${k}" class="${k===v || (v==='coven' && k==='covens') ? 'on' : ''}">${t}</button>`).join('')}</nav><div id="body"><div class="card">Loading…</div></div>`;
+  app$.querySelectorAll('nav button').forEach(b=>b.onclick = ()=>show(b.dataset.v));
+  ({reports, covens, bans, player, mods, coven}[v])(arg).catch(e=>{ $('body').innerHTML = `<div class="card err">Couldn't load: ${esc(e.code || e.message)}</div>`; });
+}
+const body = h => { $('body').innerHTML = h; };
+function on(sel, fn){ $('body').querySelectorAll(sel).forEach(b=>b.onclick = async ()=>{ b.disabled = true; try { await fn(b.dataset, b); } catch(e){ toast('Failed: ' + (e.code || e.message)); b.disabled = false; } }); }
+
+/* ---------- actions ---------- */
+async function ban(uid, name, why){
+  if(!uid) return; if(!confirm(`Ban ${name || uid} from chat?`)) return;
+  await F.setDoc(d('bans', uid), {at: Date.now(), by: ME.uid, byEmail: ME.email, name: name || '', why: why || ''}); toast(`${name || 'Player'} can no longer chat`);
+}
+async function unban(uid){ await F.deleteDoc(d('bans', uid)); toast('Unbanned'); }
+async function hide(cid, mid, on){ await F.updateDoc(d('covens', cid, 'chat', mid), {hidden: on}); toast(on ? 'Message hidden' : 'Message shown again'); }
+async function kick(cid, uid, name){
+  if(!confirm(`Remove ${name || uid} from this coven? They can't rejoin it.`)) return;
+  const cd = await F.getDoc(d('covens', cid)); const cv = cd.data() || {};
+  const b = F.writeBatch(db);
+  b.delete(d('covens', cid, 'members', uid));
+  b.set(d('covens', cid, 'kicked', uid), {at: Date.now(), by: ME.uid});
+  const up = {members: Math.max(0, (cv.members || 1) - 1)};
+  if((cv.officers || []).includes(uid)) up.officers = cv.officers.filter(x=>x !== uid);
+  b.update(d('covens', cid), up);
+  await b.commit(); toast('Removed from coven');
+}
+
+/* ---------- reports ---------- */
+async function reports(){
+  const s = await F.getDocs(F.query(c('reports'), F.orderBy('at', 'desc'), F.limit(100)));
+  const list = s.docs.map(x=>({id:x.id, ...x.data()}));
+  const names = {}; (CACHE.covens || []).forEach(k=>names[k.id] = k.name);
+  await Promise.all([...new Set(list.map(r=>r.cid))].filter(id=>id && !names[id]).map(id=>F.getDoc(d('covens', id)).then(x=>{ names[id] = x.exists() ? x.data().name : '(closed coven)'; }).catch(()=>{})));
+  body(`<div class="card"><h2>🚩 Reports (${list.length})</h2><p class="muted">Messages players reported. The message is already hidden for the player who reported it.</p>
+    ${list.length ? list.map(r=>`<div class="item"><div class="f"><b>${esc(r.authorName || r.author)}</b> <span class="muted">in ${esc(names[r.cid] || 'coven ' + r.cid)} · ${when(r.at)}</span>
+      <div class="txt">“${esc(r.text)}”</div><div class="muted">Player ID <code>${esc(r.author)}</code></div></div>
+      <div class="row"><button class="y" data-hide data-cid="${esc(r.cid)}" data-mid="${esc(r.mid)}">Hide for everyone</button>
+      <button class="r" data-ban data-uid="${esc(r.author)}" data-name="${esc(r.authorName)}" data-why="${esc(r.text)}">Ban</button>
+      <button class="g" data-open data-cid="${esc(r.cid)}">Open coven</button><button class="g" data-done data-id="${esc(r.id)}">Dismiss</button></div></div>`).join('')
+      : '<p class="muted">No reports. 🎉</p>'}</div>`);
+  on('[data-hide]', x=>hide(x.cid, x.mid, true));
+  on('[data-ban]', async (x, b)=>{ await ban(x.uid, x.name, x.why); b.disabled = false; });
+  on('[data-open]', x=>show('coven', x.cid));
+  on('[data-done]', async x=>{ await F.deleteDoc(d('reports', x.id)); show('reports'); });
+}
+
+/* ---------- covens ---------- */
+async function covens(){
+  const s = await F.getDocs(F.query(c('covens'), F.orderBy('members', 'desc'), F.limit(300)));
+  CACHE.covens = s.docs.map(x=>({id:x.id, ...x.data()}));
+  const draw = q => { const L = CACHE.covens.filter(k=>!q || String(k.name||'').toLowerCase().includes(q) || k.id === q);
+    $('clist').innerHTML = L.map(k=>`<div class="item"><div class="f"><b>${esc(k.name)}</b>${k.open === false ? '<span class="tag">🔒 invite only</span>' : ''}
+      <div class="muted">${k.members || 0} members · leader ${esc(k.leaderName || k.leader)}</div></div><button data-c="${esc(k.id)}">Open</button></div>`).join('') || '<p class="muted">No covens found.</p>';
+    $('clist').querySelectorAll('[data-c]').forEach(b=>b.onclick = ()=>show('coven', b.dataset.c)); };
+  body(`<div class="card"><h2>🧙 Covens (${CACHE.covens.length})</h2><input id="cq" placeholder="Search by coven name"><div id="clist" style="margin-top:8px"></div></div>`);
+  $('cq').oninput = ()=>draw($('cq').value.trim().toLowerCase()); draw('');
+}
+async function coven(cid){
+  const [cd, ms, ch, bs] = await Promise.all([F.getDoc(d('covens', cid)), F.getDocs(c('covens', cid, 'members')),
+    F.getDocs(F.query(c('covens', cid, 'chat'), F.orderBy('at', 'desc'), F.limit(150))), F.getDocs(c('bans'))]);
+  if(!cd.exists()){ body('<div class="card">This coven was closed.</div>'); return; }
+  const k = cd.data(), offs = k.officers || [], banned = new Set(bs.docs.map(x=>x.id));
+  const mem = ms.docs.map(x=>({uid:x.id, ...x.data()})).sort((a,b)=>(b.lvl||0)-(a.lvl||0));
+  const msgs = ch.docs.map(x=>({id:x.id, ...x.data()})).reverse();
+  body(`<div class="card"><div class="row"><h2 class="f" style="margin:0">${esc(k.name)}</h2><button class="g" id="back">← All covens</button><button class="r" id="close">Close coven</button></div>
+      <p class="muted">${mem.length} members · ${k.open === false ? '🔒 invite only' : 'anyone can join'} · ID <code>${esc(cid)}</code></p></div>
+    <div class="card"><h3>👥 Members</h3>${mem.map(m=>`<div class="item"><div class="f"><b>${esc(m.name)}</b>${m.uid === k.leader ? '<span class="tag">👑 leader</span>' : offs.includes(m.uid) ? '<span class="tag">⭐ co-leader</span>' : ''}${banned.has(m.uid) ? '<span class="tag">⛔ banned</span>' : ''}
+      <div class="muted">Level ${m.lvl || 0} · <code>${esc(m.uid)}</code></div></div>
+      <div class="row">${banned.has(m.uid) ? `<button class="g" data-unban="${esc(m.uid)}">Unban</button>` : `<button class="r" data-ban="${esc(m.uid)}" data-name="${esc(m.name)}">Ban chat</button>`}
+      <button class="g" data-kick="${esc(m.uid)}" data-name="${esc(m.name)}">Remove</button></div></div>`).join('') || '<p class="muted">No members.</p>'}</div>
+    <div class="card"><h3>💬 Chat (last ${msgs.length})</h3>${msgs.map(m=>`<div class="item ${m.hidden ? 'hid' : ''}"><div class="f"><b>${esc(m.name)}</b> <span class="muted">${when(m.at)}${m.hidden ? ' · hidden' : ''}</span><div class="txt">${esc(m.text)}</div></div>
+      ${m.type === 'join' ? '' : `<div class="row"><button class="${m.hidden ? 'g' : 'y'}" data-h="${esc(m.id)}" data-on="${m.hidden ? '' : '1'}">${m.hidden ? 'Show' : 'Hide'}</button>
+      ${banned.has(m.uid) ? '' : `<button class="r" data-ban="${esc(m.uid)}" data-name="${esc(m.name)}" data-why="${esc(m.text)}">Ban</button>`}</div>`}</div>`).join('') || '<p class="muted">No messages.</p>'}</div>`);
+  $('back').onclick = ()=>show('covens');
+  $('close').onclick = async ()=>{ if(!confirm(`Close "${k.name}" for good? All members lose the coven.`)) return;
+    try { await F.deleteDoc(d('covens', cid)); toast('Coven closed'); show('covens'); } catch(e){ toast('Failed: ' + (e.code || e.message)); } };
+  on('[data-ban]', async x=>{ await ban(x.ban, x.name, x.why); show('coven', cid); });
+  on('[data-unban]', async x=>{ await unban(x.unban); show('coven', cid); });
+  on('[data-kick]', async (x, b)=>{ await kick(cid, x.kick, x.name); show('coven', cid); });
+  on('[data-h]', async x=>{ await hide(cid, x.h, !!x.on); show('coven', cid); });
+}
+
+/* ---------- bans ---------- */
+async function bans(){
+  const s = await F.getDocs(c('bans'));
+  const list = s.docs.map(x=>({uid:x.id, ...x.data()})).sort((a,b)=>(b.at||0)-(a.at||0));
+  body(`<div class="card"><h2>⛔ Banned from chat (${list.length})</h2>
+    <div class="row" style="margin-bottom:8px"><input class="f" id="bid" placeholder="Player ID to ban"><button class="r" id="badd">Ban</button></div>
+    ${list.map(b=>`<div class="item"><div class="f"><b>${esc(b.name || 'Player')}</b> <span class="muted">${when(b.at)}${b.byEmail ? ' by ' + esc(b.byEmail) : ''}</span>
+      ${b.why ? `<div class="txt muted">“${esc(b.why)}”</div>` : ''}<div class="muted"><code>${esc(b.uid)}</code></div></div><button class="g" data-u="${esc(b.uid)}">Unban</button></div>`).join('') || '<p class="muted">Nobody is banned.</p>'}</div>`);
+  $('badd').onclick = async ()=>{ const id = $('bid').value.trim(); if(!id) return; try { await ban(id, ''); show('bans'); } catch(e){ toast('Failed: ' + (e.code || e.message)); } };
+  on('[data-u]', async x=>{ await unban(x.u); show('bans'); });
+}
+
+/* ---------- find a player by Player ID (shown in the game's Coven tab) ---------- */
+async function player(){
+  body(`<div class="card"><h2>🔎 Find player</h2><p class="muted">Players see their Player ID at the bottom of the Coven tab.</p>
+    <div class="row"><input class="f" id="pid" placeholder="Player ID"><button id="pgo">Look up</button></div><div id="pout" style="margin-top:10px"></div></div>`);
+  $('pgo').onclick = async ()=>{ const id = $('pid').value.trim(); if(!id) return;
+    try {
+      const [p, b] = await Promise.all([F.getDoc(d('players', id)), F.getDoc(d('bans', id))]);
+      const P = p.exists() ? p.data() : null, B = b.exists();
+      $('pout').innerHTML = P ? `<div class="item"><div class="f"><b>${esc(P.name)}</b>${B ? '<span class="tag">⛔ banned</span>' : ''}<div class="muted">Level ${P.lvl || 0}${P.coven ? ' · in a coven' : ' · no coven'}</div></div>
+        ${P.coven ? `<button class="g" id="popen">Open coven</button>` : ''}${B ? `<button class="g" id="pun">Unban</button>` : `<button class="r" id="pban">Ban chat</button>`}</div>` : '<p class="muted">No player with that ID.</p>';
+      if(P && P.coven) $('popen').onclick = ()=>show('coven', P.coven);
+      if(P && B) $('pun').onclick = async ()=>{ await unban(id); $('pgo').click(); };
+      if(P && !B) $('pban').onclick = async ()=>{ await ban(id, P.name); $('pgo').click(); };
+    } catch(e){ $('pout').innerHTML = `<p class="err">${esc(e.code || e.message)}</p>`; } };
+}
+
+/* ---------- moderators (admins only) ---------- */
+async function mods(){
+  const s = await F.getDocs(c('mods'));
+  const list = s.docs.map(x=>({uid:x.id, ...x.data()}));
+  body(`<div class="card"><h2>🛡️ Moderators (${list.length})</h2>
+    <p class="muted">To add someone: create their login in Firebase > Authentication > Users (Add user, with their email and a password), then paste their User UID here. They sign in on this page.</p>
+    <div class="row" style="margin-bottom:8px"><input class="f" id="muid" placeholder="User UID"><input class="f" id="mname" placeholder="Name or email (for your list)"><button id="madd">Add moderator</button></div>
+    ${list.map(m=>`<div class="item"><div class="f"><b>${esc(m.name || 'Moderator')}</b> <span class="muted">${when(m.at)}</span><div class="muted"><code>${esc(m.uid)}</code></div></div><button class="r" data-m="${esc(m.uid)}">Remove</button></div>`).join('') || '<p class="muted">No moderators yet.</p>'}</div>`);
+  $('madd').onclick = async ()=>{ const id = $('muid').value.trim(); if(!id) return;
+    try { await F.setDoc(d('mods', id), {name: $('mname').value.trim(), at: Date.now(), by: ME.email}); toast('Moderator added'); show('mods'); } catch(e){ toast('Failed: ' + (e.code || e.message)); } };
+  on('[data-m]', async x=>{ if(!confirm('Remove this moderator?')) return; await F.deleteDoc(d('mods', x.m)); show('mods'); });
+}
+</script>
+</body></html>
