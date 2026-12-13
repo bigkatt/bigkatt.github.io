@@ -59,6 +59,7 @@ code{background:#0e1543;padding:2px 6px;border-radius:6px;word-break:break-all}
       <button data-tab="codes">🎁 Redeem codes</button>
       <button data-tab="arena">⚔️ Arena</button>
       <button data-tab="armada">🛡️ Armadas</button>
+      <button data-tab="events">🎪 Events</button>
     </div>
     <div id="view"></div>
   </div>
@@ -213,6 +214,56 @@ function armadaBind() {
   bindAxDel();
 }
 function bindAxDel() { document.querySelectorAll('[data-axdel]').forEach(b => b.onclick = async () => { b.disabled = true; try { const [a, id] = b.dataset.axdel.split('/'); await db.doc(`armadas/${a}/armada_msgs/${id}`).delete(); toast('Message deleted'); b.closest('.line').remove(); } catch (e) { toast('Error: ' + (e.code || e.message)); b.disabled = false; } }); }
+// ===== Weekly events + online World Boss (config/events {on, wb, dd, wbSeed, off}, ev_board, wb, wb_pilots) =====
+const EV_ROT = [['plinko', '🔮 Cosmic Plinko'], ['meteor', '☄️ Meteor Mining Rush'], ['warp', '🏁 Warp Race'], ['alien', '👾 Alien Hunt']], EV_W0 = 2972, WB_SEED_DEF = 5e9;
+const evWeek = () => Math.floor((Date.now() / 864e5 + 3) / 7), wbPer = () => Math.floor((Date.now() - 864e5) / 6048e5);
+let evd = null;
+async function loadEvents() {
+  const w = evWeek(), p = wbPer(), c = await db.doc('config/events').get(), cfg = c.exists ? c.data() : {};
+  const off = Array.isArray(cfg.off) ? cfg.off : [], k = EV_ROT[((w - EV_W0) % 4 + 4) % 4][0];
+  const [g, B, P] = await Promise.all([db.doc('wb/' + p).get(),
+    db.collection('ev_board').where('k', '==', k + '_' + w).orderBy('s', 'desc').limit(30).get().catch(e => ({ err: e })),
+    db.collection('wb_pilots').where('p', '==', p).orderBy('dmg', 'desc').limit(30).get().catch(e => ({ err: e }))]);
+  evd = { cfg, off, w, p, k, g: g.exists ? g.data() : null, board: B.err ? null : B.docs.map(d => ({ id: d.id, ...d.data() })), bErr: B.err, wbp: P.err ? null : P.docs.map(d => ({ id: d.id, ...d.data() })), pErr: P.err };
+}
+function eventsView() {
+  if (!evd) return '<div class="empty">Loading events…</div>';
+  const c = evd.cfg, sw = (id, on, what) => `<div class="row"><span class="pill ${on ? 'green' : ''}">${on ? 'ON' : 'OFF'}</span><button class="${on ? 'b-red' : 'b-green'}" data-evsw="${id}">${on ? '⏸️ Turn ' + what + ' OFF' : '▶️ Turn ' + what + ' ON'}</button></div>`;
+  const now = Date.now(), wk0 = (evd.w * 7 - 3) * 864e5, live = now >= wk0 + 864e5 && now < wk0 + 4 * 864e5, wbLive = now - (evd.p * 6048e5 + 864e5) < 3 * 864e5;
+  const w0 = now < wk0 + 4 * 864e5 ? evd.w : evd.w + 1, plan = [0, 1, 2, 3].map(i => { const w = w0 + i, k = EV_ROT[((w - EV_W0) % 4 + 4) % 4], d = new Date((w * 7 - 2) * 864e5); return `<div class="mut">${d.toLocaleDateString([], { month: 'short', day: 'numeric' })}: ${k[1]}${evd.off.includes(k[0]) ? ' <span class="pill">skipped</span>' : ''}</div>`; }).join('');
+  const hide = (col, x) => `<button data-evhid="${col}/${esc(x.id)}" data-v="${x.hid ? 0 : 1}">${x.hid ? '👁️ Show' : '🙈 Hide'}</button>`;
+  const g = evd.g;
+  return `<div class="card"><b>🎪 Weekly events</b>
+    <div class="mut">ON = players with the events update get one 3-day event every week (Tue-Thu), rotating Plinko → Meteor Rush → Warp Race → Alien Hunt, plus Event Tokens, the Event Shop and the Event Pass. Older game versions ignore this switch.</div>
+    ${sw('on', c.on === true, 'weekly events')}
+    <div class="mut">Next 4 weeks (each event starts Monday 7 PM Eastern):</div>${plan}
+    <div class="row">${EV_ROT.map(([k, n]) => `<button data-evoff="${k}">${evd.off.includes(k) ? '▶️ Bring back ' : '⏭️ Skip '}${n}</button>`).join('')}</div></div>
+  <div class="card"><b>🌌 World Boss (every Fri-Sun, 7 PM Thu → 7 PM Sun Eastern)</b>
+    <div class="mut">Real players share one boss. Its HP is last weekend's total galaxy damage ×1.1. For the very first boss it uses the start HP below.</div>
+    ${sw('wb', c.wb === true, 'World Boss')}
+    <div class="row"><span class="mut">Start HP</span><input id="wbSeed" style="width:12rem" value="${c.wbSeed || WB_SEED_DEF}"><button class="b-blue" id="wbSeedSave">Save start HP</button></div>
+    ${g ? `<div class="mut">This weekend: ${fmtN(g.d)} / ${fmtN(g.hp)} damage (${Math.max(0, 100 - g.d / g.hp * 100).toFixed(1)}% HP left) · ${g.n} pilots ${wbLive ? '· LIVE' : ''}</div>
+      <div class="row"><input id="wbHp" style="width:12rem" placeholder="new HP"><button data-wbhp="1">Change this boss's HP</button></div>` : `<div class="mut">${wbLive ? 'Live now, nobody has attacked yet.' : 'Not live right now.'}</div>`}</div>
+  ${sw('dd', c.dd === true, 'Double Drop Weekends').replace('<div class="row">', '<div class="card"><b>🎉 Double Drop Weekend</b><div class="mut">Fri-Sun bonus beside the World Boss (2× raid drops, packs or stardust, rotating). Shows in the calendar.</div><div class="row">') + '</div>'}
+  <h3>${EV_ROT.find(x => x[0] === evd.k)[1]} leaderboard ${live ? '(live)' : '(this week)'}</h3>
+  ${evd.board ? (evd.board.length ? `<div class="card">${evd.board.map((x, i) => `<div class="line"><div class="t">#${i + 1} <span class="who">${esc(x.n)}</span> ${fmtN(x.s)} ${x.hid ? '<span class="pill gold">hidden</span>' : ''}<span class="mut"> ${esc(x.id)}</span></div>${hide('ev_board', x)}</div>`).join('')}</div>` : '<div class="empty">No scores yet.</div>') : `<div class="help">Needs a one-time Firestore index (ev_board: k ↑, s ↓). ${esc(evd.bErr && evd.bErr.message || '')}</div>`}
+  <h3>🌌 World Boss top pilots</h3>
+  ${evd.wbp ? (evd.wbp.length ? `<div class="card">${evd.wbp.map((x, i) => `<div class="line"><div class="t">#${i + 1} <span class="who">${esc(x.n)}</span> ${fmtN(x.dmg)} dmg ${x.hid ? '<span class="pill gold">hidden</span>' : ''}</div>${hide('wb_pilots', x)}</div>`).join('')}</div>` : '<div class="empty">No damage yet.</div>') : `<div class="help">Needs a one-time Firestore index (wb_pilots: p ↑, dmg ↓). ${esc(evd.pErr && evd.pErr.message || '')}</div>`}`;
+}
+function eventsBind() {
+  if (!evd) { loadEvents().then(() => tab === 'events' && render()).catch(e => toast('Error: ' + (e.code || e.message))); return; }
+  const re = async (btn, fn, ok) => { btn.disabled = true; try { await fn(); if (ok) toast(ok); await loadEvents(); render(); } catch (e) { toast('Error: ' + (e.code || e.message)); btn.disabled = false; } };
+  const what = { on: 'weekly events', wb: 'the World Boss', dd: 'Double Drop Weekends' };
+  document.querySelectorAll('[data-evsw]').forEach(b => b.onclick = () => { const k = b.dataset.evsw, on = evd.cfg[k] === true; if (!confirm(`Turn ${what[k]} ${on ? 'OFF' : 'ON'} for every player?`)) return;
+    const d = { [k]: !on, at: Date.now() }; if (k === 'wb' && !on && !evd.cfg.wbSeed) d.wbSeed = WB_SEED_DEF;
+    re(b, () => db.doc('config/events').set(d, { merge: true }), `${what[k]} ${on ? 'OFF' : 'ON'}`); });
+  document.querySelectorAll('[data-evoff]').forEach(b => b.onclick = () => { const k = b.dataset.evoff, off = evd.off.includes(k) ? evd.off.filter(x => x !== k) : [...evd.off, k];
+    re(b, () => db.doc('config/events').set({ off, at: Date.now() }, { merge: true }), 'Saved'); });
+  $('wbSeedSave').onclick = () => { const v = Math.round(+$('wbSeed').value.replace(/[, ]/g, '')); if (!(v > 0)) return toast('Type a number'); re($('wbSeedSave'), () => db.doc('config/events').set({ wbSeed: v, at: Date.now() }, { merge: true }), 'Start HP saved'); };
+  document.querySelectorAll('[data-wbhp]').forEach(b => b.onclick = () => { const v = Math.round(+$('wbHp').value.replace(/[, ]/g, '')); if (!(v > 0)) return toast('Type a number'); if (!confirm('Change this weekend’s boss HP to ' + fmtN(v) + '?')) return;
+    re(b, () => db.doc('wb/' + evd.p).set({ hp: v }, { merge: true }), 'Boss HP changed'); });
+  document.querySelectorAll('[data-evhid]').forEach(b => b.onclick = () => re(b, () => db.doc(b.dataset.evhid).update({ hid: b.dataset.v === '1' }), b.dataset.v === '1' ? 'Hidden from the board' : 'Shown again'));
+}
 let tab = 'reports', reports = [], msgs = [], bans = [], flags = [], names = {};
 
 $('signBtn').onclick = async () => {
@@ -293,6 +344,8 @@ function render() {
     h = arenaView();
   } else if (tab === 'armada') {
     h = armadaView();
+  } else if (tab === 'events') {
+    h = eventsView();
   } else {
     const L = [...bans.map(b => ({ uid: b.uid, s: status(b.uid), why: b.why })), ...flags.filter(f => !banOf(f.uid)).map(f => ({ uid: f.uid, s: status(f.uid), why: `${f.n} players reported them` }))];
     h = L.length ? L.map(x => `<div class="card"><span class="who">${esc(names[x.uid] || 'Pilot')}</span>${x.s}<div class="mut">${esc(x.why || '')}</div><div class="row"><button class="b-green" data-unban="${esc(x.uid)}">✅ Unmute</button></div></div>`).join('') : '<div class="empty">Nobody is muted or banned.</div>';
@@ -301,6 +354,7 @@ function render() {
   if (tab === 'codes') codesBind();
   if (tab === 'arena') arenaBind();
   if (tab === 'armada') armadaBind();
+  if (tab === 'events') eventsBind();
   $('reload') && ($('reload').onclick = loadAll);
   bindAxDel();
   document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => run(b, () => db.doc('chat_world/' + b.dataset.del).delete(), 'Message deleted'));
