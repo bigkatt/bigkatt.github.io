@@ -57,6 +57,7 @@ code{background:#0e1543;padding:2px 6px;border-radius:6px;word-break:break-all}
       <button data-tab="muted">⛔ Muted &amp; banned <span id="nMut"></span></button>
       <button data-tab="codes">🎁 Redeem codes</button>
       <button data-tab="arena">⚔️ Arena</button>
+      <button data-tab="armada">🛡️ Armadas</button>
     </div>
     <div id="view"></div>
   </div>
@@ -165,6 +166,52 @@ function arenaBind() {
   document.querySelectorAll('[data-apts]').forEach(b => b.onclick = () => { if (!confirm('Reset this pilot’s Arena points to 0?')) return; arRun(b, () => db.doc('arena_pilots/' + b.dataset.apts).update({ pts: 0 }), 'Points reset'); });
 }
 async function arRun(btn, fn, ok) { btn.disabled = true; try { await fn(); if (ok) toast(ok); const f = ar && ar.found; await loadArena(); if (f && ar) ar.found = await Promise.all(f.map(async x => { const d = await db.doc('arena_pilots/' + x.id).get(); return { id: d.id, ...d.data() }; })); render(); } catch (e) { toast('Error: ' + (e.code || e.message)); btn.disabled = false; } }
+// ===== Online Armadas (config/armada switch, armadas/{a}, armadas/{a}/armada_msgs team chat) =====
+let ax = null;
+async function loadArmadas() {
+  const [c, L, chat] = await Promise.all([db.doc('config/armada').get(),
+    db.collection('armadas').orderBy('act', 'desc').limit(60).get().catch(e => ({ err: e })),
+    db.collectionGroup('armada_msgs').orderBy('at', 'desc').limit(120).get().catch(e => ({ err: e }))]);
+  ax = { cfg: c.exists ? c.data() : {}, list: L.err ? [] : L.docs.map(d => ({ id: d.id, ...d.data() })), chat: chat.err ? null : chat.docs.map(d => ({ id: d.id, a: d.ref.parent.parent.id, ...d.data() })), chatErr: chat.err, found: ax && ax.found, open: ax && ax.open };
+  ax.names = Object.fromEntries(ax.list.map(a => [a.id, a.n]));
+}
+const armCard = a => `<div class="card"><span class="who">🛡️ ${esc(a.n)}</span>${a.hid ? '<span class="pill gold">Name hidden</span>' : ''}<span class="pill">${a.cnt || 0}/30</span>
+  <div class="mut">Commander ${esc(a.ln)} · XP ${fmtN(a.xp)} · ${a.open ? 'open' : 'ask to join'} · active ${ago(a.act || 0)}</div><div class="mut">Armada ID: <code>${esc(a.id)}</code></div>
+  <div class="row"><button data-axc="${esc(a.id)}">💬 Their chat</button><button data-axh="${esc(a.id)}" data-v="${a.hid ? 0 : 1}">${a.hid ? '👁️ Show name' : '🙈 Hide bad name'}</button><button class="b-red" data-axd="${esc(a.id)}">🗑️ Close Armada</button></div>
+  ${ax.open === a.id ? `<div id="axChat" class="mut">Loading chat…</div>` : ''}</div>`;
+const axLine = m => `<div class="line"><div class="t"><span class="who">${esc(m.n)}</span>${status(m.uid)} ${ax.names[m.a] ? `<span class="pill">${esc(ax.names[m.a])}</span>` : ''} ${esc(m.t)} <span class="mut">${ago(m.at)}</span></div><button data-axdel="${esc(m.a + '/' + m.id)}" title="Delete">🗑️</button></div>`;
+function armadaView() {
+  if (!ax) return '<div class="empty">Loading Armadas…</div>';
+  const on = ax.cfg.on === true;
+  return `<div class="card"><b>🛡️ Online Armadas</b>
+    <div class="mut">When it's ON, players can create, find and join real Armadas (up to 30 pilots) with Armada team chat. OFF = Armadas show "Coming soon" (game update with online Armadas needed). Nobody's Armada is lost when you turn it off.</div>
+    <div class="row"><span class="pill ${on ? 'green' : ''}">${on ? 'ON' : 'OFF'}</span><button class="${on ? 'b-red' : 'b-green'}" id="axOn">${on ? '⏸️ Turn online Armadas OFF' : '▶️ Turn online Armadas ON'}</button></div></div>
+  <div class="card codef"><b>🔎 Find an Armada</b><div class="mut">Type the start of its name, or its Armada ID.</div><input id="axQ" maxlength="40" placeholder="Armada name or ID"><div class="row"><button class="b-blue" id="axFind">Find</button></div></div>
+  ${ax.found ? (ax.found.length ? ax.found.map(armCard).join('') : '<div class="empty">No Armada found.</div>') : ''}
+  <h3>💬 Latest Armada chat (all crews)</h3>${ax.chat ? (ax.chat.length ? `<div class="card">${ax.chat.map(axLine).join('')}</div>` : '<div class="empty">No Armada chat yet.</div>') : `<div class="help">Armada chat needs a one-time Firestore index (armada_msgs, collection group). ${esc(ax.chatErr && ax.chatErr.message || '')}</div>`}
+  <h3>🛡️ Most active Armadas</h3>${ax.list.length ? ax.list.map(armCard).join('') : '<div class="empty">No Armadas yet.</div>'}`;
+}
+function armadaBind() {
+  if (!ax) { loadArmadas().then(() => tab === 'armada' && render()).catch(e => toast('Error: ' + (e.code || e.message))); return; }
+  const re = async (btn, fn, ok) => { btn.disabled = true; try { await fn(); if (ok) toast(ok); await loadArmadas(); render(); } catch (e) { toast('Error: ' + (e.code || e.message)); btn.disabled = false; } };
+  $('axOn').onclick = () => { const on = ax.cfg.on === true; if (!confirm(on ? 'Turn online Armadas OFF for every player?' : 'Turn online Armadas ON for every player?')) return;
+    re($('axOn'), () => db.doc('config/armada').set({ on: !on, at: Date.now() }, { merge: true }), on ? 'Online Armadas are OFF' : 'Online Armadas are ON'); };
+  $('axFind').onclick = () => { const q = $('axQ').value.trim(); if (!q) return;
+    re($('axFind'), async () => { const byId = await db.doc('armadas/' + q.replace(/\//g, '')).get(), lq = q.toLowerCase();
+      const byName = await db.collection('armadas').where('nl', '>=', lq).where('nl', '<=', lq + '').limit(20).get();
+      const L = [...(byId.exists ? [{ id: byId.id, ...byId.data() }] : []), ...byName.docs.map(d => ({ id: d.id, ...d.data() }))];
+      ax.found = L.filter((x, i) => L.findIndex(y => y.id === x.id) === i); }); };
+  document.querySelectorAll('[data-axh]').forEach(b => b.onclick = () => re(b, () => db.doc('armadas/' + b.dataset.axh).update({ hid: b.dataset.v === '1' }), b.dataset.v === '1' ? 'Name hidden: players see "Armada"' : 'Name shown'));
+  document.querySelectorAll('[data-axd]').forEach(b => b.onclick = () => { const a = [...ax.list, ...(ax.found || [])].find(x => x.id === b.dataset.axd);
+    if (!confirm(`Close the Armada "${a ? a.n : ''}" for good? Its pilots are told it was closed and can join another one.`)) return;
+    re(b, async () => { const batch = db.batch(); batch.delete(db.doc('armadas/' + a.id)); if (a.nl) batch.delete(db.doc('armada_names/' + a.nl));
+      const m = await db.collection('armadas/' + a.id + '/armada_msgs').limit(400).get(); m.docs.forEach(d => batch.delete(d.ref)); await batch.commit(); }, 'Armada closed'); });
+  document.querySelectorAll('[data-axc]').forEach(b => b.onclick = async () => { ax.open = ax.open === b.dataset.axc ? null : b.dataset.axc; render(); if (!ax.open) return;
+    try { const q = await db.collection('armadas/' + ax.open + '/armada_msgs').orderBy('at', 'desc').limit(100).get(); const L = q.docs.map(d => ({ id: d.id, a: ax.open, ...d.data() }));
+      if ($('axChat')) { $('axChat').outerHTML = L.length ? `<div>${L.map(axLine).join('')}</div>` : '<div class="mut">No messages.</div>'; bindAxDel(); } } catch (e) { toast('Error: ' + (e.code || e.message)); } });
+  bindAxDel();
+}
+function bindAxDel() { document.querySelectorAll('[data-axdel]').forEach(b => b.onclick = async () => { b.disabled = true; try { const [a, id] = b.dataset.axdel.split('/'); await db.doc(`armadas/${a}/armada_msgs/${id}`).delete(); toast('Message deleted'); b.closest('.line').remove(); } catch (e) { toast('Error: ' + (e.code || e.message)); b.disabled = false; } }); }
 let tab = 'reports', reports = [], msgs = [], bans = [], flags = [], names = {};
 
 $('signBtn').onclick = async () => {
@@ -233,7 +280,7 @@ function render() {
       const seen = new Set(); const lines = L.filter(r => !seen.has(r.mid) && seen.add(r.mid));
       return `<div class="card"><span class="who">${esc(names[uid] || L[0].n)}</span><span class="pill">${L.length} report${L.length > 1 ? 's' : ''}</span>${status(uid)}
         <div class="mut">${Object.entries(reasons).map(([k, v]) => `${esc(k)} ×${v}`).join(' · ')} · last ${ago(L[0].at)}</div>
-        ${lines.map(r => `<div class="msg">“${esc(r.t)}” <span class="mut">${ago(r.at)}</span>${r.by === 'claude' ? ` <span class="pill${r.sev >= 3 ? ' red' : r.sev == 2 ? ' gold' : ''}" title="Flagged by Claude, not by a player">🤖 ${esc(r.note || 'Claude flagged this')}</span>` : ''}</div>`).join('')}
+        ${lines.map(r => `<div class="msg">${r.a ? '<span class="pill">🛡️ Armada chat</span> ' : ''}“${esc(r.t)}” <span class="mut">${ago(r.at)}</span>${r.a ? ` <button data-axdel="${esc(r.a + '/' + r.mid)}" title="Delete this Armada message">🗑️</button>` : ''}${r.by === 'claude' ? ` <span class="pill${r.sev >= 3 ? ' red' : r.sev == 2 ? ' gold' : ''}" title="Flagged by Claude, not by a player">🤖 ${esc(r.note || 'Claude flagged this')}</span>` : ''}</div>`).join('')}
         ${actions(uid)}<div class="row"><button data-dismiss="${esc(uid)}">👍 Looks fine, clear reports</button><button data-wipe="${esc(uid)}">🧹 Delete all their messages</button></div></div>`; }).join('')
       : '<div class="empty">No reports right now. 🎉</div>';
   } else if (tab === 'chat') {
@@ -243,6 +290,8 @@ function render() {
     h = codesView();
   } else if (tab === 'arena') {
     h = arenaView();
+  } else if (tab === 'armada') {
+    h = armadaView();
   } else {
     const L = [...bans.map(b => ({ uid: b.uid, s: status(b.uid), why: b.why })), ...flags.filter(f => !banOf(f.uid)).map(f => ({ uid: f.uid, s: status(f.uid), why: `${f.n} players reported them` }))];
     h = L.length ? L.map(x => `<div class="card"><span class="who">${esc(names[x.uid] || 'Pilot')}</span>${x.s}<div class="mut">${esc(x.why || '')}</div><div class="row"><button class="b-green" data-unban="${esc(x.uid)}">✅ Unmute</button></div></div>`).join('') : '<div class="empty">Nobody is muted or banned.</div>';
@@ -250,7 +299,9 @@ function render() {
   $('view').innerHTML = h;
   if (tab === 'codes') codesBind();
   if (tab === 'arena') arenaBind();
+  if (tab === 'armada') armadaBind();
   $('reload') && ($('reload').onclick = loadAll);
+  bindAxDel();
   document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => run(b, () => db.doc('chat_world/' + b.dataset.del).delete(), 'Message deleted'));
   document.querySelectorAll('[data-ban]').forEach(b => b.onclick = () => { const h = b.dataset.h, uid = b.dataset.ban, nm = names[uid] || 'this pilot';
     if (h === 'forever' && !confirm(`Ban ${nm} from chat forever?`)) return;
@@ -259,11 +310,12 @@ function render() {
   document.querySelectorAll('[data-dismiss]').forEach(b => b.onclick = () => run(b, async () => { const uid = b.dataset.dismiss; const batch = db.batch(); reports.filter(r => r.uid === uid).forEach(r => batch.delete(db.doc('chat_reports/' + r.id))); await batch.commit();
     if (flagOf(uid)) await db.doc('chat_flags/' + uid).set({ ok: Date.now() }, { merge: true }); }, 'Reports cleared'));
   document.querySelectorAll('[data-wipe]').forEach(b => b.onclick = () => { if (!confirm(`Delete every chat message from ${names[b.dataset.wipe] || 'this pilot'}?`)) return;
-    run(b, async () => { const q = await db.collection('chat_world').where('uid', '==', b.dataset.wipe).get(); const batch = db.batch(); q.docs.forEach(d => batch.delete(d.ref)); await batch.commit(); }, 'Messages deleted'); });
+    run(b, async () => { const q = await db.collection('chat_world').where('uid', '==', b.dataset.wipe).get(); const batch = db.batch(); q.docs.forEach(d => batch.delete(d.ref));
+      try { const g = await db.collectionGroup('armada_msgs').where('uid', '==', b.dataset.wipe).limit(400).get(); g.docs.forEach(d => batch.delete(d.ref)); } catch (e) {} await batch.commit(); }, 'Messages deleted'); });
 }
 async function run(btn, fn, ok) { btn.disabled = true; try { await fn(); toast(ok); await loadAll(); } catch (e) { toast('Error: ' + (e.code || e.message)); btn.disabled = false; } }
 // housekeeping each visit: chat messages older than 30 days are deleted
-async function cleanup() { try { const q = await db.collection('chat_world').where('at', '<', Date.now() - 30 * 864e5).limit(400).get(); if (!q.size) return; const b = db.batch(); q.docs.forEach(d => b.delete(d.ref)); await b.commit(); } catch (e) { console.warn('cleanup', e); } }
+async function cleanup() { try { const g = await db.collectionGroup('armada_msgs').where('at', '<', Date.now() - 30 * 864e5).limit(400).get(); if (g.size) { const b = db.batch(); g.docs.forEach(d => b.delete(d.ref)); await b.commit(); } } catch (e) {} try { const q = await db.collection('chat_world').where('at', '<', Date.now() - 30 * 864e5).limit(400).get(); if (!q.size) return; const b = db.batch(); q.docs.forEach(d => b.delete(d.ref)); await b.commit(); } catch (e) { console.warn('cleanup', e); } }
 </script>
 </body>
 </html>
