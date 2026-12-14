@@ -1,10 +1,10 @@
 {
   "_help": "Wormzy Galaxy update check. 'latest' = newest build in the store (players below it see an 'Update ready' popup with Later). 'min' = oldest build still allowed (players below it must update). 0 = off. iOS build = the iOS build number, Android build = the Google Play version code.",
   "ios": {
-    "latest": 26,
+    "latest": 27,
     "min": 0,
     "url": "https://apps.apple.com/app/id6840011732",
-    "whatsNew": "Armadas are back and online! Team up with real pilots, fight the weekly Armada Boss together, and chat with your crew."
+    "whatsNew": "Your cloud save now loads on a second device, Foundry Lv5 needs less Star Alloy, and Star Raids buttons are easier to read."
   },
   "android": {
     "latest": 0,
