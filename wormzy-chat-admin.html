@@ -59,6 +59,7 @@ code{background:#0e1543;padding:2px 6px;border-radius:6px;word-break:break-all}
       <button data-tab="codes">🎁 Redeem codes</button>
       <button data-tab="arena">⚔️ Arena</button>
       <button data-tab="armada">🛡️ Armadas</button>
+      <button data-tab="cheat">🕵️ Suspicious <span id="nCh"></span></button>
     </div>
     <div id="view"></div>
   </div>
@@ -213,6 +214,44 @@ function armadaBind() {
   bindAxDel();
 }
 function bindAxDel() { document.querySelectorAll('[data-axdel]').forEach(b => b.onclick = async () => { b.disabled = true; try { const [a, id] = b.dataset.axdel.split('/'); await db.doc(`armadas/${a}/armada_msgs/${id}`).delete(); toast('Message deleted'); b.closest('.line').remove(); } catch (e) { toast('Error: ' + (e.code || e.message)); b.disabled = false; } }); }
+// ===== Cheat watch (Dec 14 2026): cheat_flags/{player ID}, written every hour by the GitHub Action "Cheat watch"
+// (bigkatt.github.io/.github/cheat-watch). It only flags; Kevin decides here. Admin-only in the Firestore rules.
+let ch = null;
+const stg = n => { n = Math.max(1, n | 0); return `${Math.floor((n - 1) / 10) + 1}-${(n - 1) % 10 + 1}`; };
+const big = n => { n = Number(n || 0); for (const [v, s] of [[1e12, 'T'], [1e9, 'B'], [1e6, 'M'], [1e3, 'K']]) if (n >= v) return (n / v).toFixed(1) + s; return String(Math.round(n)); };
+async function loadCheat() {
+  const q = await db.collection('cheat_flags').limit(1000).get();
+  const all = q.docs.map(d => ({ id: d.id, ...d.data() }));
+  const run = all.find(x => x.id === '_run') || null, L = all.filter(x => x.id !== '_run');
+  const by = (a, b) => (b.lvl || 0) - (a.lvl || 0) || (b.sb || 0) - (a.sb || 0);
+  ch = { run, open: L.filter(x => !x.ok && !x.hid).sort(by), hid: L.filter(x => x.hid).sort(by), ok: L.filter(x => x.ok && !x.hid).sort(by) };
+  $('nCh').textContent = ch.open.length ? `(${ch.open.length})` : '';
+}
+const cheatCard = f => `<div class="card"><span class="who">${esc(f.n)}</span><span class="pill ${f.lvl >= 2 ? 'red' : 'gold'}">${f.lvl >= 2 ? 'Very likely cheating' : 'Worth a look'}</span>${f.hid ? '<span class="pill">Hidden</span>' : ''}${f.ok ? '<span class="pill green">Looks fine</span>' : ''}
+  <div class="mut">Stage ${stg(f.sb)} · ${f.pw ? `⚡ Power ${big(f.pw)} · ` : ''}${f.days >= 0 ? `started ${f.days < 2 ? Math.round(f.days * 24) + ' hours' : f.days.toFixed(1) + ' days'} ago · ` : ''}${f.hrs ? `played ${f.hrs} h lately · ` : ''}${f.paid ? '💳 paid' + (f.buys ? ': ' + esc(f.buys) : '') : 'never paid'}</div>
+  ${String(f.why || '').split(' | ').map(w => `<div class="msg">• ${esc(w)}</div>`).join('')}
+  <div class="mut">First flagged ${ago(f.first || f.at)} · checked ${ago(f.at)} · Player ID: <code>${esc(f.id)}</code></div>
+  <div class="row">${f.inArena === false ? '<span class="mut">Not in Rankings (no online ship yet)</span>' : `<button class="${f.hid ? '' : 'b-red'}" data-chid="${esc(f.id)}" data-v="${f.hid ? 0 : 1}">${f.hid ? '👁️ Show in rankings again' : '🙈 Hide from rankings'}</button>`}
+  ${f.ok ? `<button data-chok="${esc(f.id)}" data-v="0">↩️ Put back on the list</button>` : `<button class="b-green" data-chok="${esc(f.id)}" data-v="1">👍 Looks fine</button>`}</div></div>`;
+function cheatView() {
+  if (!ch) return '<div class="empty">Loading…</div>';
+  const r = ch.run;
+  return `<div class="card"><b>🕵️ Cheat watch</b>
+    <div class="mut">Every hour it looks for pilots whose progress looks impossible: way too fast for how long they've played, phone clock changes the game caught, huge stage jumps, or Power far above everyone near their stage. It never hides anyone by itself. New flags are emailed to you.</div>
+    <div class="mut" style="margin-top:6px">${r ? `Last check ${ago(r.ran)} · looked at ${fmtN(r.pilots)} ranked pilots and ${fmtN(r.players)} active players` : 'It hasn’t run yet.'}</div>
+    <div class="mut">“Hide from rankings” hides them from Rankings and Arena only; their game keeps working. “Looks fine” stops the alerts unless they climb 10+ more stages or change the clock again.</div></div>
+  <h3>To check (${ch.open.length})</h3>${ch.open.length ? ch.open.map(cheatCard).join('') : '<div class="empty">Nobody suspicious right now. 🎉</div>'}
+  <h3>🙈 Hidden (${ch.hid.length})</h3>${ch.hid.length ? ch.hid.map(cheatCard).join('') : '<div class="empty">None.</div>'}
+  <h3>👍 Marked looks fine (${ch.ok.length})</h3>${ch.ok.length ? ch.ok.map(cheatCard).join('') : '<div class="empty">None.</div>'}`;
+}
+function cheatBind() {
+  if (!ch) { loadCheat().then(() => tab === 'cheat' && render()).catch(e => toast('Error: ' + (e.code || e.message))); return; }
+  const go = async (btn, fn, ok) => { btn.disabled = true; try { await fn(); toast(ok); ar = null; await loadCheat(); render(); } catch (e) { toast('Error: ' + (e.code || e.message)); btn.disabled = false; } };
+  document.querySelectorAll('[data-chid]').forEach(b => b.onclick = () => { const id = b.dataset.chid, v = b.dataset.v === '1';
+    go(b, async () => { await db.doc('arena_pilots/' + id).update({ hid: v }); await db.doc('cheat_flags/' + id).update({ hid: v }); }, v ? 'Hidden from rankings' : 'Shown in rankings'); });
+  document.querySelectorAll('[data-chok]').forEach(b => b.onclick = () => { const id = b.dataset.chok, v = b.dataset.v === '1', f = [...ch.open, ...ch.hid, ...ch.ok].find(x => x.id === id) || {};
+    go(b, () => db.doc('cheat_flags/' + id).update(v ? { ok: true, okSb: f.sb || 0, okClk: f.clk || 0, okAt: Date.now() } : { ok: false }), v ? 'Marked looks fine' : 'Back on the list'); });
+}
 let tab = 'reports', reports = [], msgs = [], bans = [], flags = [], names = {};
 
 $('signBtn').onclick = async () => {
@@ -236,7 +275,7 @@ auth.onAuthStateChanged(async u => {
     alertBox(`<b>This Google account isn’t a chat admin.</b><br>Sign in with <b>wormzygaming@gmail.com</b>, or make this account an admin: in the Firebase console open <b>Firestore Database</b>, click <b>Start collection</b>, name it <code>chat_admins</code>, and for the Document ID paste <code>${esc(u.uid)}</code> (add any field, like <code>name</code> = <code>Kevin</code>). Then reload this page.`);
     return;
   }
-  $('app').style.display = ''; await loadAll(); cleanup();
+  $('app').style.display = ''; const want = new URLSearchParams(location.search).get('tab'); const tb = want && document.querySelector(`[data-tab="${want.replace(/[^a-z]/g, '')}"]`); if (tb) tb.click(); await loadAll(); cleanup(); loadCheat().then(() => tab === 'cheat' && render()).catch(() => {});
 });
 document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; document.querySelectorAll('[data-tab]').forEach(x => x.classList.toggle('sel', x === b)); render(); });
 
@@ -293,6 +332,8 @@ function render() {
     h = arenaView();
   } else if (tab === 'armada') {
     h = armadaView();
+  } else if (tab === 'cheat') {
+    h = cheatView();
   } else {
     const L = [...bans.map(b => ({ uid: b.uid, s: status(b.uid), why: b.why })), ...flags.filter(f => !banOf(f.uid)).map(f => ({ uid: f.uid, s: status(f.uid), why: `${f.n} players reported them` }))];
     h = L.length ? L.map(x => `<div class="card"><span class="who">${esc(names[x.uid] || 'Pilot')}</span>${x.s}<div class="mut">${esc(x.why || '')}</div><div class="row"><button class="b-green" data-unban="${esc(x.uid)}">✅ Unmute</button></div></div>`).join('') : '<div class="empty">Nobody is muted or banned.</div>';
@@ -301,6 +342,7 @@ function render() {
   if (tab === 'codes') codesBind();
   if (tab === 'arena') arenaBind();
   if (tab === 'armada') armadaBind();
+  if (tab === 'cheat') cheatBind();
   $('reload') && ($('reload').onclick = loadAll);
   bindAxDel();
   document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => run(b, () => db.doc('chat_world/' + b.dataset.del).delete(), 'Message deleted'));

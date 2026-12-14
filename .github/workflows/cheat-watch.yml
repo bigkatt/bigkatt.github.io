@@ -1,0 +1,37 @@
+# Wormzy Galaxy cheat watch: every hour it flags pilots whose progress looks impossible (too fast for their time,
+# phone clock changes, huge stage jumps, Power far above everyone near them). It NEVER hides or bans anyone:
+# the flags show on the moderation page (tab "Suspicious") and new ones are emailed to Kevin.
+# Secrets (Settings -> Secrets and variables -> Actions): FIREBASE_GUARD_KEY, GMAIL_APP_PASSWORD (same as the chat guard).
+# This repo is public, so these runs cost no GitHub minutes. Logs show counts only.
+name: Cheat watch
+
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: cheat-watch
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/cheat-watch
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q google-auth requests
+      - run: python3 .github/cheat-watch/test_cheat_watch.py > /dev/null
+      - run: python3 .github/cheat-watch/cheat_watch.py
+        env:
+          FIREBASE_GUARD_KEY: ${{ secrets.FIREBASE_GUARD_KEY }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          ALERT_EMAIL: ${{ vars.ALERT_EMAIL }}
