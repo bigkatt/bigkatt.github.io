@@ -222,9 +222,9 @@ const big = n => { n = Number(n || 0); for (const [v, s] of [[1e12, 'T'], [1e9, 
 async function loadCheat() {
   const q = await db.collection('cheat_flags').limit(1000).get();
   const all = q.docs.map(d => ({ id: d.id, ...d.data() }));
-  const run = all.find(x => x.id === '_run') || null, L = all.filter(x => x.id !== '_run');
+  const run = all.find(x => x.id === '_run') || null, pace = all.find(x => x.id === '_pace') || null, L = all.filter(x => x.id[0] !== '_');
   const by = (a, b) => (b.lvl || 0) - (a.lvl || 0) || (b.sb || 0) - (a.sb || 0);
-  ch = { run, open: L.filter(x => !x.ok && !x.hid).sort(by), hid: L.filter(x => x.hid).sort(by), ok: L.filter(x => x.ok && !x.hid).sort(by) };
+  ch = { run, pace, open: L.filter(x => !x.ok && !x.hid).sort(by), hid: L.filter(x => x.hid).sort(by), ok: L.filter(x => x.ok && !x.hid).sort(by) };
   $('nCh').textContent = ch.open.length ? `(${ch.open.length})` : '';
 }
 const cheatCard = f => `<div class="card"><span class="who">${esc(f.n)}</span><span class="pill ${f.lvl >= 2 ? 'red' : 'gold'}">${f.lvl >= 2 ? 'Very likely cheating' : 'Worth a look'}</span>${f.hid ? '<span class="pill">Hidden</span>' : ''}${f.ok ? '<span class="pill green">Looks fine</span>' : ''}
@@ -233,6 +233,13 @@ const cheatCard = f => `<div class="card"><span class="who">${esc(f.n)}</span><s
   <div class="mut">First flagged ${ago(f.first || f.at)} · checked ${ago(f.at)} · Player ID: <code>${esc(f.id)}</code></div>
   <div class="row">${f.inArena === false ? '<span class="mut">Not in Rankings (no online ship yet)</span>' : `<button class="${f.hid ? '' : 'b-red'}" data-chid="${esc(f.id)}" data-v="${f.hid ? 0 : 1}">${f.hid ? '👁️ Show in rankings again' : '🙈 Hide from rankings'}</button>`}
   ${f.ok ? `<button data-chok="${esc(f.id)}" data-v="0">↩️ Put back on the list</button>` : `<button class="b-green" data-chok="${esc(f.id)}" data-v="1">👍 Looks fine</button>`}</div></div>`;
+function paceView(p) {
+  if (!p) return '';
+  const rows = [['d1', 'Day 1'], ['d2', 'Day 2'], ['d3', 'Day 3'], ['d4_7', 'Days 4-7'], ['d8_14', 'Days 8-14'], ['d15', 'Day 15+']].filter(([k]) => p[k]).map(([k, t]) => { const [n, med, p90, max] = p[k].split('|').map(Number);
+    return `<tr><td>${t}</td><td>${n}</td><td>${stg(med)}</td><td>${stg(p90)}</td><td>${stg(max)}</td></tr>`; }).join('');
+  return rows ? `<div class="card"><b>📈 How fast real players go</b> <span class="mut">(active players, best stage by days since they started)</span>
+    <table style="width:100%;margin-top:6px;border-collapse:collapse;text-align:left"><tr class="mut"><th>Started</th><th>Players</th><th>Typical</th><th>Top 10%</th><th>Fastest</th></tr>${rows}</table></div>` : '';
+}
 function cheatView() {
   if (!ch) return '<div class="empty">Loading…</div>';
   const r = ch.run;
@@ -240,6 +247,7 @@ function cheatView() {
     <div class="mut">Every hour it looks for pilots whose progress looks impossible: way too fast for how long they've played, phone clock changes the game caught, huge stage jumps, or Power far above everyone near their stage. It never hides anyone by itself. New flags are emailed to you.</div>
     <div class="mut" style="margin-top:6px">${r ? `Last check ${ago(r.ran)} · looked at ${fmtN(r.pilots)} ranked pilots and ${fmtN(r.players)} active players` : 'It hasn’t run yet.'}</div>
     <div class="mut">“Hide from rankings” hides them from Rankings and Arena only; their game keeps working. “Looks fine” stops the alerts unless they climb 10+ more stages or change the clock again.</div></div>
+  ${paceView(ch.pace)}
   <h3>To check (${ch.open.length})</h3>${ch.open.length ? ch.open.map(cheatCard).join('') : '<div class="empty">Nobody suspicious right now. 🎉</div>'}
   <h3>🙈 Hidden (${ch.hid.length})</h3>${ch.hid.length ? ch.hid.map(cheatCard).join('') : '<div class="empty">None.</div>'}
   <h3>👍 Marked looks fine (${ch.ok.length})</h3>${ch.ok.length ? ch.ok.map(cheatCard).join('') : '<div class="empty">None.</div>'}`;

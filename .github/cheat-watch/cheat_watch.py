@@ -37,9 +37,11 @@ TOP_PILOTS = 500      # arena pilots read each run, highest stage first
 # Highest believable best stage after this many days since the pilot started (straight lines in between).
 # From the balance bots (Dec 6-14 2026): $139/week spender 5-1 day 1, 6-6 day 4, 7-6 day 7; free 7-7 day 14, 9-9 day 30.
 # These are kept a good bit ABOVE the bots on purpose, so real fast players are not flagged.
-MAX_STAGE = [(0, 30), (0.5, 50), (1, 54), (2, 58), (3, 62), (4, 68), (5, 74), (7, 82), (14, 96), (30, 136), (60, 200)]
-PAID_BONUS = 5        # paying players get a few more stages of room
-BIG_OVER = 10         # this many stages past the line = "very likely"
+# Dec 17 2026: real players turned out MUCH faster than the bots (an honest heavy player reached 6-2 in ~11 h and
+# 9-7 in ~2 days), so the line now sits well above the fastest honest players seen. See cheat_flags/_pace for real pacing.
+MAX_STAGE = [(0, 40), (0.5, 80), (1, 95), (2, 110), (3, 120), (5, 135), (7, 145), (14, 175), (30, 235), (60, 320)]
+PAID_BONUS = 10       # paying players get a few more stages of room
+BIG_OVER = 25         # this many stages past the line = "very likely"
 
 
 def stage_name(n):
@@ -85,8 +87,8 @@ def score(pilots, stats, now):
         buys = sorted({k[4:] for d in docs for k in (d.get("ev") or {}) if k.startswith("buy_")})
         clk = sum(int((d.get("ev") or {}).get(k) or 0) for d in docs for k in ("clock_ahead", "clock_behind", "clock_back"))
         hrs = sum(float(d.get("sec") or 0) for d in docs) / 3600
-        starts = [int(float(p["ft"]))] if p.get("ft") else []
-        starts += [x for x in (ymd_ms(d.get("first")) for d in docs) if x]
+        # NOTE: arena_pilots.ft is the time of the LAST Arena fight, not the first upload, so it can't tell when a pilot started.
+        starts = [x for x in (ymd_ms(d.get("first")) for d in docs) if x]
         start = min(starts) if starts else None
         days = max(0.0, (now - start) / DAY) if start else None
 
@@ -103,7 +105,7 @@ def score(pilots, stats, now):
         for a, b in zip(docs, docs[1:]):
             gain = int(b.get("best") or 0) - int(a.get("best") or 0)
             h = float(b.get("sec") or 0) / 3600
-            if int(a.get("best") or 0) >= 40 and gain >= 10 and gain / max(h, 0.1) > 10:
+            if int(a.get("best") or 0) >= 40 and gain >= 20 and gain / max(h, 0.1) > 15:
                 lvl = max(lvl, 1)
                 why.append(f"Jumped {gain} stages in {fmt_hours(h)} of play")
                 break
@@ -137,6 +139,27 @@ def fmt_big(n):
         if n >= v:
             return f"{n / v:.1f}{s}"
     return str(int(n))
+
+
+def pace(stats, now):
+    """Real pacing, counts only: best stage of active players by days since they started."""
+    buckets = [("d1", 0, 1), ("d2", 1, 2), ("d3", 2, 3), ("d4_7", 3, 7), ("d8_14", 7, 14), ("d15", 14, 9999)]
+    got = {k: [] for k, _, _ in buckets}
+    for docs in stats.values():
+        firsts = [x for x in (ymd_ms(d.get("first")) for d in docs) if x]
+        if not firsts:
+            continue
+        days = (now - min(firsts)) / DAY - 14 / 24   # undo the -14 h leniency for this summary
+        best = max(int(d.get("best") or 0) for d in docs)
+        for k, lo, hi in buckets:
+            if lo <= days < hi:
+                got[k].append(best)
+    out = {}
+    for k, v in got.items():
+        v.sort()
+        if v:
+            out[k] = f"{len(v)}|{v[len(v) // 2]}|{v[min(len(v) - 1, int(len(v) * 0.9))]}|{v[-1]}"
+    return out
 
 
 # ---------------- Firestore REST ----------------
@@ -192,6 +215,7 @@ def load(s, now):
             stats.setdefault(parts[2], []).append(d)
     old = {d.pop("_id"): d for d in query(s, {"from": [{"collectionId": "cheat_flags"}], "limit": 5000})}
     old.pop("_run", None)
+    old.pop("_pace", None)
     return pilots, stats, old
 
 
@@ -248,7 +272,7 @@ def plan(found, old, now):
         if not o:
             w["first"] = now
         ok = bool(o.get("ok"))
-        if ok and (f["sb"] >= int(o.get("okSb") or 0) + BIG_OVER or f["clk"] > int(o.get("okClk") or 0)):
+        if ok and (f["sb"] >= int(o.get("okSb") or 0) + 10 or f["clk"] > int(o.get("okClk") or 0)):
             ok = False      # Kevin said "looks fine" but it got a lot worse: show it again
             w["ok"] = False
         if not ok and not f["hid"] and f["lvl"] > int(o.get("mail") or 0):
@@ -278,6 +302,12 @@ def main():
     return run(s)
 
 
+def delete(s, path):
+    r = s.delete(f"{BASE}/{path}")
+    if r.status_code not in (200, 404):
+        r.raise_for_status()
+
+
 def run(s):
     now = int(time.time() * 1000)
     pilots, stats, old = load(s, now)
@@ -305,6 +335,13 @@ def run(s):
             writes[u]["mail"] = f["lvl"]
     for u, w in writes.items():
         patch(s, f"cheat_flags/{u}", w)
+    # no longer suspicious (e.g. after the Dec 17 recalibration): take them off the list, unless Kevin hid them or marked them
+    stale = [u for u, o in old.items() if u not in found and not o.get("hid") and not o.get("ok")]
+    for u in stale:
+        delete(s, f"cheat_flags/{u}")
+    if stale:
+        print(f"Cleared {len(stale)} old flag(s) that no longer look suspicious.")
+    patch(s, "cheat_flags/_pace", dict(pace(stats, now), at=now))
     patch(s, "cheat_flags/_run", {"ran": now, "pilots": len(pilots), "players": len(stats), "flagged": len(found), "reds": reds})
     return 0
 
