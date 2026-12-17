@@ -1,10 +1,10 @@
 {
   "_help": "Wormzy Galaxy update check. 'latest' = newest build in the store (players below it see an 'Update ready' popup with Later). 'min' = oldest build still allowed (players below it must update). 0 = off. iOS build = the iOS build number, Android build = the Google Play version code.",
   "ios": {
-    "latest": 28,
+    "latest": 29,
     "min": 0,
     "url": "https://apps.apple.com/app/id6840011732",
-    "whatsNew": "Much stronger gear bonus stats, cheaper Foundry upgrades from Lv 16, 6-hour offline cargo, and Total Damage/Health on pilot profiles."
+    "whatsNew": "Ship skins in the Hangar store can now be bought, phones run cooler and use less battery in battles, plus balance changes to long gem skips and research."
   },
   "android": {
     "latest": 0,
