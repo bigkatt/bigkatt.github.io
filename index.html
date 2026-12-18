@@ -4,555 +4,238 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wormzy Gaming</title>
-<meta name="description" content="Wormzy Gaming is a small indie game studio. Our first game, Wormzy Galaxy: Idle Space RPG, launches on iPhone and iPad on December 17, 2026.">
-<meta name="theme-color" content="#07061a">
+<meta name="description" content="Wormzy Gaming: indie games and community game servers. Our ARK: Survival Ascended cluster is coming soon.">
+<meta name="theme-color" content="#08090f">
 <meta property="og:title" content="Wormzy Gaming">
-<meta property="og:description" content="Indie mobile games. Wormzy Galaxy: Idle Space RPG is coming to iPhone and iPad.">
+<meta property="og:description" content="Indie games and community game servers. ARK: Survival Ascended cluster coming soon.">
 <meta property="og:image" content="https://wormzygaming.com/img/share.jpg">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Inter:wght@400;500;600;700&family=Fredoka:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#07061a; --bg2:#0e0c2b; --glass:rgba(22,18,58,.55); --line:rgba(150,140,255,.18);
-    --text:#eceaff; --muted:#a9a5d6; --green:#7cf25a; --purple:#9b6bff; --pink:#ff5fd2; --gold:#ffcf4a;
-  }
+  :root{--bg:#08090f;--bg2:#0f111a;--card:#12141f;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.16);
+    --text:#eef0f6;--muted:#9aa0b4;--accent:#7cf25a;--ember:#ff7a1a;--jade:#3fd6a0;--gold:#ffcf4a}
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
-  img{max-width:100%;height:auto;display:block}
-  [id]{scroll-margin-top:76px}
+  img{max-width:100%;display:block}
   a{color:inherit}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-  h1,h2,h3{font-family:Orbitron,Inter,sans-serif;letter-spacing:.02em;line-height:1.15;margin:0}
+  [id]{scroll-margin-top:80px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-family:Rajdhani,Inter,sans-serif;font-weight:700;letter-spacing:.01em;line-height:1.05;margin:0}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
 
-  /* stars */
-  .stars,.stars::before,.stars::after{position:fixed;inset:0;pointer-events:none;z-index:0;content:"";
-    background-image:radial-gradient(1px 1px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 120px 80px,#cfc8ff,transparent),
-    radial-gradient(1.5px 1.5px at 200px 160px,#fff,transparent),radial-gradient(1px 1px at 300px 40px,#b9f7a6,transparent),
-    radial-gradient(1px 1px at 380px 210px,#fff,transparent),radial-gradient(1.5px 1.5px at 60px 250px,#ffd6f5,transparent);
-    background-size:420px 280px;opacity:.55}
-  .stars::before{background-size:300px 340px;opacity:.4;animation:drift 120s linear infinite}
-  .stars::after{background-size:520px 460px;opacity:.3;animation:drift 200s linear infinite reverse}
-  @keyframes drift{from{background-position:0 0}to{background-position:0 -1400px}}
-  @media (prefers-reduced-motion:reduce){.stars::before,.stars::after{animation:none}}
-  main,header,footer{position:relative;z-index:1}
-
-  /* nav */
-  header{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(7,6,26,.7);border-bottom:1px solid var(--line)}
-  .nav{display:flex;align-items:center;justify-content:space-between;height:62px}
-  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Orbitron,sans-serif;font-weight:800;font-size:17px}
-  .brand img{width:42px;height:42px;border-radius:11px}
-  .brand span b{color:var(--green)}
-  .links{display:flex;gap:22px;font-size:14px;font-weight:600}
+  /* header */
+  header{position:sticky;top:0;z-index:20;background:rgba(8,9,15,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:Rajdhani,sans-serif;font-weight:700;font-size:22px;letter-spacing:.04em;text-transform:uppercase}
+  .brand img{width:40px;height:40px;border-radius:10px}
+  .brand b{color:var(--accent);font-weight:700}
+  .links{display:flex;align-items:center;gap:28px;font-size:14px;font-weight:600}
   .links a{text-decoration:none;color:var(--muted)}
   .links a:hover{color:var(--text)}
+  .links .btn{color:#fff}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:12px 20px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--text);transition:transform .15s,background .15s,border-color .15s}
+  .btn:hover{transform:translateY(-1px);border-color:rgba(255,255,255,.3)}
+  .btn svg{width:18px;height:18px;flex:none}
+  .btn.ember{background:var(--ember);border-color:var(--ember);color:#1a0d02}
+  .btn.discord{background:#5865f2;border-color:#5865f2;color:#fff}
+  .btn.primary{background:var(--text);border-color:var(--text);color:#0b0c12}
+  .btn.sm{padding:9px 14px;font-size:14px;border-radius:9px}
 
   /* hero */
-  .hero{position:relative;padding:72px 0 64px;overflow:hidden}
-  .hero::before{content:"";position:absolute;inset:0;background:url(img/hero-bg.webp) center/cover no-repeat;opacity:.38;mask-image:linear-gradient(#000 55%,transparent);-webkit-mask-image:linear-gradient(#000 55%,transparent)}
-  .hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
-  .eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green);background:rgba(124,242,90,.1);border:1px solid rgba(124,242,90,.35);padding:5px 12px;border-radius:99px;margin-bottom:18px}
-  .hero h1{font-size:clamp(38px,6vw,64px);font-weight:800}
-  .hero h1 .g{background:linear-gradient(90deg,var(--green),#3fe0c5 45%,var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .hero p.lead{font-size:clamp(17px,2vw,19px);color:var(--muted);max-width:520px;margin:18px 0 28px}
-  .btns{display:flex;flex-wrap:wrap;gap:12px}
-  .btn{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border-radius:14px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid var(--line);background:var(--glass);transition:transform .15s,border-color .15s}
-  .btn:hover{transform:translateY(-2px);border-color:rgba(150,140,255,.5)}
-  .btn.primary{background:linear-gradient(135deg,#5ad13a,#2fb59b);border:0;color:#04140a}
-  .btn.ex-hero{background:#7b2fd6;border:0;color:#fff}
-  .btn.nc-hero{background:#f4b13c;border:0;color:#3a2412}
-  .btn.discord{background:#5865f2;border:0;color:#fff}
-  .btn svg{width:20px;height:20px;flex:none}
-  .btn small{display:block;font-size:11px;font-weight:600;opacity:.8;line-height:1.1}
-  .btn .t{line-height:1.15}
-  .poster{justify-self:center;width:min(310px,80%);border-radius:24px;box-shadow:0 0 0 1px var(--line),0 30px 80px rgba(124,242,90,.18),0 10px 40px rgba(155,107,255,.35);transform:rotate(2deg);animation:float 6s ease-in-out infinite}
-  @keyframes float{50%{transform:rotate(2deg) translateY(-10px)}}
-  @media (prefers-reduced-motion:reduce){.poster{animation:none}}
+  .hero{position:relative;min-height:640px;display:flex;align-items:center;overflow:hidden;border-bottom:1px solid var(--line)}
+  .hero .bg{position:absolute;inset:0;background:url(img/ark-art.webp) 70% 30%/cover no-repeat}
+  .hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,9,15,.97) 0%,rgba(8,9,15,.85) 38%,rgba(8,9,15,.25) 75%,rgba(8,9,15,.4) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 30%)}
+  .hero .wrap{position:relative;width:100%;padding-top:80px;padding-bottom:80px}
+  .hero .tagbadge{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#1a0d02;background:var(--ember);padding:6px 12px;border-radius:6px;margin-bottom:20px}
+  .hero h1{font-size:clamp(44px,7vw,84px);text-transform:uppercase;max-width:640px}
+  .hero h1 span{color:var(--ember)}
+  .hero p{font-size:clamp(17px,2vw,20px);color:#c9cddb;max-width:540px;margin:20px 0 30px}
+  .hero .btns{display:flex;flex-wrap:wrap;gap:12px}
+  .maps{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
+  .maps span{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--jade);border:1px solid rgba(63,214,160,.4);background:rgba(8,9,15,.5);border-radius:6px;padding:6px 12px}
 
-  section{padding:64px 0}
-  .sec-head{text-align:center;margin-bottom:36px}
-  .sec-head h2{font-size:clamp(26px,4vw,36px)}
-  .sec-head p{color:var(--muted);margin:10px auto 0;max-width:560px}
+  section{padding:96px 0}
+  .sec-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:40px;flex-wrap:wrap}
+  .sec-head h2{font-size:clamp(34px,4.5vw,52px);text-transform:uppercase;margin-top:8px}
+  .sec-head p{color:var(--muted);max-width:460px;margin:0}
 
-  /* featured */
-  .feature{background:linear-gradient(160deg,rgba(124,242,90,.08),rgba(155,107,255,.10) 60%,rgba(255,95,210,.06));border:1px solid var(--line);border-radius:28px;padding:32px;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
-  .feature .icon{width:132px;height:132px;border-radius:30px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
-  .feature h3{font-size:clamp(22px,3vw,30px)}
-  .feature .sub{color:var(--green);font-weight:700;margin:6px 0 12px}
-  .feature p{color:var(--muted);margin:0 0 18px}
-  .platforms{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
-  .pill{font-size:13px;font-weight:600;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:rgba(0,0,0,.25)}
-  .pill.live{border-color:rgba(124,242,90,.5);color:var(--green)}
-  .pill i{font-style:normal;color:var(--muted);font-weight:500}
-  .pill.count{border-color:rgba(255,207,74,.45);color:var(--gold)}
-  .shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 2px 8px;margin:0 -2px;scrollbar-width:thin}
-  .shots img{flex:none;width:190px;height:auto;border-radius:18px;scroll-snap-align:start;border:1px solid var(--line)}
-  .feats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:24px}
-  .feat{background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:16px}
-  .feat b{display:block;font-size:15px;margin-bottom:4px}
-  .feat span{color:var(--muted);font-size:14px}
+  /* ARK section */
+  .arkgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .feat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .feat .ico{font-size:24px;line-height:1;margin-bottom:12px}
+  .feat h3{font-size:21px;margin-bottom:6px}
+  .feat p{margin:0;color:var(--muted);font-size:14.5px}
+  .feat.more{border-style:dashed;border-color:rgba(255,122,26,.5);background:rgba(255,122,26,.05)}
+  .feat.more h3{color:var(--ember)}
+  .launch{margin-top:24px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:linear-gradient(90deg,rgba(255,122,26,.14),rgba(255,122,26,.03));border:1px solid rgba(255,122,26,.35);border-radius:14px;padding:22px 26px}
+  .launch b{font-family:Rajdhani,sans-serif;font-size:24px;text-transform:uppercase;display:block;line-height:1.1}
+  .launch span{color:var(--muted);font-size:14.5px}
+  .platformrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+  .platformrow i{font-style:normal;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text);border:1px solid var(--line2);border-radius:6px;padding:4px 10px}
 
-  /* coming soon */
-  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-  .card{background:var(--glass);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
-  .card:hover{transform:translateY(-4px);border-color:rgba(150,140,255,.45)}
-  .card .art{position:relative;aspect-ratio:16/10;overflow:hidden;background:#110e30}
-  .card .art img{width:100%;height:100%;object-fit:cover}
-  .card .art .ic{position:absolute;left:16px;bottom:-26px;width:64px;height:64px;border-radius:16px;border:2px solid var(--bg2);box-shadow:0 6px 18px rgba(0,0,0,.5);object-fit:cover}
-  .card .body{padding:20px 18px 22px}
-  .card h3{font-size:18px}
-  .card p{color:var(--muted);font-size:14px;margin:8px 0 14px}
-  .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:rgba(255,207,74,.12);color:var(--gold);border:1px solid rgba(255,207,74,.35)}
-  .art.sm-unused{background:radial-gradient(circle at 50% 40%,#5a22b8,#1a0a3d 70%)}
-  .art.sm img.big{width:auto;height:84%;margin:4% auto 0;border-radius:24px;object-fit:contain}
+  /* games */
+  #games{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .games{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+  .game{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+  .game:hover{transform:translateY(-3px);border-color:var(--line2)}
+  .gart{aspect-ratio:16/9;overflow:hidden;background:#0b0c14;position:relative}
+  .gart img{width:100%;height:100%;object-fit:cover}
+  .gart.icon::before{content:"";position:absolute;inset:-20px;background:var(--bgimg) center/cover;filter:blur(28px) brightness(.55);transform:scale(1.2)}
+  .gart.icon img{position:relative;width:auto;height:72%;margin:7% auto 0;border-radius:22%;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  .gbody{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+  .status{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:4px 9px;border-radius:5px;margin-bottom:12px}
+  .status.live{background:rgba(124,242,90,.12);color:var(--accent);border:1px solid rgba(124,242,90,.35)}
+  .status.beta{background:rgba(255,207,74,.1);color:var(--gold);border:1px solid rgba(255,207,74,.35)}
+  .status.soon{background:rgba(255,255,255,.05);color:var(--muted);border:1px solid var(--line2)}
+  .game h3{font-size:25px}
+  .gtag{color:var(--muted);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin-top:4px}
+  .game p{color:#c3c7d4;font-size:14.5px;margin:12px 0 18px;flex:1}
+  .gfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .glinks{display:flex;gap:14px;font-size:13px}
+  .glinks a{color:var(--muted)}
+  .glinks a:hover{color:var(--text)}
 
+  /* community */
+  .duo{display:grid;grid-template-columns:1.3fr 1fr;gap:20px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:32px}
+  .panel h3{font-size:32px;text-transform:uppercase;margin-bottom:10px}
+  .panel p{color:var(--muted);margin:0 0 22px}
+  .panel.dc{background:linear-gradient(135deg,rgba(88,101,242,.22),rgba(88,101,242,.04));border-color:rgba(88,101,242,.4)}
 
-  /* Nightcap Words (cozy night theme from its brief) */
-  .nc{--nb:#0c0f2e;--gold:#f4b13c;--cream:#fff6e4;--brown:#3a2412;font-family:Nunito,Inter,sans-serif;background:var(--nb);color:var(--cream);border-radius:28px;overflow:hidden;border:1px solid rgba(244,177,60,.28);box-shadow:0 20px 60px rgba(244,177,60,.08)}
-  .nc .banner{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
-  .nc .inner{padding:28px 32px 32px;display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:start}
-  .nc h3,.nc h4{font-family:Fredoka,Nunito,sans-serif;font-weight:700;letter-spacing:0}
-  .nc .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-  .nc{position:relative}
-  .nc .top{display:flex;align-items:center;gap:14px;margin-bottom:12px}
-  .nc .top img{width:60px;height:60px;border-radius:15px}
-  .nc .top h3{font-size:26px;color:var(--gold)}
-  .nc .pillgold{display:inline-block;font-family:Fredoka,sans-serif;font-weight:700;font-size:13px;letter-spacing:.08em;background:var(--gold);color:var(--brown);padding:6px 16px;border-radius:99px}
-  .nc p{margin:0 0 14px;color:rgba(255,246,228,.85)}
-  .nc .small{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,246,228,.6)}
-  .nc ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-  .nc li{background:rgba(255,246,228,.06);border:1px solid rgba(255,246,228,.1);border-radius:14px;padding:10px 14px;font-size:14.5px;color:rgba(255,246,228,.82)}
-  .nc li b{color:var(--cream)}
-  .nc .snow{color:var(--cream);font-weight:700}
-  .nc .ncbtns{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
-  .nc .ncbtn{display:inline-flex;align-items:center;gap:8px;font-family:Fredoka,Nunito,sans-serif;font-weight:700;font-size:15px;padding:12px 20px;border-radius:99px;text-decoration:none}
-  .nc .ncbtn svg{width:18px;height:18px}
-  .nc .ncbtn.gold{background:var(--gold);color:var(--brown)}
-  .nc .ncbtn.ghost{border:1.5px solid rgba(244,177,60,.6);color:var(--gold)}
-  .nc .ncbtn.ghost:hover{background:rgba(244,177,60,.1)}
-  .nc .tfnote{font-size:13px;color:rgba(255,246,228,.55);margin-bottom:18px}
-  .nc .plus{background:rgba(244,177,60,.08);border:1px solid rgba(244,177,60,.3);border-radius:18px;padding:16px 18px;margin-bottom:14px}
-  .nc .plus h4{color:var(--gold);font-size:18px;margin-bottom:6px}
-  .nc .plus p{margin-bottom:8px}
-  .nc ul.pl{gap:4px;margin-bottom:10px}
-  .nc ul.pl li{background:none;border:0;padding:0 0 0 16px;position:relative;font-size:14px}
-  .nc ul.pl li::before{content:"✦";position:absolute;left:0;color:var(--gold);font-size:10px;top:4px}
-  .nc .fine{font-size:12px;color:rgba(255,246,228,.5)}
-  .nc .fine a{color:rgba(255,246,228,.75)}
-  .nc .shots img{width:170px;border-color:rgba(244,177,60,.25)}
-  .nc .shots{padding:0 32px 28px;margin:0}
-  @media (max-width:900px){.nc .inner{grid-template-columns:1fr}}
-  @media (max-width:640px){.nc .inner{padding:22px 20px}.nc .shots{padding:0 20px 22px}.nc .shots img{width:150px}}
-
-  /* Taproot Valley (storybook look from its brief) */
-  .tv{--cream:#fff8e8;--wine:#5a1424;--leaf:#5ec43a;--orange:#ffa53a;font-family:Nunito,Inter,sans-serif;color:var(--wine);background:linear-gradient(180deg,#8fd3ff 0%,#c8ecff 38%,#a8e07a 70%,#6cc04a 100%);border-radius:28px;padding:28px;border:3px solid var(--wine);box-shadow:0 0 0 4px #fff inset}
-  .tv h3,.tv h4,.tv .tvbadge,.tv .tvtag{font-family:Fredoka,Nunito,sans-serif}
-  .tvtop{display:grid;grid-template-columns:260px 1fr;gap:28px;align-items:center;background:var(--cream);border:3px solid var(--wine);box-shadow:0 0 0 4px #fff inset;border-radius:24px;padding:24px}
-  .tvart{width:100%;border-radius:22px;border:3px solid var(--wine)}
-  .tvbadge{display:inline-block;background:var(--orange);color:var(--wine);font-weight:700;font-size:13px;letter-spacing:.08em;padding:6px 16px;border-radius:99px;border:2px solid var(--wine)}
-  .tv h3{font-size:clamp(30px,4.5vw,44px);margin:10px 0 0;color:var(--wine)}
-  .tvtag{font-weight:600;font-size:20px;color:#3e8a22;margin-bottom:10px}
-  .tv p{margin:0 0 12px;color:#4a2a1c}
-  .tvlead{font-weight:700;font-size:17px}
-  .tvplat{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--wine);opacity:.75}
-  .tvshot{margin:20px 0;border-radius:22px;overflow:hidden;border:3px solid var(--wine);background:var(--cream)}
-  .tvshot img{width:100%}
-  .tvshot figcaption{padding:10px 16px;font-weight:700;color:var(--wine);font-size:14px}
-  .tvstory{background:var(--cream);border:3px solid var(--wine);border-radius:20px;padding:18px 22px;margin-bottom:20px}
-  .tvstory h4{font-size:20px;margin:0 0 6px}
-  .tvfeats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-  .tvfeats li{background:var(--cream);border:3px solid var(--wine);border-radius:18px;padding:12px 16px;font-size:14.5px;color:#4a2a1c}
-  .tvfeats b{display:block;font-family:Fredoka,Nunito,sans-serif;font-size:16px;color:var(--wine);margin-bottom:2px}
-  @media (max-width:760px){.tv{padding:16px}.tvtop{grid-template-columns:1fr;text-align:center;padding:18px}.tvart{max-width:220px;margin:0 auto}.tvfeats{grid-template-columns:1fr}}
-
-  /* Elixiria (purple and gold magic look from its art) */
-  .ex{--plum:#2a0f4a;--gold:#ffc83d;--cream:#fff6e0;margin-top:24px;font-family:Nunito,Inter,sans-serif;color:var(--cream);background:radial-gradient(circle at 20% 0%,#7b2fd6 0%,#3d1272 45%,#1f0a3d 100%);border-radius:28px;padding:28px;border:3px solid var(--gold);box-shadow:0 0 40px rgba(155,80,255,.35)}
-  .ex h3,.ex .exbadge,.ex .extag,.ex b{font-family:Fredoka,Nunito,sans-serif}
-  .extop{display:grid;grid-template-columns:260px 1fr;gap:28px;align-items:center}
-  .exart{width:100%;border-radius:24px;border:3px solid var(--gold);box-shadow:0 8px 30px rgba(0,0,0,.45)}
-  .exbadge{display:inline-block;background:var(--gold);color:var(--plum);font-weight:700;font-size:13px;letter-spacing:.08em;padding:6px 16px;border-radius:99px}
-  .ex h3{font-size:clamp(28px,4.2vw,42px);margin:10px 0 0;color:#fff;text-shadow:0 3px 0 #5a1a9a}
-  .extag{font-weight:600;font-size:19px;color:var(--gold);margin-bottom:10px}
-  .ex p{margin:0 0 12px;color:rgba(255,246,224,.86)}
-  .exlead{font-weight:700;font-size:17px;color:#fff !important}
-  .explat{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);opacity:.85}
-  .exfeats{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-  .exfeats li{background:rgba(255,255,255,.08);border:1.5px solid rgba(255,200,61,.45);border-radius:18px;padding:12px 16px;font-size:14.5px;color:rgba(255,246,224,.85)}
-  .exfeats b{display:block;font-size:16px;color:var(--gold);margin-bottom:2px}
-  .exshots{padding:22px 0 0;margin:0}
-  .exshots img{width:170px;border-color:rgba(255,200,61,.5)}
-  @media (max-width:760px){.exbtns{justify-content:center}.ex{padding:18px}.extop{grid-template-columns:1fr;text-align:center}.exart{max-width:220px;margin:0 auto}.exfeats{grid-template-columns:1fr}.exshots img{width:150px}}
-  .tb{--thorn:#d6339a;--gold:#f5b942;--cream:#f4f0dc;margin-top:24px;font-family:Nunito,Inter,sans-serif;color:var(--cream);background:radial-gradient(circle at 80% 0%,#3a1440 0%,#14301f 45%,#06120c 100%);border-radius:28px;padding:28px;border:3px solid var(--gold);box-shadow:0 0 40px rgba(214,51,154,.3)}
-  .tb h3,.tb .tbbadge,.tb .tbtag,.tb b{font-family:Fredoka,Nunito,sans-serif}
-  .tbtop{display:grid;grid-template-columns:260px 1fr;gap:28px;align-items:center}
-  .tbart{width:100%;border-radius:24px;border:3px solid var(--gold);box-shadow:0 8px 30px rgba(0,0,0,.5)}
-  .tbbadge{display:inline-block;background:var(--thorn);color:#fff;font-weight:700;font-size:13px;letter-spacing:.08em;padding:6px 16px;border-radius:99px}
-  .tblogo{display:block;width:min(100%,380px);margin:10px 0 4px}
-  .tb h3{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-  .tbtag{font-weight:600;font-size:19px;color:var(--gold);margin-bottom:10px}
-  .tb p{margin:0 0 12px;color:rgba(244,240,220,.86)}
-  .tblead{font-weight:700;font-size:17px;color:#fff !important}
-  .tbplat{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);opacity:.85}
-  .tbfeats{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-  .tbfeats li{background:rgba(255,255,255,.06);border:1.5px solid rgba(214,51,154,.5);border-radius:18px;padding:12px 16px;font-size:14.5px;color:rgba(244,240,220,.85)}
-  .tbfeats b{display:block;font-size:16px;color:var(--gold);margin-bottom:2px}
-  .tbshots{padding:22px 0 0;margin:0}
-  .tbshots img{width:170px;border-color:rgba(245,185,66,.5)}
-  @media (max-width:760px){.tb{padding:18px}.tbtop{grid-template-columns:1fr;text-align:center}.tbart{max-width:220px;margin:0 auto}.tblogo{margin:10px auto 4px}.tbfeats{grid-template-columns:1fr}.tbshots img{width:150px}}
-  .exbtns{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 4px}
-  .exbtn{display:inline-flex;align-items:center;gap:8px;font-family:Fredoka,Nunito,sans-serif;font-weight:700;font-size:15px;padding:12px 20px;border-radius:99px;text-decoration:none;background:var(--gold);color:var(--plum)}
-  .exbtn:hover{filter:brightness(1.08)}
-  .exbtn svg{width:18px;height:18px}
-  #elixiria-out .ex{margin-top:0}
-  .ph{--bark:#3a2412;--amber:#f2a93b;--cream:#fff4dc;margin-top:24px;font-family:Nunito,Inter,sans-serif;color:var(--cream);background:radial-gradient(circle at 20% 0%,#5f8f2e 0%,#2f5a1c 45%,#1b3210 100%);border-radius:28px;padding:28px;border:3px solid var(--amber);box-shadow:0 0 40px rgba(242,169,59,.3)}
-  .ph h3,.ph .phbadge,.ph .phtag,.ph b{font-family:Fredoka,Nunito,sans-serif}
-  .phtop{display:grid;grid-template-columns:260px 1fr;gap:28px;align-items:center}
-  .phart{width:100%;border-radius:24px;border:3px solid var(--amber);box-shadow:0 8px 30px rgba(0,0,0,.45)}
-  .phbadge{display:inline-block;background:var(--amber);color:var(--bark);font-weight:700;font-size:13px;letter-spacing:.08em;padding:6px 16px;border-radius:99px}
-  .ph h3{font-size:clamp(28px,4.2vw,42px);margin:10px 0 0;color:#fff;text-shadow:0 3px 0 #2a1a0a}
-  .phtag{font-weight:600;font-size:19px;color:var(--amber);margin-bottom:10px}
-  .ph p{margin:0 0 12px;color:rgba(255,244,220,.88)}
-  .phplat{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);opacity:.9}
-  .phlinks{margin-top:12px;font-size:14px}.phlinks a{color:var(--amber);margin-right:14px}
-  @media (max-width:760px){.ph{padding:18px}.phtop{grid-template-columns:1fr;text-align:center}.phart{max-width:220px;margin:0 auto}}
-
-  /* community + contact */
-  .duo{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-  .panel{border:1px solid var(--line);border-radius:24px;padding:28px;background:var(--glass)}
-  .panel h3{font-size:20px;margin-bottom:8px}
-  .panel p{color:var(--muted);margin:0 0 18px}
-  .panel.dc{background:linear-gradient(150deg,rgba(88,101,242,.28),rgba(22,18,58,.55))}
-  .mail{font-weight:700;color:var(--green);word-break:break-all}
-
-  footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:14px}
-  footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
-  footer .flogo{display:flex;align-items:center;gap:14px}
-  footer .flogo img{width:84px;height:auto}
-  footer nav{display:flex;flex-wrap:wrap;gap:8px 18px}
-  footer a{color:var(--muted)}
+  footer{border-top:1px solid var(--line);padding:40px 0 48px;color:var(--muted);font-size:13.5px}
+  footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+  .flogo{display:flex;align-items:center;gap:14px}
+  .flogo img{width:44px;height:44px;border-radius:10px}
+  footer nav{display:grid;grid-template-columns:repeat(2,auto);gap:6px 28px}
+  footer a{color:var(--muted);text-decoration:none}
   footer a:hover{color:var(--text)}
+  .disclaimer{width:100%;font-size:12px;opacity:.7}
 
-  @media (max-width:900px){
-    .hero .wrap{grid-template-columns:1fr;text-align:center}
-    .hero p.lead{margin-left:auto;margin-right:auto}
-    .btns{justify-content:center}
-    .poster{width:min(210px,56%);order:-1}
-    .hero{padding:40px 0 48px}
-    .feats{grid-template-columns:1fr 1fr}
-    .grid{grid-template-columns:1fr 1fr}
-  }
+  @media (max-width:900px){.arkgrid{grid-template-columns:repeat(2,1fr)}.duo{grid-template-columns:1fr}}
   @media (max-width:640px){
-    .links a.hide-s{display:none}
-    .links{gap:16px}
-    .feature{grid-template-columns:1fr;padding:22px;text-align:center}
-    .feature .icon{width:104px;height:104px;margin:0 auto;border-radius:24px}
-    .platforms,.feature .btns{justify-content:center}
-    .shots img{width:160px}
-    .grid,.duo{grid-template-columns:1fr}
-    section{padding:48px 0}
+    .links a.hide-s{display:none}.links{gap:16px;white-space:nowrap}.brand{font-size:18px;white-space:nowrap}.brand img{width:34px;height:34px}
+    .hero{min-height:0}.hero .bg::after{background:linear-gradient(0deg,rgba(8,9,15,1) 10%,rgba(8,9,15,.75) 55%,rgba(8,9,15,.45))}
+    .arkgrid{grid-template-columns:1fr} section{padding:64px 0} .games{grid-template-columns:1fr}
+    footer nav{grid-template-columns:1fr}
   }
 </style>
 </head>
 <body>
-<div class="stars" aria-hidden="true"></div>
 
 <header>
   <div class="wrap nav">
     <a class="brand" href="#top"><img src="img/studio-icon.webp" alt="" width="192" height="192"><span>Wormzy <b>Gaming</b></span></a>
     <nav class="links">
+      <a href="#ark-cluster">ARK</a>
       <a href="#games">Games</a>
       <a href="#community" class="hide-s">Community</a>
-      <a href="#contact">Contact</a>
+      <a class="btn discord sm hide-s" href="https://discord.gg/DkufypnQDc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.1 0l.5.4c-.6.4-1.3.7-2 1L17.9 21a19.7 19.7 0 0 0 6-3c.5-5.1-.8-9.6-3.6-13.6ZM8 15.3c-1.2 0-2.1-1.1-2.1-2.4S6.8 10.5 8 10.5s2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm8 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></svg>Discord</a>
     </nav>
   </div>
 </header>
 
 <main id="top">
-  <!-- HERO -->
+  <!-- HERO: ARK cluster (no launch date yet) -->
   <div class="hero">
+    <div class="bg" role="img" aria-label="A roaring T-rex on a jungle cliff at sunset with a dragon flying overhead"></div>
     <div class="wrap">
-      <div>
-        <span class="eyebrow">🚀 Wormzy Galaxy launches Dec 17</span>
-        <h1>Wormzy <span class="g">Gaming</span></h1>
-        <p class="lead">We make colorful idle adventures you can play anywhere. Our first game, <strong>Wormzy Galaxy</strong>, blasts onto iPhone and iPad on <strong>Thursday, December 17</strong>, our cozy bedtime word game, <strong>Nightcap Words</strong>, is out now, and our potion puzzle adventure, <strong>Elixiria: Potion Kingdom</strong>, just landed on the App Store.</p>
-        <div class="btns">
-          <a class="btn primary" href="#wormzy-galaxy">Meet Wormzy Galaxy</a>
-          <a class="btn nc-hero" href="#nightcap-words">🌙 Nightcap Words: out now</a>
-          <a class="btn ex-hero" href="#elixiria">🧪 Elixiria: out now</a>
-          <a class="btn discord" href="https://discord.gg/DkufypnQDc" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.1 0l.5.4c-.6.4-1.3.7-2 1L17.9 21a19.7 19.7 0 0 0 6-3c.5-5.1-.8-9.6-3.6-13.6ZM8 15.3c-1.2 0-2.1-1.1-2.1-2.4S6.8 10.5 8 10.5s2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm8 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></svg>
-            Join our Discord
-          </a>
-        </div>
+      <span class="tagbadge">Coming soon</span>
+      <h1>The Wormzy <span>ARK</span> Cluster</h1>
+      <p>Three ARK: Survival Ascended maps, one connected cluster. Tough wild dinos, boosted survivors and fast breeding, on PC, Xbox and PlayStation.</p>
+      <div class="btns">
+        <a class="btn ember" href="#ark-cluster">See what's coming</a>
+        <a class="btn discord" href="https://discord.gg/DkufypnQDc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.1 0l.5.4c-.6.4-1.3.7-2 1L17.9 21a19.7 19.7 0 0 0 6-3c.5-5.1-.8-9.6-3.6-13.6ZM8 15.3c-1.2 0-2.1-1.1-2.1-2.4S6.8 10.5 8 10.5s2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm8 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></svg>Get launch news on Discord</a>
       </div>
-      <img class="poster" src="img/wg-poster.webp" alt="Wormzy Galaxy: Idle Space RPG title art" width="640" height="960">
+      <div class="maps"><span>Ragnarok</span><span>Astraeos</span><span>Dragontopia</span></div>
     </div>
   </div>
 
-  <!-- FEATURED GAME -->
+  <!-- ARK CLUSTER DETAILS -->
+  <section id="ark-cluster">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><div class="eyebrow" style="color:var(--ember)">ARK: Survival Ascended</div><h2>Built for survivors</h2></div>
+        <p>Our own three-map cluster where everything you earn comes with you. Harder wilds, stronger players, less grinding.</p>
+      </div>
+      <div class="arkgrid">
+        <div class="feat"><div class="ico">🌍</div><h3>Full cluster transfers</h3><p>Move your character, dinos, dragons and items freely between Ragnarok, Astraeos and Dragontopia.</p></div>
+        <div class="feat"><div class="ico">🦕</div><h3>Tough wild dinos</h3><p>Higher-level, harder-hitting wilds. Taming a good one means something. Bring friends.</p></div>
+        <div class="feat"><div class="ico">💪</div><h3>Boosted survivors</h3><p>Stronger player stats so you can take the fight to them.</p></div>
+        <div class="feat"><div class="ico">🥚</div><h3>Fast breeding</h3><p>Quick mating, hatching and maturing so you can build bloodlines without waiting weeks.</p></div>
+        <div class="feat"><div class="ico">🎒</div><h3>Unlimited carry weight</h3><p>Never be over-encumbered again. Bigger stack sizes too.</p></div>
+        <div class="feat more"><div class="ico">🔜</div><h3>More to come</h3><p>Mods, new creatures and the Wormzy Gaming store are on the way. Watch Discord for details.</p></div>
+      </div>
+      <div class="launch">
+        <div><b>Launch date coming soon</b><span>Server names, the launch date and how to connect will be posted on Discord first.</span>
+          <div class="platformrow"><i>PC</i><i>Xbox</i><i>PlayStation</i><i>Crossplay</i></div></div>
+        <a class="btn discord" href="https://discord.gg/DkufypnQDc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.1 0l.5.4c-.6.4-1.3.7-2 1L17.9 21a19.7 19.7 0 0 0 6-3c.5-5.1-.8-9.6-3.6-13.6ZM8 15.3c-1.2 0-2.1-1.1-2.1-2.4S6.8 10.5 8 10.5s2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm8 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></svg>Join the Discord</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GAMES -->
   <section id="games">
     <div class="wrap">
       <div class="sec-head">
-        <h2>Our games</h2>
-        <p>Nightcap Words and Elixiria are out now, Wormzy Galaxy lands December 17, Foxwit is in beta, and Primal Hatch, Taproot Valley and Thornbound are on the way.</p>
+        <div><div class="eyebrow">Wormzy Gaming originals</div><h2>Our games</h2></div>
+        <p>Games we make ourselves, for iPhone, iPad and more.</p>
       </div>
-
-      <div class="feature" id="wormzy-galaxy">
-        <img class="icon" src="img/wg-icon.webp" alt="Wormzy Galaxy app icon" width="400" height="400">
-        <div>
-          <h3>Wormzy Galaxy: Idle Space RPG</h3>
-          <div class="sub">Craft Gear &amp; Blast Aliens</div>
-          <p>Your ship fights on its own, even while you're away. Craft gear in the Foundry, build your Star Station, summon skills and drones, and blast your way across the galaxy, one boss at a time.</p>
-          <div class="platforms">
-            <span class="pill live">iPhone &amp; iPad <i>· December 17, 2026</i></span>
-            <span class="pill count" id="wg-count" hidden></span>
-            <span class="pill">Android <i>· early 2027</i></span>
+      <div class="games">
+        <article class="game" id="wormzy-galaxy">
+          <div class="gart"><img src="img/wg-poster.webp" alt="Wormzy Galaxy artwork" loading="lazy"></div>
+          <div class="gbody">
+            <span class="status live">Out now</span>
+            <h3>Wormzy Galaxy</h3>
+            <div class="gtag">Idle Space RPG</div>
+            <p>Your ship fights on its own, even while you're away. Craft gear, build your Star Station and blast through giant bosses.</p>
+            <div class="gfoot"><a class="btn sm primary" href="https://apps.apple.com/app/id6840011732" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9a4.8 4.8 0 0 0-3.8-2c-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9a5 5 0 0 0-4.2 2.6c-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5a11 11 0 0 0 1.4-2.9 4.5 4.5 0 0 1-2.6-4.1ZM13.9 5a4.4 4.4 0 0 0 1-3.2 4.6 4.6 0 0 0-3 1.5 4.3 4.3 0 0 0-1 3.1A3.8 3.8 0 0 0 13.9 5Z"/></svg>App Store</a><span class="glinks"><a href="wormzy-galaxy-privacy.html">Privacy</a><a href="wormzy-galaxy-rules.html">Player rules</a></span></div>
           </div>
-          <div class="btns">
-            <!-- App Store button: set APP_STORE_URL in the script at the bottom of this page -->
-            <a class="btn" id="wg-appstore" href="#" onclick="return false" aria-disabled="true">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9a4.8 4.8 0 0 0-3.8-2c-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9a5 5 0 0 0-4.2 2.6c-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5a11 11 0 0 0 1.4-2.9 4.5 4.5 0 0 1-2.6-4.1ZM13.9 5a4.4 4.4 0 0 0 1-3.2 4.6 4.6 0 0 0-3 1.5 4.3 4.3 0 0 0-1 3.1A3.8 3.8 0 0 0 13.9 5Z"/></svg>
-              <span class="t" id="wg-appstore-t"><small>Coming Dec 17 to the</small>App Store</span>
-            </a>
-            <a class="btn" href="#" onclick="return false" aria-disabled="true">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 1.8c-.3.3-.5.8-.5 1.4v17.6c0 .6.2 1.1.5 1.4l9.9-10.2L3.6 1.8Zm11.3 11.6 2.9 2.9-11.1 6.4c-.5.3-1 .4-1.4.3l9.6-9.6Zm0-2.8L5.3 1c.4-.1.9 0 1.4.3l11.1 6.4-2.9 2.9Zm4.3-2 3 1.7c.9.5.9 2.8 0 3.3l-3 1.7-3.1-3.3 3.1-3.4Z"/></svg>
-              <span class="t"><small>Coming 2027 on</small>Google Play</span>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="shots" aria-label="Wormzy Galaxy screenshots">
-        <img src="img/wg-shot-battle.webp" alt="Battle screen" loading="lazy" width="420" height="912">
-        <img src="img/wg-shot-boss.webp" alt="Boss fight" loading="lazy" width="420" height="912">
-        <img src="img/wg-shot-station.webp" alt="Star Station" loading="lazy" width="420" height="912">
-        <img src="img/wg-shot-summon.webp" alt="Summon skills and drones" loading="lazy" width="420" height="912">
-        <img src="img/wg-shot-hangar.webp" alt="Hangar" loading="lazy" width="420" height="912">
-      </div>
-
-      <div class="feats">
-        <div class="feat"><b>🚀 Idle battles</b><span>Your ship keeps fighting and earning while you're away.</span></div>
-        <div class="feat"><b>⚒️ The Foundry</b><span>Craft gear across 12 tiers, from Scrap to Cosmic.</span></div>
-        <div class="feat"><b>🌙 Star Station</b><span>Build a moon base that powers your whole fleet.</span></div>
-        <div class="feat"><b>👾 Giant bosses</b><span>Every stage ends in a boss. Beat it to go deeper.</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOXWIT (in beta on TestFlight, Dec 2026) -->
-  <section id="foxwit" style="padding-top:8px">
-    <div class="wrap">
-      <div class="feature">
-        <img class="icon" src="img/fw-icon.webp" alt="Foxwit app icon" width="400" height="400" loading="lazy">
-        <div>
-          <h3>Foxwit: Daily Trivia</h3>
-          <div class="sub">Daily Quiz &amp; Weekly Leagues</div>
-          <p>Every day, everyone gets the same ten trivia questions, from easy to hard. Answer fast, keep your streak, and climb the weekly league from Bronze to Diamond with Fen the fox. Collect hundreds of fun-fact cards, unlock avatars and frames, and explore Fen's cozy treehouse den.</p>
-          <div class="platforms">
-            <span class="pill live">iPhone &amp; iPad <i>· in beta now</i></span>
-            <span class="pill">Android <i>· coming soon</i></span>
-          </div>
-          <div class="fine" style="margin-top:10px"><a href="foxwit-privacy.html">Privacy policy</a></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- NIGHTCAP WORDS (second release, out now on the App Store since Dec 5 2026) -->
-  <section id="nightcap-words" style="padding-top:8px">
-    <div class="wrap">
-      <article class="nc">
-        <img class="banner" src="img/nc-hero-1600.webp" srcset="img/nc-hero-1600.webp 1600w, img/nc-hero-2800.webp 2800w" sizes="(max-width:1120px) 100vw, 1080px" alt="Nightcap Words, out now on the App Store. Four cozy word puzzles to end your day." width="1600" height="900" loading="lazy">
-        <div class="inner">
-          <div>
-            <h3 class="vh">Nightcap Words</h3>
-            <p><span class="pillgold">OUT NOW ON THE APP STORE</span></p>
-            <p>Nightcap Words is your nightly wind-down. Every evening a new set of four word puzzles is waiting: climb a word <b>Ladder</b> one letter at a time, fill a themed <b>Mini Grid</b> crossword, crack the hidden <b>Keyword</b> from a clue, and sort sixteen words into four secret <b>Rings</b>.</p>
-            <p>Pick Easy, Normal or Expert, score up to 100 on each puzzle, earn coins and achievements, and see how you stack up on the nightly leaderboards. It's cozy, quick, and made for the end of the day.</p>
-            <p class="snow">❄️ Snowy Nights holiday puzzles are on now through January 6.</p>
-            <div class="ncbtns">
-              <a class="ncbtn gold" id="nc-appstore" href="https://apps.apple.com/app/id6842769274" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9a4.8 4.8 0 0 0-3.8-2c-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9a5 5 0 0 0-4.2 2.6c-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5a11 11 0 0 0 1.4-2.9 4.5 4.5 0 0 1-2.6-4.1ZM13.9 5a4.4 4.4 0 0 0 1-3.2 4.6 4.6 0 0 0-3 1.5 4.3 4.3 0 0 0-1 3.1A3.8 3.8 0 0 0 13.9 5Z"/></svg><span id="nc-appstore-t">Download on the App Store</span></a>
-            </div>
-            <div class="tfnote">Free on iPhone and iPad.</div>
-            <div class="plus">
-              <h4>🌙 Nightcap Plus</h4>
-              <p>Try Plus <b>free for 3 days</b>, then <b>$2.99/month</b> or <b>$19.99/year</b> (save 44%).</p>
-              <ul class="pl">
-                <li>Plus games: Firefly Letters, Moon Sudoku and Endless practice</li>
-                <li>No ads and the full puzzle archive</li>
-                <li>Unlimited hints, reveals and peeks</li>
-                <li>A free streak freeze every month and every tile style</li>
-              </ul>
-              <div class="fine">Auto-renewing subscription. Cancel anytime in your Apple ID settings at least 24 hours before renewal. Prices in US dollars; may vary by country.</div>
-            </div>
-            <div class="fine">Free to play on iPhone and iPad. <a href="nightcap-words-privacy.html">Privacy policy</a></div>
-          </div>
-          <ul>
-            <li><b>🌙 Four new puzzles every night:</b> Ladder, Mini Grid, Keyword and Rings</li>
-            <li><b>🏆 Scores and competition:</b> up to 100 per puzzle, nightly leaderboards for Easy, Normal and Expert, a weekly tournament with Bronze, Silver, Gold and Moon trophies, and a Friends board</li>
-            <li><b>🧩 Bonus puzzles:</b> a Weekend Word Hunt every Saturday and a bigger Sunday Crossword</li>
-            <li><b>🔥 Streaks and rewards:</b> streak freezes, streak rewards, growing rank emblems and titles like Night Owl and Ladder Legend</li>
-            <li><b>🏅 Achievements:</b> Bronze to Gold goals that pay coins and unlock special looks</li>
-            <li><b>🪙 Coin shop:</b> profile frames, animated name effects, tile styles and puzzle packs</li>
-            <li><b>💌 Mailbox:</b> letters from the Nightcap team with news and holiday gifts</li>
-            <li><b>🤝 Invite friends:</b> when a friend joins with your code and plays 3 nights, you both get 150 coins</li>
-            <li><b>❄️ Holiday seasons:</b> Snowy Nights now, then Spooky Week, Sweetheart Week and more</li>
-            <li><b>📅 Puzzle archive:</b> play past nights from a calendar</li>
-            <li><b>🕯️ Made for bedtime:</b> the screen dims after 9 PM, a bedtime reminder, soft music, larger text and high contrast</li>
-            <li><b>☁️ Optional cloud save:</b> Sign in with Apple to keep progress across devices (no account needed)</li>
-          </ul>
-        </div>
-        <div class="shots" aria-label="Nightcap Words screenshots">
-          <img src="img/nc-01-home.webp" alt="Home screen in the Snowy Nights look" loading="lazy" width="420" height="910">
-          <img src="img/nc-02-keyword.webp" alt="Keyword puzzle" loading="lazy" width="420" height="910">
-          <img src="img/nc-03-ladder.webp" alt="Ladder puzzle" loading="lazy" width="420" height="910">
-          <img src="img/nc-04-mini-grid.webp" alt="Mini Grid crossword" loading="lazy" width="420" height="910">
-          <img src="img/nc-05-rings.webp" alt="Rings puzzle" loading="lazy" width="420" height="910">
-          <img src="img/nc-10-achievements.webp" alt="Achievements" loading="lazy" width="420" height="910">
-          <img src="img/nc-06-shop-frames.webp" alt="Coin shop profile frames" loading="lazy" width="420" height="910">
-          <img src="img/nc-08-mailbox.webp" alt="Mailbox" loading="lazy" width="420" height="910">
-          <img src="img/nc-11-firefly-letters.webp" alt="Plus game Firefly Letters" loading="lazy" width="420" height="910">
-          <img src="img/nc-12-moon-sudoku.webp" alt="Plus game Moon Sudoku" loading="lazy" width="420" height="910">
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- ELIXIRIA: OUT NOW (App Store id6843768801, released Dec 11 2026) -->
-  <section id="elixiria-out" style="padding-top:8px">
-    <div class="wrap">
-      <article class="ex" id="elixiria">
-        <div class="extop">
-          <img class="exart" src="img/ex-art.webp" alt="Elixiria art: a rainbow potion bottle with a castle inside" width="520" height="520" loading="lazy">
-          <div>
-            <span class="exbadge">OUT NOW</span>
+        </article>
+        <article class="game" id="elixiria">
+          <div class="gart icon" style="--bgimg:url(img/ex-art.webp)"><img src="img/ex-art.webp" alt="Elixiria: Potion Kingdom app icon" loading="lazy" width="400" height="400"></div>
+          <div class="gbody">
+            <span class="status live">Out now</span>
             <h3>Elixiria: Potion Kingdom</h3>
-            <div class="extag">Brew, sort and restore a magical kingdom</div>
-            <p class="exlead">A sparkling potion puzzle adventure: solve brewing puzzles to earn stars, then use them to bring a faded magical kingdom back to life.</p>
-            <p>Sort bubbling potions into matching bottles, mix colors in the Color Lab, race the clock in Brew Rush and more. Every level you beat earns stars to rebuild eight enchanted areas, from cozy Bubbleton Square and Moonberry Hollow to the far-off Starfall Palace.</p>
-            <div class="explat">Out now on the App Store for iPhone and iPad</div>
-            <div class="exbtns"><a class="exbtn" id="ex-appstore" href="https://apps.apple.com/app/id6843768801" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9a4.8 4.8 0 0 0-3.8-2c-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9a5 5 0 0 0-4.2 2.6c-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5a11 11 0 0 0 1.4-2.9 4.5 4.5 0 0 1-2.6-4.1ZM13.9 5a4.4 4.4 0 0 0 1-3.2 4.6 4.6 0 0 0-3 1.5 4.3 4.3 0 0 0-1 3.1A3.8 3.8 0 0 0 13.9 5Z"/></svg><span>Download on the App Store</span></a></div>
+            <div class="gtag">Potion puzzle adventure</div>
+            <p>Sort bubbling potions, mix colors and race the clock, then spend your stars restoring a faded magical kingdom.</p>
+            <div class="gfoot"><a class="btn sm primary" href="https://apps.apple.com/app/id6843768801" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9a4.8 4.8 0 0 0-3.8-2c-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9a5 5 0 0 0-4.2 2.6c-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5a11 11 0 0 0 1.4-2.9 4.5 4.5 0 0 1-2.6-4.1ZM13.9 5a4.4 4.4 0 0 0 1-3.2 4.6 4.6 0 0 0-3 1.5 4.3 4.3 0 0 0-1 3.1A3.8 3.8 0 0 0 13.9 5Z"/></svg>App Store</a><span class="glinks"><a href="elixiria-privacy.html">Privacy</a></span></div>
           </div>
-        </div>
-        <ul class="exfeats">
-          <li><b>🧪 Potion puzzles</b>Potion Sort, Color Lab, Ingredient Match, Brew Rush, Recipe Memory and Fill to the Line, mixed along one level path.</li>
-          <li><b>🏰 Restore the kingdom</b>Light lamp posts, plant gardens and fix the potion fountain across eight magical areas.</li>
-          <li><b>🧙 Join a coven</b>Team up with other players, climb the ranks and pick your own wizard portrait.</li>
-          <li><b>🎁 Events and gifts</b>Star races, streaks, daily gifts and special events to keep the magic going.</li>
-        </ul>
-        <div class="shots exshots" aria-label="Elixiria screenshots">
-          <img src="img/ex-home.webp" alt="Bubbleton Square" loading="lazy" width="390" height="844">
-          <img src="img/ex-play.webp" alt="Potion Sort level" loading="lazy" width="390" height="844">
-          <img src="img/ex-tasks.webp" alt="Area tasks" loading="lazy" width="390" height="844">
-          <img src="img/ex-built.webp" alt="Area restored" loading="lazy" width="390" height="844">
-          <img src="img/ex-areas.webp" alt="The kingdom map" loading="lazy" width="390" height="844">
-          <img src="img/ex-a6.webp" alt="Whisperwood Marsh" loading="lazy" width="390" height="844">
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- COMING SOON: TAPROOT VALLEY (in development, no release date; no prices or store links yet) -->
-  <section id="coming-soon" style="padding-top:8px">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>Coming soon</h2>
-        <p>A peek at what we're building next.</p>
+        </article>
+        <article class="game" id="nightcap-words">
+          <div class="gart"><img src="img/nc-hero-1600.webp" alt="Nightcap Words artwork" loading="lazy"></div>
+          <div class="gbody">
+            <span class="status live">Out now</span>
+            <h3>Nightcap Words</h3>
+            <div class="gtag">Cozy bedtime word puzzles</div>
+            <p>Four new word puzzles every night: Ladder, Mini Grid, Keyword and Rings. Quick, cozy and made for the end of the day.</p>
+            <div class="gfoot"><a class="btn sm primary" href="https://apps.apple.com/app/id6842769274" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9a4.8 4.8 0 0 0-3.8-2c-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9a5 5 0 0 0-4.2 2.6c-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5a11 11 0 0 0 1.4-2.9 4.5 4.5 0 0 1-2.6-4.1ZM13.9 5a4.4 4.4 0 0 0 1-3.2 4.6 4.6 0 0 0-3 1.5 4.3 4.3 0 0 0-1 3.1A3.8 3.8 0 0 0 13.9 5Z"/></svg>App Store</a><span class="glinks"><a href="nightcap-words-privacy.html">Privacy</a></span></div>
+          </div>
+        </article>
       </div>
-      <article class="ph" id="primal-hatch">
-        <div class="phtop">
-          <img class="phart" src="img/ph-icon.webp" alt="Primal Hatch app icon" width="520" height="520" loading="lazy">
-          <div>
-            <span class="phbadge">COMING SOON</span>
-            <h3>Primal Hatch</h3>
-            <div class="phtag">Idle Caveman RPG: hatch eggs, hunt dinosaurs</div>
-            <p>Lead your caveman through jungles, tar pits and frozen tundra. Hatch eggs for new gear, raise baby dinosaur pets, battle in the Stone Arena and team up with your tribe.</p>
-            <div class="phplat">Coming to iPhone and iPad</div>
-            <div class="phlinks"><a href="primal-hatch-support.html">Support</a><a href="primal-hatch-privacy.html">Privacy policy</a><a href="primal-hatch-delete-data.html">Delete your data</a></div>
-          </div>
-        </div>
-      </article>
-      <article class="tv" id="taproot-valley">
-        <div class="tvtop">
-          <img class="tvart" src="img/tv-art.webp" alt="Taproot Valley art: a sunny vineyard farm with a red barn and a bunch of purple grapes" width="520" height="520" loading="lazy">
-          <div>
-            <span class="tvbadge">COMING SOON</span>
-            <h3>Taproot Valley</h3>
-            <div class="tvtag">Back to Your Roots</div>
-            <p class="tvlead">Inherit Grandpa's forgotten vineyard and grow it into the pride of the valley in this cozy farming and winemaking game.</p>
-            <p>Plant grapes, press them, and make wines from Chardonnay to Ice Wine. Fill orders for the townsfolk, send the Wine Express steaming off through the mountain tunnel, and restore Grandpa's old farm piece by piece. Build it your way, with no resets and no starting over. Your farm just keeps growing.</p>
-            <div class="tvplat">In development for iPhone, iPad and Android</div>
-          </div>
-        </div>
-        <figure class="tvshot">
-          <img src="img/tv-farm.webp" alt="Taproot Valley farm with Old Joe welcoming the player" width="1200" height="608" loading="lazy">
-          <figcaption>Old Joe worked these vines with Grandpa for forty years. Now he's here to show you around.</figcaption>
-        </figure>
-        <div class="tvstory">
-          <h4>✉️ A letter from Grandpa</h4>
-          <p>You inherit your late Grandpa's run-down farm in the valley. The old place needs some love, but the soil is still good. With Old Joe's help you bring it back to life one vineyard at a time, finding Grandpa's journals, his old workshop, the boarded-up tasting room and the Valley Growers' Guild he once belonged to.</p>
-        </div>
-        <ul class="tvfeats">
-          <li><b>🍇 Hands-on farming</b>Drag grapes across your vineyards to plant, swipe the shears to harvest.</li>
-          <li><b>🍷 Eight wineries</b>Chardonnay, Rosé, Pinot Noir, Merlot, Sparkling Brut, Cabernet Reserve, Tawny Port and Ice Wine, aged in the cellar.</li>
-          <li><b>🍯 More than wine</b>Juices, hard cider, jams, honey, cheese, grape ale, glass bottles and gift baskets.</li>
-          <li><b>🏡 Build it your way</b>Buy and place every vineyard, winery and machine anywhere you like.</li>
-          <li><b>🚂 The Wine Express</b>Fill town orders, load the steam train and serve visitors at the tasting room.</li>
-          <li><b>📖 Grandpa's Workshop</b>Study his old journals to unlock faster harvests and bigger yields.</li>
-          <li><b>🧭 Explore the wilds</b>Send rangers out and bring back materials and family heirlooms.</li>
-          <li><b>🤝 Guilds and festivals</b>Join the Valley Growers' Guild, help other growers and celebrate Harvest Festivals.</li>
-        </ul>
-      </article>
-      <article class="tb" id="thornbound">
-        <div class="tbtop">
-          <img class="tbart" src="img/tb-icon.webp" alt="Thornbound app icon: a green potion bottle wrapped in thorny purple vines" width="520" height="520" loading="lazy">
-          <div>
-            <span class="tbbadge">COMING SOON</span>
-            <img class="tblogo" src="img/tb-logo.webp" alt="" width="900" height="273" loading="lazy">
-            <h3>Thornbound: Vine Puzzle</h3>
-            <div class="tbtag">Rip out the cursed vines and heal the World Tree</div>
-            <p class="tblead">A vine-escape puzzle game: tap a tangled vine and it slithers off the board the way its bud points, but only if the path is clear.</p>
-            <p>A curse has choked the World Tree with thorns. With Sprig the little seedling by your side, climb from the Roots through the Hollow Trunk, Ember Branches and Frost Canopy all the way to the Storm Crown. Every board you clear frees a hidden potion, and the tree heals as you go.</p>
-            <div class="tbplat">In development for iPhone, iPad and Android</div>
-          </div>
-        </div>
-        <ul class="tbfeats">
-          <li><b>🌿 Tap and untangle</b>Boards shaped like flasks, hearts, skulls and cauldrons. Every one can always be solved.</li>
-          <li><b>🌳 Heal the World Tree</b>Five zones and 300 puzzles per tree, then on to new trees in new worlds.</li>
-          <li><b>👹 Thorny bosses</b>Bosses sit in the middle of the board and grow new vines until you wear them down.</li>
-          <li><b>🧪 Potions and power-ups</b>Collect potions for your Potion Book. Lucky Clover, Ember Brew and more help when you're stuck.</li>
-          <li><b>📅 Daily Garden</b>A fresh puzzle every day, plus login streak rewards.</li>
-          <li><b>🏆 Boss Rush and trophies</b>Weekly Boss Rush, trophies, vine skins, bud styles and soil themes to collect.</li>
-        </ul>
-        <div class="shots tbshots" aria-label="Thornbound screenshots">
-          <img src="img/tb-title.webp" alt="Thornbound title screen with the cursed World Tree" loading="lazy" width="390" height="844">
-          <img src="img/tb-board.webp" alt="A vine puzzle board shaped like a potion flask" loading="lazy" width="390" height="844">
-          <img src="img/tb-map.webp" alt="The World Tree level map" loading="lazy" width="390" height="844">
-          <img src="img/tb-daily.webp" alt="Daily reward with Sprig" loading="lazy" width="390" height="844">
-        </div>
-      </article>
     </div>
   </section>
 
   <!-- COMMUNITY + CONTACT -->
-  <section id="community" style="padding-top:8px">
+  <section id="community">
     <div class="wrap duo">
       <div class="panel dc">
-        <h3>Join the community</h3>
-        <p>Chat with other players, share tips and builds, report bugs and get the latest news first on our Discord server.</p>
-        <a class="btn discord" href="https://discord.gg/DkufypnQDc" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.1 0l.5.4c-.6.4-1.3.7-2 1L17.9 21a19.7 19.7 0 0 0 6-3c.5-5.1-.8-9.6-3.6-13.6ZM8 15.3c-1.2 0-2.1-1.1-2.1-2.4S6.8 10.5 8 10.5s2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm8 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></svg>
-          Join Wormzy Gaming on Discord
-        </a>
+        <div class="eyebrow" style="color:#aab3ff">Community</div>
+        <h3>Join the Wormzy Discord</h3>
+        <p>Server announcements, patch notes, events, support and the latest news, first. Come hang out with other players.</p>
+        <a class="btn discord" href="https://discord.gg/DkufypnQDc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.1 0l.5.4c-.6.4-1.3.7-2 1L17.9 21a19.7 19.7 0 0 0 6-3c.5-5.1-.8-9.6-3.6-13.6ZM8 15.3c-1.2 0-2.1-1.1-2.1-2.4S6.8 10.5 8 10.5s2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm8 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></svg>Join on Discord</a>
       </div>
       <div class="panel" id="contact">
-        <h3>Contact us</h3>
+        <div class="eyebrow">Contact</div>
+        <h3>Get in touch</h3>
         <p>Questions, support, press or business? Send us an email and we'll get back to you.</p>
-        <a class="btn" href="mailto:wormzygaming@gmail.com">✉️ <span class="mail">wormzygaming@gmail.com</span></a>
+        <a class="btn" href="mailto:wormzygaming@gmail.com">wormzygaming@gmail.com</a>
       </div>
     </div>
   </section>
@@ -562,44 +245,17 @@
   <div class="wrap">
     <div class="flogo"><img src="img/studio-logo.webp" alt="Wormzy Gaming logo" width="520" height="549" loading="lazy"><div>© <span id="yr">2026</span> Wormzy Gaming. All rights reserved.</div></div>
     <nav>
-      <a href="wormzy-galaxy-privacy.html">Wormzy Galaxy privacy policy</a>
-      <a href="wormzy-galaxy-rules.html">Wormzy Galaxy player rules</a>
-      <a href="nightcap-words-privacy.html">Nightcap Words privacy policy</a>
-      <a href="primal-hatch-support.html">Primal Hatch support</a>
-      <a href="primal-hatch-privacy.html">Primal Hatch privacy policy</a>
-      <a href="privacy-policy.html">Wild Hunter privacy policy</a>
-      <a href="delete-data.html">Delete your data</a>
-      <a href="mailto:wormzygaming@gmail.com">Contact</a>
+        <a href="wormzy-galaxy-privacy.html">Wormzy Galaxy privacy</a>
+        <a href="wormzy-galaxy-rules.html">Wormzy Galaxy player rules</a>
+        <a href="elixiria-privacy.html">Elixiria privacy</a>
+        <a href="nightcap-words-privacy.html">Nightcap Words privacy</a>
+        <a href="privacy-policy.html">Wild Hunter privacy</a>
+        <a href="delete-data.html">Delete your data</a>
+        <a href="mailto:wormzygaming@gmail.com">Contact</a>
     </nav>
+    <div class="disclaimer">ARK: Survival Ascended is a trademark of its respective owners. Wormzy Gaming community servers are not affiliated with or endorsed by Studio Wildcard.</div>
   </div>
 </footer>
-<script>
-document.getElementById('yr').textContent=new Date().getFullYear();
-
-// ===== Wormzy Galaxy App Store link =====
-// Paste the App Store link between the quotes when Apple gives it to us.
-// Before Dec 17 the button says "Pre-order on the App Store"; from Dec 17 it says "Download on the App Store".
-var APP_STORE_URL = "https://apps.apple.com/app/id6840011732";
-var LAUNCH = new Date("2026-12-17T00:00:00");
-
-(function(){
-  var now=new Date(), live=now>=LAUNCH;
-  var days=Math.ceil((LAUNCH-now)/864e5);
-  var c=document.getElementById('wg-count');
-  if(!live){c.textContent=days===1?'Launches tomorrow!':days+' days to go';c.hidden=false}
-  else{c.textContent='Out now!';c.hidden=false}
-  if(APP_STORE_URL){
-    var a=document.getElementById('wg-appstore');
-    a.href=APP_STORE_URL;a.target='_blank';a.rel='noopener';a.onclick=null;a.removeAttribute('aria-disabled');a.classList.add('primary');
-    document.getElementById('wg-appstore-t').innerHTML=live?'<small>Download on the</small>App Store':'<small>Pre-order on the</small>App Store';
-  }
-})();
-
-// ===== Nightcap Words App Store link =====
-// Nightcap Words went live on the App Store on Dec 5 2026.
-var NC_LIVE = true;
-var NC_URL = "https://apps.apple.com/app/id6842769274";
-if(NC_LIVE){var b=document.getElementById('nc-appstore');b.href=NC_URL;b.target='_blank';b.rel='noopener';b.onclick=null;b.removeAttribute('aria-disabled');document.getElementById('nc-appstore-t').textContent='Download on the App Store';}
-</script>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
 </body>
 </html>
