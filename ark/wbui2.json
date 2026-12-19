@@ -1,0 +1,85 @@
+{
+  "WBUI2": {
+    "settings": {
+      "openbutton": 0,
+      "hideicon": true,
+      "hideiconafter": 60,
+      "iconurl": "https://i.imgur.com/OZ6xOjY.png",
+      "disableicontext": false,
+      "iconposition": 0,
+      "icontextcolor": 2,
+      "openonstart": true,
+      "openonstartonlynewplayers": true,
+      "updateinterval": 6
+    },
+    "tabs": [
+      {
+        "layout": 1,
+        "buttontext": "Welcome",
+        "imageurl": "",
+        "content": [
+          {
+            "title": "Welcome to Wormzy's Wild Ark!",
+            "text": "A 3-map PvE cluster: Ragnarok, Astraeos and Dragontopia.\n\nWild dinos here are TOUGH (max wild level 180, special spawns higher). Tames hit harder, weight is unlimited and leveling is fast early on.\n\n<TextStyle.Yellow>New here?</>\n1. Claim your FREE Starter Kit in the shop (hold R, then Shop).\n2. Open your quest journal (F3) and pick up your first quests.\n3. Join our Discord for help, trading and events.\n\nPress F1 any time to open this window again.\n\nHave fun, and watch out for the Daring Rexes!"
+          }
+        ]
+      },
+      {
+        "layout": 2,
+        "buttontext": "Rules",
+        "imageurl": "",
+        "content": [
+          {
+            "title": "Server rules",
+            "text": "1. Be respectful. No harassment, hate speech or spam.\n2. PvE only. No griefing, kiting wild dinos into bases, or blocking spawns, caves, drops or obelisks.\n3. No exploits, duping or cheating. Report bugs instead (ticket in Discord).\n4. Don't build in or block artifact caves, boss arenas or major paths.\n5. Tribe max 10. Alliances allowed.\n6. Clean up taming pens and pillars you no longer need.\n7. Admin decisions are final. Questions? Open a ticket in Discord."
+          },
+          {
+            "title": "Good to know",
+            "text": "Abandoned bases and dinos decay (2x timer) and can be looted before they disappear.\n\nYou keep your items on death (Death Inventory Keeper).\n\nDo NOT paint Alfa armor: it turns all white.\n\nServers restart daily at 1 AM Eastern with a 15 minute warning."
+          }
+        ]
+      },
+      {
+        "layout": 2,
+        "buttontext": "Settings",
+        "imageurl": "",
+        "content": [
+          {
+            "title": "Rates",
+            "text": "Harvest: 5x\nTaming: 5x\nXP: 2x (fast to level 25, slower after)\nMax player level: 200\nWild max level: 180\nCarry weight: unlimited (players and tames)\nStacks: 1000x (resources up to 100,000)\nFortitude: about 25 per point\nCrafting skill: huge per point\nMovement speed: 10x per point"
+          },
+          {
+            "title": "Breeding and dinos",
+            "text": "Mating interval: very short\nHatching and maturing: 10x\nImprint cuddles: frequent\n\nDino Depot: store dinos in Dinoballs, incubate eggs and raise babies in the terminal.\n\nTek engrams unlock at level 100 (no bosses needed).\n\nTransfers: dinos, items and characters move between all 3 maps."
+          }
+        ]
+      },
+      {
+        "layout": 2,
+        "buttontext": "Keys",
+        "imageurl": "",
+        "content": [
+          {
+            "title": "Hotkeys",
+            "text": "<TextStyle.Yellow>F1</> - This info window\n<TextStyle.Yellow>F3</> - Quest journal and shop\n<TextStyle.Yellow>Hold R</> - Radial menu (shop, vote, report)\n<TextStyle.Yellow>Reload with empty hands</> - No More Bones toggle\n\n<TextStyle.Yellow>Tip:</> the shop and quest journal both use F3. Open the journal, click Hotkey and pick another key (like J), then use F3 or hold R for the shop."
+          },
+          {
+            "title": "Shop and tokens",
+            "text": "You earn 25 Wormzy tokens every 15 minutes you're online, across all 3 maps.\n\nSpend them in the in-game shop: element, ingots, polymer, black pearls, dino paint brushes, the Element Seed, the Tek Forge and the Ultimate Tek Crop Plot.\n\nThe Starter Kit is free once."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "text": "Discord",
+        "url": "https://discord.gg/DkufypnQDc"
+      },
+      {
+        "text": "Wormzy Gaming",
+        "url": "https://wormzygaming.com"
+      }
+    ],
+    "version": 2
+  }
+}
