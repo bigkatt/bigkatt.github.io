@@ -418,7 +418,7 @@
        "bpPath": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Element.PrimalItemResource_Element",
        "maxQuantityPerCycle": 0,
        "maxQuantityInTerminal": 200,
-       "quantityPerDino": 1,
+       "quantityPerDino": 5,
        "alternateSelectMode": 0,
        "alternateItemsChance": 0,
        "alternateItems": [],
