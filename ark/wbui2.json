@@ -20,7 +20,7 @@
         "content": [
           {
             "title": "Welcome to Wormzy's Wild Ark!",
-            "text": "A 3-map PvE cluster: Ragnarok, Astraeos and Dragontopia.\n\nWild dinos here are TOUGH (max wild level 180, special spawns higher). Tames hit harder, weight is unlimited and leveling is fast early on.\n\n<TextStyle.Yellow>New here?</>\n1. Claim your FREE Starter Kit in the shop (hold R, then Shop).\n2. Open your quest journal (F3) and pick up your first quests.\n3. Join our Discord for help, trading and events.\n\nPress F1 any time to open this window again.\n\nHave fun, and watch out for the Daring Rexes!"
+            "text": "A 3-map PvE cluster: Ragnarok, Astraeos and Dragontopia.\n\nWild dinos here are TOUGH (max wild level 180, special spawns higher). Tames hit harder, weight is unlimited and leveling is fast early on.\n\n<TextStyle.Yellow>New here?</>\n1. Claim your FREE Starter Kit in the shop (press F6).\n2. Open your quest journal (F3) and pick up your first quests.\n3. Join our Discord for help, trading and events.\n\nPress F1 any time to open this window again.\n\nHave fun, and watch out for the Daring Rexes!"
           }
         ]
       },
@@ -61,11 +61,11 @@
         "content": [
           {
             "title": "Hotkeys",
-            "text": "<TextStyle.Yellow>F1</> - This info window\n<TextStyle.Yellow>F3</> - Quest journal and shop\n<TextStyle.Yellow>Hold R</> - Radial menu (shop, vote, report)\n<TextStyle.Yellow>Reload with empty hands</> - No More Bones toggle\n\n<TextStyle.Yellow>Tip:</> the shop and quest journal both use F3. Open the journal, click Hotkey and pick another key (like J), then use F3 or hold R for the shop."
+            "text": "<TextStyle.Yellow>F1</> - This info window\n<TextStyle.Yellow>F3</> - Quest journal\n<TextStyle.Yellow>F6</> - Shop\n<TextStyle.Yellow>Hold R</> - Radial menu (shop, vote, report)\n<TextStyle.Yellow>Reload with empty hands</> - No More Bones toggle"
           },
           {
             "title": "Shop and tokens",
-            "text": "You earn 25 Wormzy tokens every 15 minutes you're online, across all 3 maps.\n\nSpend them in the in-game shop: element, ingots, polymer, black pearls, dino paint brushes, the Element Seed, the Tek Forge and the Ultimate Tek Crop Plot.\n\nThe Starter Kit is free once."
+            "text": "You earn 25 Wormzy tokens every 15 minutes you're online, across all 3 maps.\n\nSpend them in the in-game shop (F6): element, ingots, polymer, black pearls, dino paint brushes, the Element Seed, the Tek Forge and the Ultimate Tek Crop Plot.\n\nThe Starter Kit is free once."
           }
         ]
       }
