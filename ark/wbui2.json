@@ -20,7 +20,7 @@
         "content": [
           {
             "title": "Welcome to Wormzy's Wild Ark!",
-            "text": "A 3-map PvE cluster: Ragnarok, Astraeos and Dragontopia.\n\nWild dinos here are TOUGH (max wild level 180, special spawns higher). Tames hit harder, weight is unlimited and leveling is fast early on.\n\n<TextStyle.Yellow>New here?</>\n1. Claim your FREE Starter Kit in the shop (press F6).\n2. Open your quest journal (F3) and pick up your first quests.\n3. Join our Discord for help, trading and events.\n\nPress F1 any time to open this window again.\n\nHave fun, and watch out for the Daring Rexes!"
+            "text": "A 3-map PvE cluster: Ragnarok, Astraeos and Dragontopia.\n\nWild dinos here are TOUGH (max wild level 180, special spawns higher). Tames hit harder, and you carry 5x the weight.\n\n<TextStyle.Yellow>New here?</>\n1. Claim your FREE Starter Kit in the shop (press F6).\n2. Open your quest journal (F3) and pick up your first quests.\n3. Join our Discord for help, trading and events.\n\nPress F1 any time to open this window again.\n\nHave fun, and watch out for the Daring Rexes!"
           }
         ]
       },
@@ -35,7 +35,7 @@
           },
           {
             "title": "Good to know",
-            "text": "Abandoned bases and dinos decay (2x timer) and can be looted before they disappear.\n\nYou keep your items on death (Death Inventory Keeper).\n\nDo NOT paint Alfa armor: it turns all white.\n\nServers restart daily at 1 AM Eastern with a 15 minute warning."
+            "text": "Abandoned bases and dinos decay (2x timer) and can be looted before they disappear.\n\nDied? Pull your items back through an Omega Teleporter.\n\nDo NOT paint Alfa armor: it turns all white.\n\nServers restart daily at 3 AM Eastern with a 15 minute warning."
           }
         ]
       },
@@ -46,11 +46,11 @@
         "content": [
           {
             "title": "Rates",
-            "text": "Harvest: 5x\nTaming: 5x\nXP: 2x (fast to level 25, slower after)\nMax player level: 200\nWild max level: 180\nCarry weight: unlimited (players and tames)\nStacks: 1000x (resources up to 100,000)\nFortitude: about 25 per point\nCrafting skill: huge per point\nMovement speed: 10x per point"
+            "text": "Harvest: 3x\nTaming: 5x\nXP: 1.5x\nPlayer levels: normal cap, ascend through bosses\nWild max level: 180\nCarry weight: 5x (players and tames)\nStacks: 100x, items weigh 95% less\nFortitude: about 25 per point\nCrafting skill: huge per point\nMovement speed: 5x per point"
           },
           {
             "title": "Breeding and dinos",
-            "text": "Mating interval: very short\nHatching and maturing: 10x\nImprint cuddles: frequent\n\nDino Depot: store dinos in Dinoballs, incubate eggs and raise babies in the terminal.\n\nTek engrams unlock at level 100 (no bosses needed).\n\nTransfers: dinos, items and characters move between all 3 maps."
+            "text": "Mating cooldown: about 5 to 15 minutes\nHatching and gestation: 200x\nMaturing: 240x (Giga in about 1 hour)\nImprint cuddles: about every 5 minutes\nTame cap: 500 per tribe, per map\nNo offline breeding: turn mating off before you log out\n\nDino Depot: store dinos in Dinoballs, incubate eggs and raise babies in the terminal.\n\nTek engrams come from killing Shiny dinos and bosses.\n\nTransfers: dinos, items and characters move between all 3 maps."
           }
         ]
       },
@@ -65,7 +65,7 @@
           },
           {
             "title": "Shop and tokens",
-            "text": "You earn 25 Wormzy tokens every 15 minutes you're online, across all 3 maps.\n\nSpend them in the in-game shop (F6): element, ingots, polymer, black pearls, dino paint brushes, the Element Seed, the Tek Forge and the Ultimate Tek Crop Plot.\n\nThe Starter Kit is free once."
+            "text": "You earn 25 Wormzy tokens every 15 minutes you're online, across all 3 maps.\n\nSpend them in the in-game shop (F6): element, ingots, polymer, black pearls, kibble, teleporters, helper tames and dino paint brushes.\n\nThe Starter Kit is free once."
           }
         ]
       }
