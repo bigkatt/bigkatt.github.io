@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wormzy Gaming</title>
-<meta name="description" content="Wormzy Gaming: indie games and community game servers. Our ARK: Survival Ascended cluster is coming soon.">
+<meta name="description" content="New games coming soon from Wormzy Gaming: Barrel Valley, Rift Anvil and a caveman idle game.">
 <meta name="theme-color" content="#08090f">
 <meta property="og:title" content="Wormzy Gaming">
-<meta property="og:description" content="Indie games and community game servers. ARK: Survival Ascended cluster coming soon.">
-<meta property="og:image" content="https://wormzygaming.com/img/share.jpg">
+<meta property="og:description" content="New games coming soon from Wormzy Gaming: Barrel Valley, Rift Anvil and a caveman idle game.">
+<meta property="og:image" content="https://wormzygaming.com/img/new/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -48,59 +49,85 @@
   .btn.primary{background:var(--text);border-color:var(--text);color:#0b0c12}
   .btn.sm{padding:9px 14px;font-size:14px;border-radius:9px}
 
-  /* hero */
-  .hero{position:relative;min-height:640px;display:flex;align-items:center;overflow:hidden;border-bottom:1px solid var(--line)}
-  .hero .bg{position:absolute;inset:0;background:url(img/ark-art.webp) 70% 30%/cover no-repeat}
-  .hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,9,15,.97) 0%,rgba(8,9,15,.85) 38%,rgba(8,9,15,.25) 75%,rgba(8,9,15,.4) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 30%)}
-  .hero .wrap{position:relative;width:100%;padding-top:80px;padding-bottom:80px}
-  .hero .tagbadge{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#1a0d02;background:var(--ember);padding:6px 12px;border-radius:6px;margin-bottom:20px}
-  .hero h1{font-size:clamp(44px,7vw,84px);text-transform:uppercase;max-width:640px}
-  .hero h1 span{color:var(--ember)}
-  .hero p{font-size:clamp(17px,2vw,20px);color:#c9cddb;max-width:540px;margin:20px 0 30px}
-  .hero .btns{display:flex;flex-wrap:wrap;gap:12px}
-  .maps{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
-  .maps span{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--jade);border:1px solid rgba(63,214,160,.4);background:rgba(8,9,15,.5);border-radius:6px;padding:6px 12px}
+  /* ===== new games ===== */
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .new{position:relative;--ground:#111;--pop:#fff;background:var(--ground)}
+  .bv{--ground:#4a1230;--pop:#ffc93c}
+  .ra{--ground:#150a2b;--pop:#c78bff}
+  .st{--ground:#5a2410;--pop:#ffb03a}
+  .poster{position:relative;height:clamp(560px,min(92svh,60vw),1000px);overflow:hidden;isolation:isolate}
+  .poster .back{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;animation:drift 26s ease-in-out infinite alternate}
+  .poster::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(0deg,var(--ground),transparent);z-index:0}
+  .soon{position:absolute;top:24px;left:max(24px,calc(50vw - 566px));font:700 clamp(17px,1.7vw,22px)/1 Rajdhani,sans-serif;color:#1c0d04;background:var(--pop);padding:10px 16px 9px;border-radius:8px;transform:rotate(-3deg);box-shadow:0 5px 0 rgba(0,0,0,.35);z-index:3}
+  .glogo{position:absolute;left:50%;top:5%;width:min(620px,46%);transform:translateX(-50%);z-index:2}
+  .glogo img{width:100%;height:auto;filter:drop-shadow(0 14px 18px rgba(0,0,0,.35))}
+  .glogo.sq{width:min(500px,56svh,42%);top:3%}
+  .glogo.wide{width:min(860px,66%);top:7%}
+  .gname{position:absolute;left:24px;right:24px;top:9%;text-align:center;font-size:clamp(42px,7vw,96px);line-height:.95;color:#fff3d6;text-shadow:0 4px 0 #3b1406,0 10px 26px rgba(30,8,0,.65);z-index:2}
+  .wormzy{position:absolute;left:max(3%,calc(50vw - 620px));bottom:-2%;height:44%;width:auto;z-index:2;filter:drop-shadow(0 10px 10px rgba(0,0,0,.35));transform-origin:50% 100%;animation:wiggle 4.5s ease-in-out infinite}
+  .tribe{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);display:flex;align-items:flex-end;justify-content:center;height:56%;width:min(1240px,96%);z-index:1}
+  .tribe img{height:88%;width:auto;margin:0 -1.2%;filter:drop-shadow(0 8px 6px rgba(0,0,0,.4))}
+  .tribe img:nth-child(3){height:100%;z-index:1}.tribe img:nth-child(2){height:82%}
+  .about{padding:clamp(28px,4vw,56px) 0 clamp(56px,7vw,104px);position:relative}
+  .say{display:grid;grid-template-columns:1.1fr 1fr;gap:12px 48px;align-items:start;margin-bottom:clamp(28px,4vw,48px)}
+  .say h3{font-size:clamp(36px,5vw,64px);line-height:.98;color:var(--pop);text-wrap:balance;grid-row:span 2}
+  .say p{margin:0;font-size:clamp(17px,1.5vw,19px);color:#fff;max-width:56ch}
+  .say .btns,.arkbar .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+  .new figure{margin:0;border-radius:14px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+  .new figure img{width:100%;height:100%;object-fit:cover}
+  .s22{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .s22 figure{aspect-ratio:16/9}
+  .cast{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:1%;margin-top:-3%;padding:0 2%;z-index:2}
+  .cast img{width:23%;height:auto;max-width:330px;filter:drop-shadow(0 0 26px rgba(170,80,255,.55))}
+  .cast img:nth-child(even){animation:bob 6s ease-in-out infinite}.cast img:nth-child(odd){animation:bob 7s ease-in-out -3s infinite}
+  .phones{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;align-items:center}
+  .phones img{width:100%;height:auto;border-radius:20px;border:4px solid #3a2163;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+  .phones img:nth-child(even){transform:translateY(22px)}
+  .petrow{display:flex;align-items:center;gap:32px;margin-top:72px}
+  .petrow h4{font:700 clamp(28px,3vw,40px)/1 Rajdhani,sans-serif;margin:0;color:var(--pop);flex:none;width:4.6em}
+  .pets{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2%;flex:1;align-items:center}
+  .pets img{width:100%;height:auto}
+  .lands{display:grid;grid-template-columns:1.15fr 1fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:18px;height:clamp(460px,56vw,720px)}
+  .lands .tall{grid-row:span 2}.lands .w2{grid-column:span 2}
+  .lands figure img{object-position:50% 20%}
+  @keyframes drift{from{transform:scale(1)}to{transform:scale(1.06)}}
+  @keyframes bob{50%{transform:translateY(-10px)}}
+  @keyframes wiggle{50%{transform:rotate(3deg)}}
 
-  section{padding:96px 0}
-  .sec-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:40px;flex-wrap:wrap}
-  .sec-head h2{font-size:clamp(34px,4.5vw,52px);text-transform:uppercase;margin-top:8px}
-  .sec-head p{color:var(--muted);max-width:460px;margin:0}
+  /* released games and ARK, kept small */
+  #games{background:var(--bg2);padding:56px 0;border-top:0;border-bottom:1px solid var(--line)}
+  #games h2{font-size:34px;margin-bottom:20px}
+  .mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+  .row{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 14px;align-items:start}
+  .row img{width:64px;height:64px;border-radius:14px;object-fit:cover}
+  .row h3{font-size:21px}.row p{margin:3px 0 0;color:var(--muted);font-size:14.5px;line-height:1.4}
+  .row .btn{grid-column:2;justify-self:start;margin-top:8px;min-height:44px}
+  .glinks{display:flex;gap:14px}.glinks a{color:var(--muted)}.glinks a:hover{color:var(--text)}
+  .arkbar{display:flex;align-items:center;justify-content:space-between;gap:16px 32px;flex-wrap:wrap;margin-top:40px;padding-top:28px;border-top:1px solid var(--line2)}
+  .arkbar h3{font-size:24px}.arkbar p{margin:4px 0 0;color:var(--muted);font-size:14.5px}
+  .arkbar .btn{min-height:44px}
+  #community{padding:64px 0}
 
-  /* ARK section */
-  .arkgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .feat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
-  .feat .ico{font-size:24px;line-height:1;margin-bottom:12px}
-  .feat h3{font-size:21px;margin-bottom:6px}
-  .feat p{margin:0;color:var(--muted);font-size:14.5px}
-  .feat.more{border-style:dashed;border-color:rgba(255,122,26,.5);background:rgba(255,122,26,.05)}
-  .feat.more h3{color:var(--ember)}
-  .launch{margin-top:24px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:linear-gradient(90deg,rgba(255,122,26,.14),rgba(255,122,26,.03));border:1px solid rgba(255,122,26,.35);border-radius:14px;padding:22px 26px}
-  .launch b{font-family:Rajdhani,sans-serif;font-size:24px;text-transform:uppercase;display:block;line-height:1.1}
-  .launch span{color:var(--muted);font-size:14.5px}
-  .platformrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
-  .platformrow i{font-style:normal;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text);border:1px solid var(--line2);border-radius:6px;padding:4px 10px}
-
-  /* games */
-  #games{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .games{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
-  .game{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
-  .game:hover{transform:translateY(-3px);border-color:var(--line2)}
-  .gart{aspect-ratio:16/9;overflow:hidden;background:#0b0c14;position:relative}
-  .gart img{width:100%;height:100%;object-fit:cover}
-  .gart.icon::before{content:"";position:absolute;inset:-20px;background:var(--bgimg) center/cover;filter:blur(28px) brightness(.55);transform:scale(1.2)}
-  .gart.icon img{position:relative;width:auto;height:72%;margin:7% auto 0;border-radius:22%;box-shadow:0 10px 30px rgba(0,0,0,.5)}
-  .gbody{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
-  .status{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:4px 9px;border-radius:5px;margin-bottom:12px}
-  .status.live{background:rgba(124,242,90,.12);color:var(--accent);border:1px solid rgba(124,242,90,.35)}
-  .status.beta{background:rgba(255,207,74,.1);color:var(--gold);border:1px solid rgba(255,207,74,.35)}
-  .status.soon{background:rgba(255,255,255,.05);color:var(--muted);border:1px solid var(--line2)}
-  .game h3{font-size:25px}
-  .gtag{color:var(--muted);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin-top:4px}
-  .game p{color:#c3c7d4;font-size:14.5px;margin:12px 0 18px;flex:1}
-  .gfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-  .glinks{display:flex;gap:14px;font-size:13px}
-  .glinks a{color:var(--muted)}
-  .glinks a:hover{color:var(--text)}
+  @media (max-width:900px){.links a.hide-s:not(.btn){display:none}.mini{grid-template-columns:1fr;gap:22px}.row{grid-template-columns:64px minmax(0,1fr) auto}.row .btn{grid-column:auto;margin:0;align-self:center}.say{grid-template-columns:1fr}}
+  @media (max-width:700px){
+    .poster{height:min(76svh,620px);min-height:480px}
+    .soon{top:16px;left:16px}
+    .glogo{width:84%;top:12%}.glogo.sq{width:70%;top:11%}.glogo.wide{width:94%;top:15%}
+    .gname{top:15%}
+    .wormzy{height:32%;left:2%}
+    .tribe{height:44%;width:100%}.tribe img{height:80%;margin:0 -3.5%}.tribe img:nth-child(1),.tribe img:nth-child(5){display:none}.tribe img:nth-child(3){height:94%}.tribe img:nth-child(2){height:74%}
+    .st .back{object-position:42% 50%}
+    .s22{grid-template-columns:1fr;gap:12px}.new figure{border-radius:10px}
+    .cast{flex-wrap:wrap;margin-top:-6%;gap:0 4%}.cast img{width:44%}
+    .phones{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -24px;padding:0 24px 12px;scroll-padding:24px}
+    .phones img{flex:none;width:62%;scroll-snap-align:start}.phones img:nth-child(even){transform:none}
+    .petrow{display:block;margin-top:36px}.petrow h4{width:auto;margin-bottom:14px}.pets{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .lands{grid-template-columns:1fr 1fr;grid-template-rows:auto;height:auto;gap:10px}
+    .lands figure{aspect-ratio:3/2}.lands .tall{grid-row:auto;grid-column:span 2;aspect-ratio:4/5}
+    #community{padding:48px 0}
+  }
+  @media (max-width:430px){.row{grid-template-columns:64px minmax(0,1fr)}.row .btn{grid-column:2;margin-top:8px}}
+  @media (prefers-reduced-motion:reduce){.new *{animation:none!important}html{scroll-behavior:auto}}
 
   /* community */
   .duo{display:grid;grid-template-columns:1.3fr 1fr;gap:20px}
@@ -118,11 +145,9 @@
   footer a:hover{color:var(--text)}
   .disclaimer{width:100%;font-size:12px;opacity:.7}
 
-  @media (max-width:900px){.arkgrid{grid-template-columns:repeat(2,1fr)}.duo{grid-template-columns:1fr}}
+  @media (max-width:900px){.duo{grid-template-columns:1fr}}
   @media (max-width:640px){
     .links a.hide-s{display:none}.links{gap:16px;white-space:nowrap}.brand{font-size:18px;white-space:nowrap}.brand img{width:34px;height:34px}
-    .hero{min-height:0}.hero .bg::after{background:linear-gradient(0deg,rgba(8,9,15,1) 10%,rgba(8,9,15,.75) 55%,rgba(8,9,15,.45))}
-    .arkgrid{grid-template-columns:1fr} section{padding:64px 0} .games{grid-template-columns:1fr}
     footer nav{grid-template-columns:1fr}
   }
 </style>
@@ -133,96 +158,121 @@
   <div class="wrap nav">
     <a class="brand" href="#top"><img src="img/studio-icon.webp" alt="" width="192" height="192"><span>Wormzy <b>Gaming</b></span></a>
     <nav class="links">
-      <a href="#ark-cluster">ARK</a>
-      <a href="ark/">How to Join</a>
-      <a href="ark/features/" class="hide-s">Mods</a>
-      <a href="https://wormzywildark.premiumark.net" target="_blank" rel="noopener">Store</a>
-      <a href="#games">Games</a>
-      <a href="#community" class="hide-s">Community</a>
+      <a href="#barrel-valley" class="hide-s">Barrel Valley</a>
+      <a href="#rift-anvil" class="hide-s">Rift Anvil</a>
+      <a href="#caveman-game" class="hide-s">Caveman game</a>
+      <a href="#games">Out now</a>
+      <a href="ark/">ARK</a>
       <a class="btn discord sm hide-s" href="https://discord.gg/DkufypnQDc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.1 0l.5.4c-.6.4-1.3.7-2 1L17.9 21a19.7 19.7 0 0 0 6-3c.5-5.1-.8-9.6-3.6-13.6ZM8 15.3c-1.2 0-2.1-1.1-2.1-2.4S6.8 10.5 8 10.5s2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm8 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></svg>Discord</a>
     </nav>
   </div>
 </header>
 
 <main id="top">
-  <!-- HERO: ARK cluster (no launch date yet) -->
-  <div class="hero">
-    <div class="bg" role="img" aria-label="A roaring T-rex on a jungle cliff at sunset with a dragon flying overhead"></div>
-    <div class="wrap">
-      <span class="tagbadge">Coming soon</span>
-      <h1>The Wormzy <span>ARK</span> Cluster</h1>
-      <p>Three ARK: Survival Ascended maps, one connected cluster. 37 mods, dragons, Shiny dinos, 5x taming and fast breeding. On PC now, with Xbox and PlayStation crossplay coming.</p>
-      <div class="btns">
-        <a class="btn ember" href="ark/">How to Join</a>
-        <a class="btn" href="ark/features/">See the Mods</a>
-        <a class="btn ember" href="https://wormzywildark.premiumark.net" target="_blank" rel="noopener">Visit the Store</a>
-        <a class="btn discord" href="https://discord.gg/DkufypnQDc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.1 0l.5.4c-.6.4-1.3.7-2 1L17.9 21a19.7 19.7 0 0 0 6-3c.5-5.1-.8-9.6-3.6-13.6ZM8 15.3c-1.2 0-2.1-1.1-2.1-2.4S6.8 10.5 8 10.5s2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm8 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></svg>Get launch news on Discord</a>
-      </div>
-      <div class="maps"><span>Ragnarok</span><span>Astraeos</span><span>Dragontopia</span></div>
-    </div>
-  </div>
+  <h1 class="sr">Wormzy Gaming: new games coming soon</h1>
 
-  <!-- ARK CLUSTER DETAILS -->
-  <section id="ark-cluster">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><div class="eyebrow" style="color:var(--ember)">ARK: Survival Ascended</div><h2>Built for survivors</h2></div>
-        <p>Our own three-map cluster where everything you earn comes with you. Harder wilds, stronger players, less grinding.</p>
-      </div>
-      <div class="arkgrid">
-        <div class="feat"><div class="ico">🌍</div><h3>Full cluster transfers</h3><p>Move your character, dinos, dragons and items freely between Ragnarok, Astraeos and Dragontopia.</p></div>
-        <div class="feat"><div class="ico">🦕</div><h3>Tough wild dinos</h3><p>Wilds up to level 180, rare level-216 Shinies, dragons and apex predators that hunt in packs. Bring friends.</p></div>
-        <div class="feat"><div class="ico">💪</div><h3>Boosted survivors</h3><p>Stronger player stats so you can take the fight to them.</p></div>
-        <div class="feat"><div class="ico">🥚</div><h3>Fast breeding</h3><p>Quick mating, hatching and maturing so you can build bloodlines without waiting weeks.</p></div>
-        <div class="feat"><div class="ico">🎒</div><h3>Haul more, grind less</h3><p>5x carry weight, 3x harvesting, 100x stacks and items that weigh 95% less.</p></div>
-        <a class="feat more" href="ark/features/" style="text-decoration:none"><div class="ico">🧩</div><h3>37 mods and counting</h3><p>Dragon's Kingdom, Paleo, Living Wilds, Dino Depot, quests, a playtime-token shop and more. See the full list →</p></a>
-      </div>
-      <div class="launch">
-        <div><b>Launch date coming soon</b><span>New here? Our <a href="ark/" style="color:var(--ember)">step-by-step join guide</a> covers Discord, finding the server, your starter kit and transfers. Want the details? <a href="ark/features/" style="color:var(--ember)">See every mod and rate</a>.</span>
-          <div class="platformrow"><i>PC: Steam &amp; Epic</i><i>Xbox &amp; PlayStation soon</i></div></div>
-        <a class="btn discord" href="https://discord.gg/DkufypnQDc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.1 0l.5.4c-.6.4-1.3.7-2 1L17.9 21a19.7 19.7 0 0 0 6-3c.5-5.1-.8-9.6-3.6-13.6ZM8 15.3c-1.2 0-2.1-1.1-2.1-2.4S6.8 10.5 8 10.5s2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm8 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></svg>Join the Discord</a>
+  <!-- BARREL VALLEY -->
+  <article class="new bv" id="barrel-valley">
+    <div class="poster">
+      <img class="back" src="img/new/bv-summer.webp" alt="A sunny valley with a red barn, vineyards, a riverboat, a steam train and a stone winery" width="1672" height="941">
+      <span class="soon">Coming soon</span>
+      <h2 class="glogo"><img src="img/new/bv-logo.webp" alt="Barrel Valley: Farm &amp; Brew" width="900" height="595"></h2>
+      <img class="wormzy" src="img/new/bv-wormzy.webp" alt="" width="360" height="554">
+    </div>
+    <div class="about">
+      <div class="wrap">
+        <div class="say">
+          <h3>Bring Grandpa's winery back to life</h3>
+          <p>Plant the vines, press the grapes and let the barrels age. Run your own farm, fill the tavern, and follow Grandpa's journal out to nine more places beyond the valley.</p>
+          <div class="btns"><a class="btn discord" href="https://discord.gg/DkufypnQDc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.1 0l.5.4c-.6.4-1.3.7-2 1L17.9 21a19.7 19.7 0 0 0 6-3c.5-5.1-.8-9.6-3.6-13.6ZM8 15.3c-1.2 0-2.1-1.1-2.1-2.4S6.8 10.5 8 10.5s2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm8 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></svg>Get launch news</a></div>
+        </div>
+        <div class="shots s22">
+          <figure><img src="img/new/bv-island.webp" alt="In-game view of an island farm with a windmill, wheat fields and a tavern" width="1000" height="563" loading=lazy></figure>
+          <figure><img src="img/new/bv-harbour.webp" alt="In-game view of the farm, the railway and the harbour" width="1000" height="563" loading=lazy></figure>
+          <figure><img src="img/new/bv-fall.webp" alt="Barrel Valley in autumn colors" width="1000" height="563" loading=lazy></figure>
+          <figure><img src="img/new/bv-winter.webp" alt="Barrel Valley covered in snow at sunset" width="1000" height="563" loading=lazy></figure>
+        </div>
       </div>
     </div>
-  </section>
+  </article>
 
-  <!-- GAMES -->
+  <!-- RIFT ANVIL -->
+  <article class="new ra" id="rift-anvil">
+    <div class="poster">
+      <picture><source media="(max-width:700px)" srcset="img/new/ra-tall.webp"><img class="back" src="img/new/ra-battle.webp" alt="Two mages throw spells at a monster horde pouring out of a purple rift" width="1774" height="887" loading=lazy></picture>
+      <span class="soon">Coming soon</span>
+      <h2 class="glogo sq"><img src="img/new/ra-logo.webp" alt="Rift Anvil" width="640" height="640" loading=lazy></h2>
+    </div>
+    <div class="cast" aria-hidden="true">
+      <img src="img/new/ra-frost.webp" alt="" width="560" height="560" loading=lazy><img src="img/new/ra-forest.webp" alt="" width="560" height="560" loading=lazy><img src="img/new/ra-abyss.webp" alt="" width="560" height="560" loading=lazy><img src="img/new/ra-ember.webp" alt="" width="560" height="560" loading=lazy>
+    </div>
+    <div class="about">
+      <div class="wrap">
+        <div class="say">
+          <h3>Forge the gear. Close the rift.</h3>
+          <p>An idle RPG about a mage and an anvil. Hammer out staffs, robes and rings, then send your mage down the road through ten worlds, each with a boss waiting at the end of it.</p>
+          <div class="btns"><a class="btn discord" href="https://discord.gg/DkufypnQDc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.1 0l.5.4c-.6.4-1.3.7-2 1L17.9 21a19.7 19.7 0 0 0 6-3c.5-5.1-.8-9.6-3.6-13.6ZM8 15.3c-1.2 0-2.1-1.1-2.1-2.4S6.8 10.5 8 10.5s2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm8 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></svg>Get launch news</a></div>
+        </div>
+        <div class="phones">
+          <img src="img/new/ra-world-blightwood.webp" alt="In-game: the Blightwood" width="540" height="1170" loading=lazy><img src="img/new/ra-world-frostfang.webp" alt="In-game: Frostfang Peaks" width="540" height="1170" loading=lazy><img src="img/new/ra-world-ashen-tombs.webp" alt="In-game: the Ashen Tombs" width="540" height="1170" loading=lazy><img src="img/new/ra-world-sunken-temple.webp" alt="In-game: the Sunken Temple" width="540" height="1170" loading=lazy><img src="img/new/ra-world-crystal-hollow.webp" alt="In-game: Crystal Hollow" width="540" height="1170" loading=lazy>
+        </div>
+        <div class="petrow">
+          <h4>34 pets to find</h4>
+          <div class="pets" aria-hidden="true"><img src="img/new/ra-riftpup.webp" alt="" width="560" height="560" loading=lazy><img src="img/new/ra-galaxywhale.webp" alt="" width="560" height="560" loading=lazy><img src="img/new/ra-dawnphoenix.webp" alt="" width="560" height="560" loading=lazy><img src="img/new/ra-cometfox.webp" alt="" width="560" height="560" loading=lazy><img src="img/new/ra-elderdragon.webp" alt="" width="560" height="560" loading=lazy><img src="img/new/ra-crimsonhydra.webp" alt="" width="560" height="560" loading=lazy></div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- CAVEMAN GAME -->
+  <article class="new st" id="caveman-game">
+    <div class="poster">
+      <img class="back" src="img/new/stone-jungle.webp" alt="A jungle at sunset with stone ruins, a waterfall and a smoking volcano" width="1536" height="1024" loading=lazy>
+      <span class="soon">Coming soon</span>
+      <h2 class="gname">Cavemen. Dinosaurs.<br>One big club.</h2>
+      <div class="tribe" aria-hidden="true"><img src="img/new/stone-shaman.webp" alt="" width="400" height="680" loading=lazy><img src="img/new/stone-scout.webp" alt="" width="400" height="680" loading=lazy><img src="img/new/stone-mammoth-hunter.webp" alt="" width="400" height="680" loading=lazy><img src="img/new/stone-chief.webp" alt="" width="400" height="680" loading=lazy><img src="img/new/stone-bruiser.webp" alt="" width="400" height="680" loading=lazy></div>
+    </div>
+    <div class="about">
+      <div class="wrap">
+        <div class="say">
+          <h3>Our caveman idle game. Name reveal soon.</h3>
+          <p>Your caveman fights on his own while you craft better gear, hatch dinosaur pets and build up the village. Ten wild lands to cross, from the jungle to the volcano.</p>
+          <div class="btns"><a class="btn discord" href="https://discord.gg/DkufypnQDc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.1 0l.5.4c-.6.4-1.3.7-2 1L17.9 21a19.7 19.7 0 0 0 6-3c.5-5.1-.8-9.6-3.6-13.6ZM8 15.3c-1.2 0-2.1-1.1-2.1-2.4S6.8 10.5 8 10.5s2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm8 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></svg>Get launch news</a></div>
+        </div>
+        <div class="lands">
+          <figure class="tall"><img src="img/new/stone-village.webp" alt="The village: shrine, mine, dinosaur nest, chief&#39;s hut and garden" width="800" height="1200" loading=lazy></figure>
+          <figure><img src="img/new/stone-volcano.webp" alt="A land of erupting volcanoes and lava falls" width="1536" height="1024" loading=lazy></figure>
+          <figure><img src="img/new/stone-crystal.webp" alt="A crystal cave with dinosaur paintings on the walls" width="1536" height="1024" loading=lazy></figure>
+          <figure class="w2"><img src="img/new/stone-frozen.webp" alt="A frozen valley with mammoth bones under northern lights" width="1536" height="1024" loading=lazy></figure>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- OUT NOW: kept small -->
   <section id="games">
     <div class="wrap">
-      <div class="sec-head">
-        <div><div class="eyebrow">Wormzy Gaming originals</div><h2>Our games</h2></div>
-        <p>Games we make ourselves, for iPhone, iPad and more.</p>
+      <h2>Out now</h2>
+      <div class="mini">
+        <div class="row" id="wormzy-galaxy">
+          <img src="img/wg-icon.webp" alt="" width="64" height="64" loading="lazy">
+          <div><h3>Wormzy Galaxy</h3><p>Idle space RPG</p><p class="glinks"><a href="wormzy-galaxy-privacy.html">Privacy</a><a href="wormzy-galaxy-rules.html">Player rules</a></p></div>
+          <a class="btn sm" href="https://apps.apple.com/app/id6840011732" target="_blank" rel="noopener" aria-label="Wormzy Galaxy on the App Store"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9a4.8 4.8 0 0 0-3.8-2c-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9a5 5 0 0 0-4.2 2.6c-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5a11 11 0 0 0 1.4-2.9 4.5 4.5 0 0 1-2.6-4.1ZM13.9 5a4.4 4.4 0 0 0 1-3.2 4.6 4.6 0 0 0-3 1.5 4.3 4.3 0 0 0-1 3.1A3.8 3.8 0 0 0 13.9 5Z"/></svg>App Store</a>
+        </div>
+        <div class="row" id="elixiria">
+          <img src="img/ex-art.webp" alt="" width="64" height="64" loading="lazy">
+          <div><h3>Elixiria: Potion Kingdom</h3><p>Potion puzzle adventure</p><p class="glinks"><a href="elixiria-privacy.html">Privacy</a></p></div>
+          <a class="btn sm" href="https://apps.apple.com/app/id6843768801" target="_blank" rel="noopener" aria-label="Elixiria: Potion Kingdom on the App Store"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9a4.8 4.8 0 0 0-3.8-2c-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9a5 5 0 0 0-4.2 2.6c-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5a11 11 0 0 0 1.4-2.9 4.5 4.5 0 0 1-2.6-4.1ZM13.9 5a4.4 4.4 0 0 0 1-3.2 4.6 4.6 0 0 0-3 1.5 4.3 4.3 0 0 0-1 3.1A3.8 3.8 0 0 0 13.9 5Z"/></svg>App Store</a>
+        </div>
+        <div class="row" id="nightcap-words">
+          <img src="img/new/nc-icon.webp" alt="" width="64" height="64" loading="lazy">
+          <div><h3>Nightcap Words</h3><p>Bedtime word puzzles</p><p class="glinks"><a href="nightcap-words-privacy.html">Privacy</a></p></div>
+          <a class="btn sm" href="https://apps.apple.com/app/id6842769274" target="_blank" rel="noopener" aria-label="Nightcap Words on the App Store"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9a4.8 4.8 0 0 0-3.8-2c-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9a5 5 0 0 0-4.2 2.6c-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5a11 11 0 0 0 1.4-2.9 4.5 4.5 0 0 1-2.6-4.1ZM13.9 5a4.4 4.4 0 0 0 1-3.2 4.6 4.6 0 0 0-3 1.5 4.3 4.3 0 0 0-1 3.1A3.8 3.8 0 0 0 13.9 5Z"/></svg>App Store</a>
+        </div>
       </div>
-      <div class="games">
-        <article class="game" id="wormzy-galaxy">
-          <div class="gart"><img src="img/wg-poster.webp" alt="Wormzy Galaxy artwork" loading="lazy"></div>
-          <div class="gbody">
-            <span class="status live">Out now</span>
-            <h3>Wormzy Galaxy</h3>
-            <div class="gtag">Idle Space RPG</div>
-            <p>Your ship fights on its own, even while you're away. Craft gear, build your Star Station and blast through giant bosses.</p>
-            <div class="gfoot"><a class="btn sm primary" href="https://apps.apple.com/app/id6840011732" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9a4.8 4.8 0 0 0-3.8-2c-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9a5 5 0 0 0-4.2 2.6c-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5a11 11 0 0 0 1.4-2.9 4.5 4.5 0 0 1-2.6-4.1ZM13.9 5a4.4 4.4 0 0 0 1-3.2 4.6 4.6 0 0 0-3 1.5 4.3 4.3 0 0 0-1 3.1A3.8 3.8 0 0 0 13.9 5Z"/></svg>App Store</a><span class="glinks"><a href="wormzy-galaxy-privacy.html">Privacy</a><a href="wormzy-galaxy-rules.html">Player rules</a></span></div>
-          </div>
-        </article>
-        <article class="game" id="elixiria">
-          <div class="gart icon" style="--bgimg:url(img/ex-art.webp)"><img src="img/ex-art.webp" alt="Elixiria: Potion Kingdom app icon" loading="lazy" width="400" height="400"></div>
-          <div class="gbody">
-            <span class="status live">Out now</span>
-            <h3>Elixiria: Potion Kingdom</h3>
-            <div class="gtag">Potion puzzle adventure</div>
-            <p>Sort bubbling potions, mix colors and race the clock, then spend your stars restoring a faded magical kingdom.</p>
-            <div class="gfoot"><a class="btn sm primary" href="https://apps.apple.com/app/id6843768801" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9a4.8 4.8 0 0 0-3.8-2c-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9a5 5 0 0 0-4.2 2.6c-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5a11 11 0 0 0 1.4-2.9 4.5 4.5 0 0 1-2.6-4.1ZM13.9 5a4.4 4.4 0 0 0 1-3.2 4.6 4.6 0 0 0-3 1.5 4.3 4.3 0 0 0-1 3.1A3.8 3.8 0 0 0 13.9 5Z"/></svg>App Store</a><span class="glinks"><a href="elixiria-privacy.html">Privacy</a></span></div>
-          </div>
-        </article>
-        <article class="game" id="nightcap-words">
-          <div class="gart"><img src="img/nc-hero-1600.webp" alt="Nightcap Words artwork" loading="lazy"></div>
-          <div class="gbody">
-            <span class="status live">Out now</span>
-            <h3>Nightcap Words</h3>
-            <div class="gtag">Cozy bedtime word puzzles</div>
-            <p>Four new word puzzles every night: Ladder, Mini Grid, Keyword and Rings. Quick, cozy and made for the end of the day.</p>
-            <div class="gfoot"><a class="btn sm primary" href="https://apps.apple.com/app/id6842769274" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9a4.8 4.8 0 0 0-3.8-2c-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9a5 5 0 0 0-4.2 2.6c-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5a11 11 0 0 0 1.4-2.9 4.5 4.5 0 0 1-2.6-4.1ZM13.9 5a4.4 4.4 0 0 0 1-3.2 4.6 4.6 0 0 0-3 1.5 4.3 4.3 0 0 0-1 3.1A3.8 3.8 0 0 0 13.9 5Z"/></svg>App Store</a><span class="glinks"><a href="nightcap-words-privacy.html">Privacy</a></span></div>
-          </div>
-        </article>
+      <div class="arkbar" id="ark-cluster">
+        <div><h3>The Wormzy ARK Cluster</h3><p>Three ARK: Survival Ascended maps, 37 mods, one connected cluster. Coming soon on PC.</p></div>
+        <div class="btns"><a class="btn sm" href="ark/">How to join</a><a class="btn sm" href="ark/features/">Mods and rates</a><a class="btn sm" href="https://wormzywildark.premiumark.net" target="_blank" rel="noopener">Store</a></div>
       </div>
     </div>
   </section>
