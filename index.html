@@ -62,6 +62,7 @@
   .glogo{position:absolute;left:50%;top:5%;width:min(620px,46%);transform:translateX(-50%);z-index:2}
   .glogo img{width:100%;height:auto;filter:drop-shadow(0 14px 18px rgba(0,0,0,.35))}
   .glogo.sq{width:min(500px,56svh,42%);top:3%}
+  .glogo.sq small{position:absolute;left:50%;bottom:-3%;transform:translateX(-50%);white-space:nowrap;font:700 clamp(20px,2.3vw,34px)/1 Rajdhani,sans-serif;color:#ffe2a0;background:#2a1250;border:2px solid #e0a23a;border-radius:8px;padding:.32em .8em .28em;box-shadow:0 6px 18px rgba(0,0,0,.55)}
   .glogo.wide{width:min(860px,55%);top:4.5%}
   .gname{position:absolute;left:24px;right:24px;top:9%;text-align:center;font-size:clamp(42px,7vw,96px);line-height:.95;color:#fff3d6;text-shadow:0 4px 0 #3b1406,0 10px 26px rgba(30,8,0,.65);z-index:2}
   .wormzy{position:absolute;left:max(3%,calc(50vw - 620px));bottom:-2%;height:44%;width:auto;z-index:2;filter:drop-shadow(0 10px 10px rgba(0,0,0,.35));transform-origin:50% 100%;animation:wiggle 4.5s ease-in-out infinite}
@@ -112,10 +113,11 @@
   @media (max-width:700px){
     .poster{height:min(76svh,620px);min-height:480px}
     .soon{top:16px;left:16px}
-    .glogo{width:84%;top:12%}.glogo.sq{width:70%;top:11%}.glogo.wide{width:94%;top:15%}
+    .glogo{width:84%;top:12%}.glogo.sq{width:min(62%,250px);top:9%}.glogo.wide{width:94%;top:15%}
     .gname{top:15%}
     .wormzy{height:32%;left:2%}
     .tribe{height:44%;width:100%}.tribe img{height:80%;margin:0 -3.5%}.tribe img:nth-child(1),.tribe img:nth-child(5){display:none}.tribe img:nth-child(3){height:94%}.tribe img:nth-child(2){height:74%}
+    .ra .poster{background:#0C091A}.ra .back{top:92px;object-position:50% 0;animation:none;-webkit-mask:linear-gradient(transparent,#000 70px);mask:linear-gradient(transparent,#000 70px)}
     .st .back{object-position:42% 50%}
     .s22{grid-template-columns:1fr;gap:12px}.new figure{border-radius:10px}
     .cast{flex-wrap:wrap;margin-top:-6%;gap:0 4%}.cast img{width:44%}
@@ -201,7 +203,7 @@
     <div class="poster">
       <picture><source media="(max-width:700px)" srcset="img/new/ra-tall.webp"><img class="back" src="img/new/ra-battle.webp" alt="Two mages throw spells at a monster horde pouring out of a purple rift" width="1774" height="887" loading=lazy></picture>
       <span class="soon">Coming soon</span>
-      <h2 class="glogo sq"><img src="img/new/ra-logo.webp" alt="Rift Anvil" width="640" height="640" loading=lazy></h2>
+      <h2 class="glogo sq"><img src="img/new/ra-logo.webp" alt="Rift Anvil:" width="640" height="640" loading=lazy><small>Idle Forge RPG</small></h2>
     </div>
     <div class="cast" aria-hidden="true">
       <img src="img/new/ra-frost.webp" alt="" width="560" height="560" loading=lazy><img src="img/new/ra-forest.webp" alt="" width="560" height="560" loading=lazy><img src="img/new/ra-abyss.webp" alt="" width="560" height="560" loading=lazy><img src="img/new/ra-ember.webp" alt="" width="560" height="560" loading=lazy>
