@@ -1,0 +1,2 @@
+// The real server, for the website only (Tools/office/publish.mjs). The key is Firebase's public web key, not a secret: what somebody may read or change is decided by the server's rules and the list "admins".
+export const config = { name: 'Scribble Slayer', project: 'scribble-slayer', domain: 'scribble-slayer.firebaseapp.com', database: 'https://firestore.googleapis.com/v1/', kit: 'https://www.gstatic.com/firebasejs/10.12.2/', key: 'AIzaSyATRcVz-q4iYxeVAVcKn7lCgEQtiIrsBAE', test: false };
