@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wormzy Gaming</title>
-<meta name="description" content="New games coming soon from Wormzy Gaming: Barrel Valley, Rift Anvil and Club &amp; Claw.">
+<meta name="description" content="Scribble Slayer: Stickman Idle is coming soon from Wormzy Gaming. Draw your weapons and fight across the pages of a notebook.">
 <meta name="theme-color" content="#08090f">
 <meta property="og:title" content="Wormzy Gaming">
-<meta property="og:description" content="New games coming soon from Wormzy Gaming: Barrel Valley, Rift Anvil and Club &amp; Claw.">
-<meta property="og:image" content="https://wormzygaming.com/img/new/share.jpg">
+<meta property="og:description" content="Scribble Slayer: Stickman Idle is coming soon from Wormzy Gaming. Draw your weapons and fight across the pages of a notebook.">
+<meta property="og:image" content="https://wormzygaming.com/img/ss/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="img/favicon.png">
@@ -49,55 +49,38 @@
   .btn.primary{background:var(--text);border-color:var(--text);color:#0b0c12}
   .btn.sm{padding:9px 14px;font-size:14px;border-radius:9px}
 
-  /* ===== new games ===== */
-  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .new{position:relative;--ground:#111;--pop:#fff;background:var(--ground)}
-  .bv{--ground:#4a1230;--pop:#ffc93c}
-  .ra{--ground:#150a2b;--pop:#c78bff}
-  .st{--ground:#5a2410;--pop:#ffb03a}
-  .poster{position:relative;height:clamp(560px,min(92svh,60vw),1000px);overflow:hidden;isolation:isolate}
-  .poster .back{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;animation:drift 26s ease-in-out infinite alternate}
-  .poster::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(0deg,var(--ground),transparent);z-index:0}
-  .soon{position:absolute;top:24px;left:max(24px,calc(50vw - 566px));font:700 clamp(17px,1.7vw,22px)/1 Rajdhani,sans-serif;color:#1c0d04;background:var(--pop);padding:10px 16px 9px;border-radius:8px;transform:rotate(-3deg);box-shadow:0 5px 0 rgba(0,0,0,.35);z-index:3}
-  .glogo{position:absolute;left:50%;top:5%;width:min(620px,46%);transform:translateX(-50%);z-index:2}
-  .glogo img{width:100%;height:auto;filter:drop-shadow(0 14px 18px rgba(0,0,0,.35))}
-  .glogo.sq{width:min(500px,56svh,42%);top:3%}
-  .glogo.sq small{position:absolute;left:50%;bottom:-3%;transform:translateX(-50%);white-space:nowrap;font:700 clamp(20px,2.3vw,34px)/1 Rajdhani,sans-serif;color:#ffe2a0;background:#2a1250;border:2px solid #e0a23a;border-radius:8px;padding:.32em .8em .28em;box-shadow:0 6px 18px rgba(0,0,0,.55)}
-  .glogo.wide{width:min(860px,55%);top:4.5%}
-  .gname{position:absolute;left:24px;right:24px;top:9%;text-align:center;font-size:clamp(42px,7vw,96px);line-height:.95;color:#fff3d6;text-shadow:0 4px 0 #3b1406,0 10px 26px rgba(30,8,0,.65);z-index:2}
-  .wormzy{position:absolute;left:max(3%,calc(50vw - 620px));bottom:-2%;height:44%;width:auto;z-index:2;filter:drop-shadow(0 10px 10px rgba(0,0,0,.35));transform-origin:50% 100%;animation:wiggle 4.5s ease-in-out infinite}
-  .tribe{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);display:flex;align-items:flex-end;justify-content:center;height:56%;width:min(1240px,96%);z-index:1}
-  .tribe img{height:88%;width:auto;margin:0 -1.2%;filter:drop-shadow(0 8px 6px rgba(0,0,0,.4))}
-  .tribe img:nth-child(3){height:100%;z-index:1}.tribe img:nth-child(2){height:82%}
-  .about{padding:clamp(28px,4vw,56px) 0 clamp(56px,7vw,104px);position:relative}
-  .say{display:grid;grid-template-columns:1.1fr 1fr;gap:12px 48px;align-items:start;margin-bottom:clamp(28px,4vw,48px)}
-  .say h3{font-size:clamp(36px,5vw,64px);line-height:.98;color:var(--pop);text-wrap:balance;grid-row:span 2}
-  .say p{margin:0;font-size:clamp(17px,1.5vw,19px);color:#fff;max-width:56ch}
-  .say .btns,.arkbar .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
-  .new figure{margin:0;border-radius:14px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.35)}
-  .new figure img{width:100%;height:100%;object-fit:cover}
-  .s22{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-  .s22 figure{aspect-ratio:16/9}
-  .cast{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:1%;margin-top:-3%;padding:0 2%;z-index:2}
-  .cast img{width:23%;height:auto;max-width:330px;filter:drop-shadow(0 0 26px rgba(170,80,255,.55))}
-  .cast img:nth-child(even){animation:bob 6s ease-in-out infinite}.cast img:nth-child(odd){animation:bob 7s ease-in-out -3s infinite}
-  .phones{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;align-items:center}
-  .phones img{width:100%;height:auto;border-radius:20px;border:4px solid #3a2163;box-shadow:0 16px 40px rgba(0,0,0,.5)}
-  .phones img:nth-child(even){transform:translateY(22px)}
-  .petrow{display:flex;align-items:center;gap:32px;margin-top:72px}
-  .petrow h4{font:700 clamp(28px,3vw,40px)/1 Rajdhani,sans-serif;margin:0;color:var(--pop);flex:none;width:4.6em}
-  .pets{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2%;flex:1;align-items:center}
-  .pets img{width:100%;height:auto}
-  .lands{display:grid;grid-template-columns:1.15fr 1fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:18px;height:clamp(460px,56vw,720px)}
-  .lands .tall{grid-row:span 2}.lands .w2{grid-column:span 2}
-  .lands figure img{object-position:50% 20%}
-  @keyframes drift{from{transform:scale(1)}to{transform:scale(1.06)}}
-  @keyframes bob{50%{transform:translateY(-10px)}}
-  @keyframes wiggle{50%{transform:rotate(3deg)}}
+  /* ===== Scribble Slayer ===== */
+  @font-face{font-family:Londrina;src:url(scribble-slayer/LondrinaSolid-Black.ttf);font-display:swap}
+  .ss{--ink:#14162a;color:var(--ink);background:#f7ebd6}
+  .poster{position:relative;height:clamp(520px,min(calc(100svh - 68px),58vw),980px);overflow:hidden;isolation:isolate}
+  .poster .back{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 62%;z-index:-1}
+  .lead{position:absolute;left:max(24px,calc(50vw - 640px));top:50%;transform:translateY(-54%);width:min(640px,45%);text-align:center}
+  .lead h1 img{width:100%;height:auto;filter:drop-shadow(0 12px 14px rgba(20,22,42,.28))}
+  .soon{display:inline-block;margin-top:14px;font:400 clamp(24px,2.6vw,38px)/1 Londrina,Rajdhani,sans-serif;color:var(--ink);background:#ffd01f;border:4px solid var(--ink);border-radius:10px;padding:.32em .8em .36em;transform:rotate(-2deg);box-shadow:0 6px 0 var(--ink)}
+  .desk{background:#ffd01f;border-top:6px solid var(--ink);padding:clamp(40px,5vw,72px) 0 clamp(48px,6vw,88px)}
+  .say{display:grid;grid-template-columns:1.1fr 1fr;gap:16px 56px;align-items:center;margin-bottom:clamp(32px,4vw,56px)}
+  .say h2{font:400 clamp(54px,8vw,112px)/.9 Londrina,Rajdhani,sans-serif;text-wrap:balance}
+  .say p{margin:0 0 20px;font-size:clamp(17px,1.5vw,20px);font-weight:500;max-width:54ch}
+  .vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,32px)}
+  .vids figure{margin:0}
+  .vids video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;background:#fffef6;border:5px solid var(--ink);border-radius:22px;box-shadow:0 10px 0 var(--ink)}
+  .vids figure:nth-child(2){transform:translateY(-14px)}
+  .vids figcaption{font:400 clamp(20px,2.1vw,28px)/1.1 Londrina,Rajdhani,sans-serif;text-align:center;margin-top:26px;text-wrap:balance}
+  .shots{background:#2f86f0;border-top:6px solid var(--ink);padding:clamp(40px,5vw,72px) 0}
+  .shots .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,22px)}
+  .shots img{width:100%;height:auto;border:4px solid var(--ink);border-radius:16px;box-shadow:0 7px 0 var(--ink)}
+
+  /* other games in development, much smaller */
+  #more{background:var(--bg);padding:52px 0 44px}
+  #more h2,#games h2{font-size:34px;margin-bottom:20px}
+  .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .cpic{height:150px;border-radius:12px;background:center/cover;display:grid;place-items:center;overflow:hidden;margin-bottom:12px}
+  .cpic img{height:116px;width:auto;max-width:86%;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45))}
+  .cc .cpic img{height:auto;width:72%}
+  .card h3{font-size:20px}.card p{margin:3px 0 0;color:var(--muted);font-size:14.5px;line-height:1.4}
 
   /* released games and ARK, kept small */
   #games{background:var(--bg2);padding:56px 0;border-top:0;border-bottom:1px solid var(--line)}
-  #games h2{font-size:34px;margin-bottom:20px}
   .mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
   .row{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 14px;align-items:start}
   .row img{width:64px;height:64px;border-radius:14px;object-fit:cover}
@@ -105,31 +88,30 @@
   .row .btn{grid-column:2;justify-self:start;margin-top:8px;min-height:44px}
   .glinks{display:flex;gap:14px}.glinks a{color:var(--muted)}.glinks a:hover{color:var(--text)}
   .arkbar{display:flex;align-items:center;justify-content:space-between;gap:16px 32px;flex-wrap:wrap;margin-top:40px;padding-top:28px;border-top:1px solid var(--line2)}
+  .arkbar .btns{display:flex;flex-wrap:wrap;gap:10px}
   .arkbar h3{font-size:24px}.arkbar p{margin:4px 0 0;color:var(--muted);font-size:14.5px}
   .arkbar .btn{min-height:44px}
   #community{padding:64px 0}
 
-  @media (max-width:900px){.links a.hide-s:not(.btn){display:none}.mini{grid-template-columns:1fr;gap:22px}.row{grid-template-columns:64px minmax(0,1fr) auto}.row .btn{grid-column:auto;margin:0;align-self:center}.say{grid-template-columns:1fr}}
+  @media (max-width:900px){.links a.hide-s:not(.btn){display:none}.mini{grid-template-columns:1fr;gap:22px}.row{grid-template-columns:64px minmax(0,1fr) auto}.row .btn{grid-column:auto;margin:0;align-self:center}}
   @media (max-width:700px){
-    .poster{height:min(76svh,620px);min-height:480px}
-    .soon{top:16px;left:16px}
-    .glogo{width:84%;top:12%}.glogo.sq{width:min(62%,250px);top:9%}.glogo.wide{width:94%;top:15%}
-    .gname{top:15%}
-    .wormzy{height:32%;left:2%}
-    .tribe{height:44%;width:100%}.tribe img{height:80%;margin:0 -3.5%}.tribe img:nth-child(1),.tribe img:nth-child(5){display:none}.tribe img:nth-child(3){height:94%}.tribe img:nth-child(2){height:74%}
-    .ra .poster{background:#0C091A}.ra .back{top:92px;object-position:50% 0;animation:none;-webkit-mask:linear-gradient(transparent,#000 70px);mask:linear-gradient(transparent,#000 70px)}
-    .st .back{object-position:42% 50%}
-    .s22{grid-template-columns:1fr;gap:12px}.new figure{border-radius:10px}
-    .cast{flex-wrap:wrap;margin-top:-6%;gap:0 4%}.cast img{width:44%}
-    .phones{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -24px;padding:0 24px 12px;scroll-padding:24px}
-    .phones img{flex:none;width:62%;scroll-snap-align:start}.phones img:nth-child(even){transform:none}
-    .petrow{display:block;margin-top:36px}.petrow h4{width:auto;margin-bottom:14px}.pets{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-    .lands{grid-template-columns:1fr 1fr;grid-template-rows:auto;height:auto;gap:10px}
-    .lands figure{aspect-ratio:3/2}.lands .tall{grid-row:auto;grid-column:span 2;aspect-ratio:4/5}
+    .poster{height:auto;aspect-ratio:1290/2380}
+    .poster .back{object-position:50% 50%}
+    .lead{inset:30% 0 auto;transform:translateX(-9%);width:auto}
+    .lead h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+    .soon{margin:0;font-size:25px;border-width:3px;box-shadow:0 4px 0 var(--ink)}
+    .say{grid-template-columns:1fr}
+    .vids,.shots .wrap{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;scroll-padding:24px}
+    .vids{margin:0 -24px;padding:0 24px 14px}.shots .wrap{padding-bottom:14px}
+    .vids figure{flex:none;width:72%;scroll-snap-align:start}.vids figure:nth-child(2){transform:none}
+    .shots img{flex:none;width:62%;scroll-snap-align:start}
+    .cards{grid-template-columns:1fr;gap:14px}
+    .card{display:grid;grid-template-columns:128px minmax(0,1fr);gap:14px;align-items:center}
+    .cpic{height:80px;margin:0}.cpic img{height:66px}.cc .cpic img{width:88%}
     #community{padding:48px 0}
   }
   @media (max-width:430px){.row{grid-template-columns:64px minmax(0,1fr)}.row .btn{grid-column:2;margin-top:8px}}
-  @media (prefers-reduced-motion:reduce){.new *{animation:none!important}html{scroll-behavior:auto}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
   /* community */
   .duo{display:grid;grid-template-columns:1.3fr 1fr;gap:20px}
@@ -160,9 +142,8 @@
   <div class="wrap nav">
     <a class="brand" href="#top"><img src="img/studio-icon.webp" alt="" width="192" height="192"><span>Wormzy <b>Gaming</b></span></a>
     <nav class="links">
-      <a href="#barrel-valley" class="hide-s">Barrel Valley</a>
-      <a href="#rift-anvil" class="hide-s">Rift Anvil</a>
-      <a href="#club-and-claw" class="hide-s">Club &amp; Claw</a>
+      <a href="#scribble-slayer" class="hide-s">Scribble Slayer</a>
+      <a href="#more" class="hide-s">More games</a>
       <a href="#games">Out now</a>
       <a href="ark/">ARK</a>
       <a class="btn discord sm hide-s" href="https://discord.gg/DkufypnQDc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.1 0l.5.4c-.6.4-1.3.7-2 1L17.9 21a19.7 19.7 0 0 0 6-3c.5-5.1-.8-9.6-3.6-13.6ZM8 15.3c-1.2 0-2.1-1.1-2.1-2.4S6.8 10.5 8 10.5s2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm8 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></svg>Discord</a>
@@ -171,85 +152,61 @@
 </header>
 
 <main id="top">
-  <h1 class="sr">Wormzy Gaming: new games coming soon</h1>
-
-  <!-- BARREL VALLEY -->
-  <article class="new bv" id="barrel-valley">
+  <!-- SCRIBBLE SLAYER: the main feature -->
+  <article class="ss" id="scribble-slayer">
     <div class="poster">
-      <img class="back" src="img/new/bv-summer.webp" alt="A sunny valley with a red barn, vineyards, a riverboat, a steam train and a stone winery" width="1672" height="941">
-      <span class="soon">Coming soon</span>
-      <h2 class="glogo"><img src="img/new/bv-logo.webp" alt="Barrel Valley: Farm &amp; Brew" width="900" height="595"></h2>
-      <img class="wormzy" src="img/new/bv-wormzy.webp" alt="" width="360" height="554">
+      <picture><source media="(max-width:700px)" srcset="img/ss/tall.webp"><img class="back" src="img/ss/wide.webp" alt="A blue stickman in a red headband charges across notebook paper, slashing with a giant pen at ink enemies and their crowned red boss" width="1536" height="1024"></picture>
+      <div class="lead">
+        <h1><img src="img/ss/logo.webp" alt="Scribble Slayer: Stickman Idle" width="1100" height="735"></h1>
+        <span class="soon">Coming soon</span>
+      </div>
     </div>
-    <div class="about">
+    <div class="desk">
       <div class="wrap">
         <div class="say">
-          <h3>Bring Grandpa's winery back to life</h3>
-          <p>Plant the vines, press the grapes and let the barrels age. Run your own farm, fill the tavern, and follow Grandpa's journal out to nine more places beyond the valley.</p>
-          <div class="btns"><a class="btn discord" href="https://discord.gg/DkufypnQDc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.1 0l.5.4c-.6.4-1.3.7-2 1L17.9 21a19.7 19.7 0 0 0 6-3c.5-5.1-.8-9.6-3.6-13.6ZM8 15.3c-1.2 0-2.1-1.1-2.1-2.4S6.8 10.5 8 10.5s2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm8 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></svg>Get launch news</a></div>
+          <h2>Draw a sword. Use it.</h2>
+          <div>
+            <p>Every weapon in this game starts as a drawing. Your stickman fights across the pages of a notebook, even while you're away. Beat the doodles, collect their ink, and draw your way up from a plain ballpoint to the Rainbow pen.</p>
+            <a class="btn discord" href="https://discord.gg/DkufypnQDc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.1 0l.5.4c-.6.4-1.3.7-2 1L17.9 21a19.7 19.7 0 0 0 6-3c.5-5.1-.8-9.6-3.6-13.6ZM8 15.3c-1.2 0-2.1-1.1-2.1-2.4S6.8 10.5 8 10.5s2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm8 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></svg>Get launch news</a>
+          </div>
         </div>
-        <div class="shots s22">
-          <figure><img src="img/new/bv-island.webp" alt="In-game view of an island farm with a windmill, wheat fields and a tavern" width="1000" height="563" loading=lazy></figure>
-          <figure><img src="img/new/bv-harbour.webp" alt="In-game view of the farm, the railway and the harbour" width="1000" height="563" loading=lazy></figure>
-          <figure><img src="img/new/bv-fall.webp" alt="Barrel Valley in autumn colors" width="1000" height="563" loading=lazy></figure>
-          <figure><img src="img/new/bv-winter.webp" alt="Barrel Valley covered in snow at sunset" width="1000" height="563" loading=lazy></figure>
+        <div class="vids">
+          <figure><video src="img/ss/draw.mp4" poster="img/ss/draw.webp" width="540" height="960" muted loop playsinline preload="none" aria-label="Every weapon is drawn"></video><figcaption>Every weapon is drawn</figcaption></figure>
+          <figure><video src="img/ss/pens.mp4" poster="img/ss/pens.webp" width="540" height="960" muted loop playsinline preload="none" aria-label="12 pens, from Ballpoint to Rainbow"></video><figcaption>12 pens, from Ballpoint to Rainbow</figcaption></figure>
+          <figure><video src="img/ss/boss.mp4" poster="img/ss/boss.webp" width="540" height="960" muted loop playsinline preload="none" aria-label="Your homework is fighting back"></video><figcaption>Your homework is fighting back</figcaption></figure>
         </div>
+      </div>
+    </div>
+    <div class="shots">
+      <div class="wrap">
+        <img src="img/ss/shot-draw.webp" alt="Draw it. Wear it. The drawing desk with six gear slots under a fight on blueprint paper" width="602" height="1306" loading="lazy">
+        <img src="img/ss/shot-fight.webp" alt="Your doodle fights for you: a fight on an old map with three pets" width="602" height="1306" loading="lazy">
+        <img src="img/ss/shot-dragon.webp" alt="Beat the Paper Dragon, a giant origami boss" width="602" height="1305" loading="lazy">
+        <img src="img/ss/shot-pets.webp" alt="Collect doodle pets, such as the pushpin hedgehog" width="602" height="1305" loading="lazy">
       </div>
     </div>
   </article>
 
-  <!-- RIFT ANVIL -->
-  <article class="new ra" id="rift-anvil">
-    <div class="poster">
-      <picture><source media="(max-width:700px)" srcset="img/new/ra-tall.webp"><img class="back" src="img/new/ra-battle.webp" alt="Two mages throw spells at a monster horde pouring out of a purple rift" width="1774" height="887" loading=lazy></picture>
-      <span class="soon">Coming soon</span>
-      <h2 class="glogo sq"><img src="img/new/ra-logo.webp" alt="Rift Anvil:" width="640" height="640" loading=lazy><small>Idle Forge RPG</small></h2>
-    </div>
-    <div class="cast" aria-hidden="true">
-      <img src="img/new/ra-frost.webp" alt="" width="560" height="560" loading=lazy><img src="img/new/ra-forest.webp" alt="" width="560" height="560" loading=lazy><img src="img/new/ra-abyss.webp" alt="" width="560" height="560" loading=lazy><img src="img/new/ra-ember.webp" alt="" width="560" height="560" loading=lazy>
-    </div>
-    <div class="about">
-      <div class="wrap">
-        <div class="say">
-          <h3>Forge the gear. Close the rift.</h3>
-          <p>An idle RPG about a mage and an anvil. Hammer out staffs, robes and rings, then send your mage down the road through ten worlds, each with a boss waiting at the end of it.</p>
-          <div class="btns"><a class="btn discord" href="https://discord.gg/DkufypnQDc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.1 0l.5.4c-.6.4-1.3.7-2 1L17.9 21a19.7 19.7 0 0 0 6-3c.5-5.1-.8-9.6-3.6-13.6ZM8 15.3c-1.2 0-2.1-1.1-2.1-2.4S6.8 10.5 8 10.5s2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm8 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></svg>Get launch news</a></div>
-        </div>
-        <div class="phones">
-          <img src="img/new/ra-world-blightwood.webp" alt="In-game: the Blightwood" width="540" height="1170" loading=lazy><img src="img/new/ra-world-frostfang.webp" alt="In-game: Frostfang Peaks" width="540" height="1170" loading=lazy><img src="img/new/ra-world-ashen-tombs.webp" alt="In-game: the Ashen Tombs" width="540" height="1170" loading=lazy><img src="img/new/ra-world-sunken-temple.webp" alt="In-game: the Sunken Temple" width="540" height="1170" loading=lazy><img src="img/new/ra-world-crystal-hollow.webp" alt="In-game: Crystal Hollow" width="540" height="1170" loading=lazy>
-        </div>
-        <div class="petrow">
-          <h4>34 pets to find</h4>
-          <div class="pets" aria-hidden="true"><img src="img/new/ra-riftpup.webp" alt="" width="560" height="560" loading=lazy><img src="img/new/ra-galaxywhale.webp" alt="" width="560" height="560" loading=lazy><img src="img/new/ra-dawnphoenix.webp" alt="" width="560" height="560" loading=lazy><img src="img/new/ra-cometfox.webp" alt="" width="560" height="560" loading=lazy><img src="img/new/ra-elderdragon.webp" alt="" width="560" height="560" loading=lazy><img src="img/new/ra-crimsonhydra.webp" alt="" width="560" height="560" loading=lazy></div>
-        </div>
+  <!-- OTHER GAMES: kept much smaller -->
+  <section id="more">
+    <div class="wrap">
+      <h2>Also in the works</h2>
+      <div class="cards">
+        <article class="card bv" id="barrel-valley">
+          <div class="cpic" style="background-image:url(img/new/bv-card.webp)"><img src="img/new/bv-logo.webp" alt="" width="900" height="595" loading="lazy"></div>
+          <div><h3>Barrel Valley: Farm &amp; Brew</h3><p>Bring Grandpa's winery back to life.</p></div>
+        </article>
+        <article class="card ra" id="rift-anvil">
+          <div class="cpic" style="background-image:url(img/new/ra-card.webp)"><img src="img/new/ra-logo.webp" alt="" width="640" height="640" loading="lazy"></div>
+          <div><h3>Rift Anvil: Idle Forge RPG</h3><p>Forge the gear. Close the rift.</p></div>
+        </article>
+        <article class="card cc" id="club-and-claw">
+          <div class="cpic" style="background-image:url(img/new/cc-card.webp)"><img src="img/new/cc-logo.webp" alt="" width="1300" height="494" loading="lazy"></div>
+          <div><h3>Club &amp; Claw: Caveman Idle RPG</h3><p>Cavemen, dinosaurs and one big club.</p></div>
+        </article>
       </div>
     </div>
-  </article>
-
-  <!-- CLUB & CLAW -->
-  <article class="new st" id="club-and-claw">
-    <div class="poster">
-      <img class="back" src="img/new/stone-jungle.webp" alt="A jungle at sunset with stone ruins, a waterfall and a smoking volcano" width="1536" height="1024" loading=lazy>
-      <span class="soon">Coming soon</span>
-      <h2 class="glogo wide"><img src="img/new/cc-logo.webp" alt="Club &amp; Claw: Caveman Idle RPG" width="1300" height="494" loading="lazy"></h2>
-      <div class="tribe" aria-hidden="true"><img src="img/new/stone-shaman.webp" alt="" width="400" height="680" loading=lazy><img src="img/new/stone-scout.webp" alt="" width="400" height="680" loading=lazy><img src="img/new/stone-mammoth-hunter.webp" alt="" width="400" height="680" loading=lazy><img src="img/new/stone-chief.webp" alt="" width="400" height="680" loading=lazy><img src="img/new/stone-bruiser.webp" alt="" width="400" height="680" loading=lazy></div>
-    </div>
-    <div class="about">
-      <div class="wrap">
-        <div class="say">
-          <h3>Cavemen. Dinosaurs. One big club.</h3>
-          <p>Your caveman fights on his own while you craft better gear, hatch dinosaur pets and build up the village. Ten wild lands to cross, from the jungle to the volcano.</p>
-          <div class="btns"><a class="btn discord" href="https://discord.gg/DkufypnQDc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.1 0l.5.4c-.6.4-1.3.7-2 1L17.9 21a19.7 19.7 0 0 0 6-3c.5-5.1-.8-9.6-3.6-13.6ZM8 15.3c-1.2 0-2.1-1.1-2.1-2.4S6.8 10.5 8 10.5s2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm8 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></svg>Get launch news</a></div>
-        </div>
-        <div class="lands">
-          <figure class="tall"><img src="img/new/stone-village.webp" alt="The village: shrine, mine, dinosaur nest, chief&#39;s hut and garden" width="800" height="1200" loading=lazy></figure>
-          <figure><img src="img/new/stone-volcano.webp" alt="A land of erupting volcanoes and lava falls" width="1536" height="1024" loading=lazy></figure>
-          <figure><img src="img/new/stone-crystal.webp" alt="A crystal cave with dinosaur paintings on the walls" width="1536" height="1024" loading=lazy></figure>
-          <figure class="w2"><img src="img/new/stone-frozen.webp" alt="A frozen valley with mammoth bones under northern lights" width="1536" height="1024" loading=lazy></figure>
-        </div>
-      </div>
-    </div>
-  </article>
+  </section>
 
   <!-- OUT NOW: kept small -->
   <section id="games">
@@ -302,6 +259,8 @@
   <div class="wrap">
     <div class="flogo"><img src="img/studio-logo.webp" alt="Wormzy Gaming logo" width="520" height="549" loading="lazy"><div>© <span id="yr">2026</span> Wormzy Gaming. All rights reserved.</div></div>
     <nav>
+        <a href="scribble-slayer/privacy.html">Scribble Slayer privacy</a>
+        <a href="scribble-slayer/support.html">Scribble Slayer support</a>
         <a href="wormzy-galaxy-privacy.html">Wormzy Galaxy privacy</a>
         <a href="wormzy-galaxy-rules.html">Wormzy Galaxy player rules</a>
         <a href="elixiria-privacy.html">Elixiria privacy</a>
@@ -313,6 +272,12 @@
     <div class="disclaimer">ARK: Survival Ascended is a trademark of its respective owners. Wormzy Gaming community servers are not affiliated with or endorsed by Studio Wildcard.</div>
   </div>
 </footer>
-<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();
+// play each clip only while it is on screen; with reduced motion, show controls instead
+(function(){var v=document.querySelectorAll('.vids video');
+if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window)){v.forEach(function(x){x.controls=true});return}
+var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=e.target.play();if(p)p.catch(function(){e.target.controls=true})}else e.target.pause()})},{threshold:.35});
+v.forEach(function(x){o.observe(x)})})();
+</script>
 </body>
 </html>
