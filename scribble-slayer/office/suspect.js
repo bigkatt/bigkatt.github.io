@@ -8,12 +8,14 @@ const date = d => Date.UTC(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6, 8));
 export function limit(what, d) { const x = PACE.days, y = PACE[what]; if (d <= x[0]) return y[0]; for (let i = 1; i < x.length; i++) if (d <= x[i]) return y[i - 1] + (y[i] - y[i - 1]) * (d - x[i - 1]) / (x[i] - x[i - 1]); return y[y.length - 1] * d / x[x.length - 1]; }
 /** The first day on which the fastest honest player gets there. */
 export function dayOf(what, v) { for (let d = 1; d < 2000; d++) if (limit(what, d) >= v) return d; return 2000; }
+/** A ranking entry read like a day of the statistics: for everybody who said no to being counted. Entries before 0.14.7 have no first day, they can't be judged alone. */
+export function asRow(rank) { return rank && rank.f && rank.at ? { d: new Date(rank.at).toISOString().slice(0, 10).replaceAll('-', ''), first: String(rank.f), best: rank.st || 1, pen: rank.lv || 0, pw: rank.pw || 0, tot: rank.t } : null; }
 /**
  * row: one player's newest day from "stats"; rank: the entry in the rankings; watch: the note about a program; fine: "looked at, all right" up to these values. words: how a stage is written.
  * Gives [{ hard, text }]. hard: not possible by a wide margin.
  */
 export function suspect({ row, rank, watch, fine } = {}, words = String) {
-  const out = [], add = (hard, text) => out.push({ hard, text }), big = n => Math.round(n).toLocaleString('en-US');
+  row = row || asRow(rank); const out = [], add = (hard, text) => out.push({ hard, text }), big = n => Math.round(n).toLocaleString('en-US');
   if (row) {
     // One day more than counted: the first day may be short, and days change at midnight UTC.
     const d = Math.max(1, Math.round((date(row.d) - date(row.first || row.d)) / 864e5) + 1), days = d === 1 ? 'on the first day' : `on day ${d}`, seen = { best: Math.max(row.best || 0, rank && rank.st || 0), pen: Math.max(row.pen || 0, rank && rank.lv || 0), pw: Math.max(row.pw || 0, rank && rank.pw || 0) };
