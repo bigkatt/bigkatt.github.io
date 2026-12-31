@@ -1,7 +1,7 @@
 // Who is further than somebody can be who plays fair. Used by the page "Watch" and, copied by publish.mjs, by the email alert (alert.gs). It only points somebody out; Kevin decides.
 // PACE: the fastest honest player the balance tests ever made (buys and skips everything), at the end of each day. From Tools/days on the version named here.
 // sec100 and sec200 are NOT from that run (it opens the game for hours): the least for somebody who looks in for 15 minutes a day, 10-10 on day 12 and Middle School done on day 43.
-export const PACE = { version: '0.14.6, 30 December 2026, events off', days: [1, 2, 3, 5, 7, 10, 14, 21, 30, 45, 60, 90, 120, 180], best: [67, 77, 84, 94, 95, 100, 130, 143, 169, 206, 211, 297, 347, 378], pen: [10, 12, 13, 15, 16, 18, 20, 23, 26, 30, 34, 43, 50, 50], pw: [4791, 6438, 7306, 8266, 8373, 9301, 26440, 42224, 106217, 399676, 740144, 6449762, 49572871, 76267127], rise: 21, sec100: 10000, sec200: 38000 };
+export const PACE = { version: '0.14.10, 31 December 2026, highest of 0.14.6 and 0.14.10, events on and off', days: [1, 2, 3, 5, 7, 10, 14, 21, 30, 45, 60, 90, 120, 180], best: [67, 78, 85, 95, 98, 100, 130, 143, 169, 206, 212, 299, 347, 378], pen: [10, 12, 13, 15, 16, 18, 20, 23, 26, 30, 34, 43, 50, 50], pw: [4791, 6438, 7372, 8266, 8593, 9367, 27234, 42699, 115452, 402924, 757717, 6496905, 51219311, 78088211], rise: 22, sec100: 10000, sec200: 38000 };
 const ROOM = { best: 1.15, pen: 1.12, pw: 2 }, CLEAR = { best: 1.5, pen: 1.4, pw: 6 };
 const date = d => Date.UTC(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6, 8));
 /** The most for this day of play, between two lines of the table. */

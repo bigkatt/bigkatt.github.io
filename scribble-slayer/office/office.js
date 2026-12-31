@@ -1,6 +1,6 @@
 // Principal's Office: chat, reports, players, letters, codes and the log. What somebody may do is decided by the server's rules (Tools/online/firestore.rules); this page only shows it.
 // Text from players is always put in as text, never as HTML.
-import { config } from './config.js?v=myatdwta'; import { statistics, stage } from './stats.js?v=myatdwta'; import { suspect, asRow } from './suspect.js?v=myatdwta';
+import { config } from './config.js?v=mybj8fyg'; import { statistics, stage } from './stats.js?v=mybj8fyg'; import { suspect, asRow } from './suspect.js?v=mybj8fyg';
 const root = `projects/${config.project}/databases/(default)/documents`, $ = id => document.getElementById(id), NOW = Symbol('server time'); let me = null;
 
 // ---------- small helpers
