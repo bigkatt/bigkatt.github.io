@@ -1,6 +1,6 @@
 // Principal's Office: chat, reports, players, letters, codes and the log. What somebody may do is decided by the server's rules (Tools/online/firestore.rules); this page only shows it.
 // Text from players is always put in as text, never as HTML.
-import { config } from './config.js?v=mybj8fyg'; import { statistics, stage } from './stats.js?v=mybj8fyg'; import { suspect, asRow } from './suspect.js?v=mybj8fyg';
+import { config } from './config.js?v=myd23l9n'; import { statistics, stage } from './stats.js?v=myd23l9n'; import { suspect, asRow } from './suspect.js?v=myd23l9n';
 const root = `projects/${config.project}/databases/(default)/documents`, $ = id => document.getElementById(id), NOW = Symbol('server time'); let me = null;
 
 // ---------- small helpers
@@ -63,7 +63,7 @@ function door() { $('where').textContent = config.name; const f = el('input', { 
 // ---------- what can be done with a player or a message
 const FOREVER = 9e15; const hours = { 'an hour': 1, 'a day': 24, 'a week': 168 };
 async function mute(uid, name, long) { await act('mute', `${name}: ${long}`, [['bans/' + uid, { until: Date.now() + hours[long] * 36e5, why: 'mute' }]]); say(`${name} can't write for ${long}.`); }
-async function ban(uid, name) { if (!await sure(`Ban ${name}?`, 'No more chat, and gone from the rankings. The game itself still works. You can take it back at any time.', 'Ban')) return false; await act('ban', name, [['bans/' + uid, { until: FOREVER, why: 'ban' }], ['held/' + uid, { why: 'ban', at: NOW }], ['ranks/' + uid, null], ['cards/' + uid, null]]); say(`${name} is banned.`); return true; }
+async function ban(uid, name) { if (!await sure(`Ban ${name}?`, 'No more chat, and gone from the rankings. The game itself still works. You can take it back at any time.', 'Ban')) return false; await act('ban', name, [['bans/' + uid, { until: FOREVER, why: 'ban' }], ['held/' + uid, { why: 'ban', at: NOW }], ['ranks/' + uid, null], ['cards/' + uid, null]]); await act('ban', name, /* the log takes six places at most, so the duels go in a second step */ [...[0, 1].map(i => [`duels/${Math.floor((Math.floor(Date.now() / 864e5) + 3) / 7) - i}/in/${uid}`, null]), ['duel_rank/' + uid, null]]); say(`${name} is banned.`); return true; }
 async function pardon(uid, name) { await act('unban', name, [['bans/' + uid, null], ['held/' + uid, null]]); say(`${name} may write again.`); return true; }
 const remove = async (path, name, text) => { if (!await sure('Delete this message?', `${name}: ${text}`, 'Delete')) return false; await act('delete message', `${name}: ${text}`, [[path, null]]); return true; };
 const who = (uid, name) => el('button', { type: 'button', className: 'name', textContent: name || uid, on: { click: () => show('Players', uid) } });
